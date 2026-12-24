@@ -78,13 +78,12 @@ Never add a picture or clip that shows a login, a real scenario or a real conver
 
 ## Publish
 
-Nothing is ever published by itself. `.github/workflows/deploy.yml` puts the hub on GitHub Pages only when someone starts it by hand and confirms it:
+Every merge into `main` publishes the site by itself. `.github/workflows/deploy.yml` checks the content, builds the hub and puts it on GitHub Pages, which takes a few minutes. If a check fails, nothing is published and the site stays as it is. A copy of this repository (a fork) never publishes by itself.
 
-1. **Decide that the hub may be public.** Anyone with the link can open a GitHub Pages site. The page asks search engines not to list it, but that doesn't protect it.
-2. **Turn on Pages:** Settings → Pages → Source: GitHub Actions.
-3. **Start it:** Actions → Publish to GitHub Pages (by hand) → Run workflow, and type `publish`. With anything else, or while Pages is off, it stops without publishing.
+So merge only what may be public: anyone with the link can open a GitHub Pages site. The page asks search engines not to list it, but that doesn't protect it.
 
-To update the site after a change, do step 3 again.
+- **Publish again without a change:** Actions → Publish to GitHub Pages → Run workflow, and type `publish`. With anything else, it stops without publishing.
+- **In a new repository, turn on Pages first:** Settings → Pages → Source: GitHub Actions. While Pages is off, nothing is published.
 
 After the first publish, put the hub's address into `content/site.json` → `url`. The self-help then offers a link to copy for each answer.
 

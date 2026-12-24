@@ -125,12 +125,14 @@ test('clips: screenshots that were uploaded while recording are covered by drawn
   for (const c of CUTS.CLIPS) for (const p of c.parts) { const [view, ...x] = p[1], at = x.find((y) => typeof y === 'number'); if (!V[view] || JSON.stringify(V[view].box) !== form || !(at > 285 && at < 405)) continue; n++; assert.ok(V[view].thumbs && V[view].thumbs.length >= 5 && V[view].pane, `${c.id} at ${at} s`); }
   assert.ok(n >= 4, `${n} parts`);
 });
-test('nothing is published by itself: a push only runs the checks', () => {
-  const dir = join(ROOT, '.github/workflows'), W = Object.fromEntries(readdirSync(dir).map((f) => [f, readFileSync(join(dir, f), 'utf8').replace(/#.*$/gm, '')])), on = (s) => s.match(/^on:\n((?: .*\n|\n)+)/m)[1].match(/^ {2}\w+/gm).map((x) => x.trim());
-  assert.deepEqual(on(W['deploy.yml']), ['workflow_dispatch']); assert.match(W['deploy.yml'], /confirm:[\s\S]*required: true/); assert.match(W['deploy.yml'], /build:\n {4}if: \$\{\{ inputs\.confirm == 'publish' \}\}/); assert.match(W['deploy.yml'], /publish:\n {4}needs: build/);
+test('publishing: after a merge into main or by hand, only once the checks have passed, and never from a copy', () => {
+  const dir = join(ROOT, '.github/workflows'), W = Object.fromEntries(readdirSync(dir).map((f) => [f, readFileSync(join(dir, f), 'utf8').replace(/#.*$/gm, '')])), on = (s) => s.match(/^on:\n((?: .*\n|\n)+)/m)[1].match(/^ {2}\w+/gm).map((x) => x.trim()), D = W['deploy.yml'];
+  assert.deepEqual(on(D), ['push', 'workflow_dispatch']); assert.match(D, /^ {2}push:\n {4}branches: \[main\]\n {2}workflow_dispatch:/m); assert.match(D, /confirm:[\s\S]*required: true/);
+  assert.match(D, /build:\n {4}if: \$\{\{ \(github\.event_name == 'push' && !github\.event\.repository\.fork\) \|\| inputs\.confirm == 'publish' \}\}/); assert.match(D, /not-confirmed:\n {4}if: \$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.confirm != 'publish' \}\}/); assert.match(D, /publish:\n {4}needs: build/);
+  const order = ['npm ci', 'npm test', 'npm run build', 'upload-pages-artifact', 'deploy-pages'].map((x) => D.indexOf(x)); assert.ok(order.every((x, i) => x > 0 && (!i || x > order[i - 1])), 'the checks come first');
   assert.ok(on(W['test.yml']).includes('push')); assert.match(W['test.yml'], /npm test/);
   for (const [f, s] of Object.entries(W)) if (f !== 'deploy.yml') assert.doesNotMatch(s, /pages: write|deploy-pages|upload-pages|id-token/, f);
-  assert.match(readFileSync(join(ROOT, 'README.md'), 'utf8'), /Nothing is ever published by itself/);
+  assert.match(readFileSync(join(ROOT, 'README.md'), 'utf8'), /Every merge into `main` publishes the site by itself/);
 });
 test('links: the README names exactly the ones that are still missing, and none is a guess', () => {
   const listed = readFileSync(join(ROOT, 'README.md'), 'utf8').match(/\*\*Links still to add\*\*(.*?)Until then/s)[1].match(/`(\w+)`/g).map((x) => x.slice(1, -1)), missing = Object.entries(site.links).filter(([, x]) => !x.url).map(([k]) => k);
