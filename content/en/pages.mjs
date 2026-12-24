@@ -7,7 +7,7 @@ export default {
     title: 'Home',
     hero: { h: 'Your Honeycomb task, one clear step at a time.', p: 'You send the same prompt to two or three AI models, save proof of each chat, and say which one helped the user most.', go: 'Start now', help: 'I’m stuck' },
     pick: { h: 'What does your task compare?', two: { t: 'Two models', d: '`Task` and `GPT_ShoppingResearch`. A tie is allowed.' }, three: { t: 'Three models', d: '`Gemini Agent`, `Dots` and `Muse`. Rank them, no ties.' } },
-    ob: { t: 'New here? Start with Onboarding', d: 'Six short steps: the platform, where to get help, your accounts, and your first task.', cont: 'Continue Onboarding' },
+    ob: { t: 'New here? Start with Onboarding', d: 'Seven short steps: the platform, where to get help, your accounts, and your first task.', cont: 'Continue Onboarding', go: 'Start Onboarding' },
     how: { h: 'How a task works', items: [
       { t: 'Read', d: 'The user’s goal, the exact first prompt, the files.', route: 'task' },
       { t: 'Set up', d: 'The right account, model and mode. Take a screenshot.', route: 'proof' },
@@ -19,7 +19,7 @@ export default {
   },
 
   onboarding: {
-    title: 'Welcome to Honeycomb', nav: 'Overview', summary: 'New to Outlier, or to this project? Six short steps: the platform, where to get help, your accounts, and what to check before your first task.',
+    title: 'Welcome to Honeycomb', nav: 'Overview', summary: 'New to Outlier, or to this project? Seven short steps: the platform, where to get help, your accounts, and what to check before your first task.',
     calm: 'You don’t need to learn everything at once. Start with step 1.', go: 'Start step 1', cont: 'Continue', redo: 'Read it again', read: '{a} of {n} read'
   },
   dashboard: {
@@ -35,19 +35,34 @@ export default {
       { kind: 'cards', title: 'Where to ask', cols: 1, items: [
         { icon: 'news', t: 'Project Announcements', d: 'Important changes. Read these first.' },
         { icon: 'help', t: 'Project Help', d: 'Questions about instructions, tools or requirements.' },
-        { icon: 'chat', t: 'Direct message', d: 'A Quality Manager (QM), when you need help one to one. [Who is there when?](help/qms)' }
+        { icon: 'chat', t: 'Direct message', d: 'A Quality Manager (QM), when you need help one to one. [Who is available now?](qm-team)' }
       ] },
       { kind: 'links', items: [{ label: 'Honeycomb channel', link: 'channel' }] },
       { kind: 'callout', tone: 'warn', title: 'Never in a public thread', text: 'Logins, task IDs, or screenshots with personal details.' }
     ]
   },
   'war-room': {
-    title: 'War Room (WR)', nav: 'War Room', short: 'Live help from the project team', icon: 'meet', summary: 'A live call with the project team. Join, ask your question, and go back to your task.',
+    title: 'War Room (WR)', nav: 'War Room', short: 'Live help from the project team', icon: 'meet', summary: 'A live call with the project team, on Google Meet. Join, ask your question, and go back to your task.', open: { label: 'Join the War Room', link: 'warRoom', big: true },
     blocks: [
       { kind: 'list', title: 'Good reasons to join', items: ['You need help getting started.', 'A login, a model or a mode doesn’t work.', 'You’re not sure what a task asks for.', 'You’d like the guidelines or your feedback explained.'] },
-      { kind: 'links', items: [{ label: 'Join the War Room', link: 'warRoom' }] },
+      { kind: 'qmnow', title: 'Rather one to one?' },
       { kind: 'callout', title: 'Ask early', text: 'You don’t have to finish a task first.' }
     ]
+  },
+  'qm-team': {
+    title: 'QM team', short: 'Who is available now, on your own clock', icon: 'users', summary: 'A Quality Manager (QM) helps you one to one. All hours here are on your own clock.',
+    blocks: [
+      { kind: 'qms', id: 'hours' },
+      { kind: 'nums', id: 'ask', title: 'How to ask a QM', items: ['Choose a name. The QM’s profile opens on the Outlier Community.', 'Send a direct message: which model, which page of the task, and what happened. [Copy a template](help/message)', 'It can’t wait? Join the [War Room](war-room).'] },
+      { kind: 'callout', tone: 'warn', text: 'Never send passwords, and check that your screenshots show nothing private.' }
+    ],
+    w: {
+      label: 'Time zone', mine: 'My time: {z}', posted: 'Pacific time, as posted', clock: 'Now: {t}',
+      now: 'Available now', one: '1 QM is available now', many: '{n} QMs are available now', none: 'No QM is available right now', next: 'Next: {q}, {t}',
+      until: 'until {t}', today: 'today at {t}', tomorrow: 'tomorrow at {t}', day: '{d} at {t}', starts: 'Back {t}',
+      days: '{a} to {b}', range: '{a} to {b}', rangeOver: '{a} to {b} (next day)', holidays: 'Not on holidays', open: 'Hours not posted yet',
+      note: 'The QM team posts its hours in Pacific time (PST). Not all QMs are available on weekends.', more: 'All QMs and their hours'
+    }
   },
   accounts: {
     title: 'Accounts and subscriptions', nav: 'Accounts', short: 'Which account for which model', icon: 'lock', summary: 'Gemini uses the Google account from your task. For GPT, Dots and Muse the instructions disagree, so check your task first.',
@@ -103,8 +118,9 @@ export default {
   updates: {
     title: 'What’s new', icon: 'news', summary: 'Changes to the project and to this hub, newest first.',
     items: [
+      { date: '2026-12-24', t: 'A tour, the War Room and a Feedback button', d: 'Take the one-minute tour: it starts from [Onboarding](onboarding). The [War Room](war-room) is one click away. And you can send feedback from every page.' },
       { date: '2026-12-24', t: 'Gemini Agent has its own page', d: 'New: [How to open Gemini Agent](gemini-agent), step by step.' },
-      { date: '2026-12-24', t: 'QM team: working hours', d: 'See who is there and when, in [Get help](help/qms).' },
+      { date: '2026-12-24', t: 'QM team: hours on your own clock', d: 'See who is available now, and when the others are back, on the page [QM team](qm-team).' },
       { date: '2026-12-24', t: 'The Honeycomb Hub is open', d: 'Guides, clips, self-help and a Rating check, in English, German and Korean.' },
       { date: '2026-12-23', t: 'Guidelines: clearer setup', d: 'Two models: Gemini with Neon and Task on, and GPT with Shopping Research. Three models: Gemini Agent, from Gemini’s sidebar. New: what a selection screenshot must show. Tasks stay on the Web, and the rating rules are the same.' },
       { date: '2026-12-22', t: 'Guidelines: first version', d: 'The first published version.' }
@@ -348,9 +364,9 @@ export default {
   help: {
     title: 'Get help', icon: 'help', summary: 'Try self-help first: it’s the fastest. Then ask the project team.',
     blocks: [
-      { kind: 'cards', cols: 2, items: [{ icon: 'sparkle', t: 'Quick self-help', d: 'Type your problem, get the answer.', route: 'troubleshooting' }, { icon: 'meet', t: 'War Room', d: 'Live help from the project team.', route: 'war-room' }, { icon: 'chat', t: 'Outlier Community', d: 'News, questions, messages to a QM.', route: 'community' }, { icon: 'book', t: 'Full guidelines', d: 'Every rule, in one place.', route: 'guidelines' }] },
+      { kind: 'cards', cols: 2, items: [{ icon: 'sparkle', t: 'Quick self-help', d: 'Type your problem, get the answer.', route: 'troubleshooting' }, { icon: 'meet', t: 'War Room', d: 'Live help from the project team.', route: 'war-room' }, { icon: 'users', t: 'QM team', d: 'One to one. Who is available now?', route: 'qm-team' }, { icon: 'chat', t: 'Outlier Community', d: 'News, questions, messages to a QM.', route: 'community' }, { icon: 'book', t: 'Full guidelines', d: 'Every rule, in one place.', route: 'guidelines' }, { icon: 'eye', t: 'Tour of the hub', d: 'One minute: where everything is.', act: 'tour' }] },
       { kind: 'list', id: 'when', title: 'Always ask the team when', items: ['a login is missing, or neither Google account works,', 'Neon, Task, Shopping Research or Agent isn’t available,', 'the first prompt is missing or you’re not sure which model you need,', 'you can’t provide complete proof of a chat.'] },
-      { kind: 'qms', id: 'qms', title: 'QM team: working hours', lead: 'Need help one to one? Message a QM on the Outlier Community. Not all QMs are available on weekends.', head: ['Member', 'Working days', 'Hours (PST)'], days: 'Mon to Fri', range: '{a} to {b}', and: ' and ', noHolidays: 'not on holidays', unknown: 'Not posted yet', note: 'All times are in PST (Pacific Standard Time). In winter, Germany is 9 hours ahead and Korea 17 hours.' },
+      { kind: 'qmnow', id: 'qms', title: 'Message a QM' },
       { kind: 'copy', id: 'message', title: 'What to put in your message', text: 'Task: [two or three models]\nModel: [Task / GPT_ShoppingResearch / Gemini Agent / Dots / Muse]\nPage of the task: [for example Model Identity Verification]\nWhat happened: [one or two sentences]\nWhat I tried: [or "nothing yet"]' },
       { kind: 'callout', tone: 'warn', text: 'Never send passwords, and check that your screenshots show nothing private.' }
     ]

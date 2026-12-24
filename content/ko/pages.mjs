@@ -5,7 +5,7 @@ export default {
     title: '홈',
     hero: { h: 'Honeycomb 작업, 한 단계씩 쉽게.', p: '같은 프롬프트를 AI 모델 두세 개에 보내고, 대화마다 증빙 자료를 저장한 뒤, 어느 모델이 사용자에게 가장 도움이 되었는지 알려 주세요.', go: '시작하기', help: '막혔어요' },
     pick: { h: '작업에서 무엇을 비교하나요?', two: { t: '두 모델', d: '`Task`와 `GPT_ShoppingResearch`. 무승부도 됩니다.' }, three: { t: '세 모델', d: '`Gemini Agent`, `Dots`, `Muse`. 순위를 정하고, 무승부는 없습니다.' } },
-    ob: { t: '처음이세요? 온보딩부터 시작하세요', d: '짧은 여섯 단계: 플랫폼, 도움받는 곳, 계정, 첫 작업.', cont: '온보딩 이어서 하기' },
+    ob: { t: '처음이세요? 온보딩부터 시작하세요', d: '짧은 일곱 단계: 플랫폼, 도움받는 곳, 계정, 첫 작업.', cont: '온보딩 이어서 하기', go: '온보딩 시작' },
     how: { h: '작업 순서', items: [
       { t: '읽기', d: '사용자의 목표, 정확한 첫 프롬프트, 파일.' },
       { t: '설정하기', d: '맞는 계정, 모델, 모드. 스크린샷도 찍습니다.' },
@@ -17,7 +17,7 @@ export default {
   },
 
   onboarding: {
-    title: 'Honeycomb에 오신 것을 환영합니다', nav: '한눈에 보기', summary: 'Outlier나 이 프로젝트가 처음이세요? 짧은 여섯 단계로 플랫폼, 도움받는 곳, 계정, 첫 작업 전에 확인할 것을 알려 드립니다.',
+    title: 'Honeycomb에 오신 것을 환영합니다', nav: '한눈에 보기', summary: 'Outlier나 이 프로젝트가 처음이세요? 짧은 일곱 단계로 플랫폼, 도움받는 곳, 계정, 첫 작업 전에 확인할 것을 알려 드립니다.',
     calm: '한 번에 다 외울 필요는 없습니다. 1단계부터 시작하세요.', go: '1단계 시작', cont: '계속', redo: '다시 읽기', read: '{n}개 중 {a}개 읽음'
   },
   dashboard: {
@@ -33,19 +33,34 @@ export default {
       { title: '어디에 물어보나요?', items: [
         { t: 'Project Announcements', d: '중요한 변경 사항. 먼저 읽으세요.' },
         { t: 'Project Help', d: '지침, 도구, 요건에 대한 질문.' },
-        { t: '개인 메시지', d: '일대일 도움이 필요할 때 Quality Manager(QM)에게. [누가 언제 있나요?](help/qms)' }
+        { t: '개인 메시지', d: '일대일 도움이 필요할 때 Quality Manager(QM)에게. [지금 누가 있나요?](qm-team)' }
       ] },
       { items: [{ label: 'Honeycomb 채널' }] },
       { title: '공개 글에는 절대 올리지 마세요', text: '로그인 정보, 작업 ID, 개인 정보가 보이는 스크린샷.' }
     ]
   },
   'war-room': {
-    title: 'War Room (WR)', nav: 'War Room', short: '프로젝트 팀의 실시간 도움', summary: '프로젝트 팀과 함께하는 실시간 통화입니다. 들어와서 질문하고, 다시 작업으로 돌아가세요.',
+    title: 'War Room (WR)', nav: 'War Room', short: '프로젝트 팀의 실시간 도움', summary: '프로젝트 팀과 Google Meet으로 하는 실시간 통화입니다. 들어와서 질문하고, 다시 작업으로 돌아가세요.', open: { label: 'War Room 들어가기' },
     blocks: [
       { title: '이럴 때 들어오세요', items: ['시작하는 데 도움이 필요할 때.', '로그인, 모델, 모드가 작동하지 않을 때.', '작업이 무엇을 요구하는지 잘 모르겠을 때.', '가이드라인이나 피드백에 대한 설명이 필요할 때.'] },
-      { items: [{ label: 'War Room 들어가기' }] },
+      { title: '일대일이 더 편한가요?' },
       { title: '일찍 물어보세요', text: '작업을 끝낸 뒤가 아니어도 됩니다.' }
     ]
+  },
+  'qm-team': {
+    title: 'QM 팀', short: '지금 누가 있는지, 내 시간으로', summary: 'Quality Manager(QM)가 일대일로 도와드립니다. 여기 시간은 모두 내 시계 기준입니다.',
+    blocks: [
+      {},
+      { title: 'QM에게 물어보는 방법', items: ['이름을 고르세요. Outlier 커뮤니티에서 QM의 프로필이 열립니다.', '개인 메시지를 보내세요. 어느 모델인지, 작업의 어느 페이지인지, 무슨 일이 있었는지 쓰세요. [메시지 틀 복사하기](help/message)', '급한가요? [War Room](war-room)으로 오세요.'] },
+      { text: '비밀번호는 절대 보내지 말고, 스크린샷에 개인 정보가 없는지 확인하세요.' }
+    ],
+    w: {
+      label: '시간대', mine: '내 시간: {z}', posted: '태평양 시간(공지된 그대로)', clock: '지금: {t}',
+      now: '지금 있음', one: '지금 QM 1명이 있습니다', many: '지금 QM {n}명이 있습니다', none: '지금은 QM이 없습니다', next: '다음: {q}, {t}부터',
+      until: '{t}까지', today: '오늘 {t}', tomorrow: '내일 {t}', day: '{d} {t}', starts: '{t}부터',
+      days: '{a}~{b}', range: '{a}~{b}', rangeOver: '{a}~{b}(다음 날)', holidays: '공휴일 제외', open: '시간이 아직 공지되지 않음',
+      note: 'QM 팀은 시간을 태평양 시간(PST)으로 공지합니다. 주말에는 모든 QM이 있는 것은 아닙니다.', more: '모든 QM과 시간 보기'
+    }
   },
   accounts: {
     title: '계정과 구독', nav: '계정', short: '어느 모델에 어느 계정을 쓰는지', summary: 'Gemini에는 작업에 나오는 Google 계정을 씁니다. GPT, Dots, Muse는 안내가 서로 다르니 먼저 작업을 확인하세요.',
@@ -101,8 +116,9 @@ export default {
   updates: {
     title: '새 소식', summary: '프로젝트와 이 허브의 변경 사항입니다. 최신 소식이 맨 위에 있습니다.',
     items: [
+      { t: '둘러보기, War Room, 의견 버튼', d: '1분 둘러보기는 [온보딩](onboarding)에서 시작할 수 있습니다. [War Room](war-room)은 클릭 한 번이면 들어갑니다. 이제 모든 페이지에서 의견을 보낼 수 있습니다.' },
       { t: 'Gemini Agent 페이지가 생겼습니다', d: '새 페이지: [Gemini Agent 여는 방법](gemini-agent)을 단계별로 안내합니다.' },
-      { t: 'QM 팀 근무 시간', d: '누가 언제 있는지 [도움 받기](help/qms)에서 볼 수 있습니다.' },
+      { t: 'QM 팀: 내 시계로 보는 시간', d: '지금 누가 있는지, 다른 QM은 언제 오는지 [QM 팀](qm-team) 페이지에서 볼 수 있습니다.' },
       { t: 'Honeycomb Hub가 열렸습니다', d: '안내, 영상, 빠른 도움말, 평가 점검을 한국어, 영어, 독일어로 볼 수 있습니다.' },
       { t: '가이드라인: 설정이 더 명확해졌습니다', d: '두 모델: Neon을 선택하고 Task를 켠 Gemini, 그리고 Shopping Research를 쓰는 GPT. 세 모델: Gemini 사이드바에 있는 Gemini Agent. 새 내용: 선택 화면 스크린샷에 나와야 하는 것. 작업은 계속 웹에서만 하고, 평가 규칙은 같습니다.' },
       { t: '가이드라인: 첫 버전', d: '처음 공개된 버전입니다.' }
@@ -345,9 +361,9 @@ export default {
   help: {
     title: '도움 받기', summary: '먼저 빠른 도움말을 써 보세요. 가장 빠릅니다. 그다음 프로젝트 팀에 물어보세요.',
     blocks: [
-      { items: [{ t: '빠른 도움말', d: '문제를 입력하면 답이 나옵니다.' }, { t: 'War Room', d: '프로젝트 팀의 실시간 도움.' }, { t: 'Outlier 커뮤니티', d: '소식, 질문, QM에게 메시지.' }, { t: '전체 가이드라인', d: '모든 규칙을 한곳에서.' }] },
+      { items: [{ t: '빠른 도움말', d: '문제를 입력하면 답이 나옵니다.' }, { t: 'War Room', d: '프로젝트 팀의 실시간 도움.' }, { t: 'QM 팀', d: '일대일 도움. 지금 누가 있나요?' }, { t: 'Outlier 커뮤니티', d: '소식, 질문, QM에게 메시지.' }, { t: '전체 가이드라인', d: '모든 규칙을 한곳에서.' }, { t: '허브 둘러보기', d: '1분이면 어디에 무엇이 있는지 알 수 있습니다.' }] },
       { title: '이럴 때는 꼭 팀에 물어보세요', items: ['로그인 정보가 없거나 두 Google 계정이 모두 안 될 때', 'Neon, Task, Shopping Research, Agent를 쓸 수 없을 때', '첫 프롬프트가 없거나 어느 모델인지 확실하지 않을 때', '대화의 완전한 증빙을 낼 수 없을 때'] },
-      { title: 'QM 팀 근무 시간', lead: '개별 도움이 필요한가요? Outlier 커뮤니티에서 QM에게 메시지를 보내세요. 주말에는 모든 QM이 있는 것은 아닙니다.', head: ['이름', '근무일', '시간(PST)'], days: '월~금', range: '{a}~{b}', and: ', ', noHolidays: '공휴일 제외', unknown: '아직 공지되지 않음', note: '모든 시간은 PST(태평양 표준시)입니다. 겨울에는 한국이 17시간, 독일이 9시간 빠릅니다.' },
+      { title: 'QM에게 메시지 보내기' },
       { title: '메시지에 쓸 내용', text: '작업: [두 모델 또는 세 모델]\n모델: [Task / GPT_ShoppingResearch / Gemini Agent / Dots / Muse]\n작업 페이지: [예: Model Identity Verification]\n무슨 일이 있었는지: [한두 문장]\n해 본 것: [없으면 “아직 없음”]' },
       { text: '비밀번호는 절대 보내지 말고, 스크린샷에 개인 정보가 없는지 확인하세요.' }
     ]

@@ -5,6 +5,22 @@ export default {
   isNew: 'New here?', pages: 'Pages in this section', hubSections: 'Sections', menu: 'Menu', close: 'Close', language: 'Language',
   themeDark: 'Switch to the dark theme', themeLight: 'Switch to the light theme',
   selfHelp: 'Self-help', selfHelpTip: 'Type your problem, get the answer (Ctrl+F on any page)',
+  feedback: 'Feedback', feedbackTip: 'Something unclear, wrong or missing? Tell us',
+  tour: {
+    start: 'Take the tour', time: '1 min', end: 'End the tour', stop: '{a} of {n}',
+    hello: { t: 'Welcome to the Honeycomb Hub', d: 'Take a one-minute tour. It shows you where everything is.', go: 'Start the tour', no: 'Not now' },
+    stops: [
+      { t: 'Everything has its place', d: 'Here you find all pages, sorted into sections.' },
+      { t: 'New here? Start with Onboarding', d: 'Seven short steps: the platform, where to get help, your accounts, and your first task.' },
+      { t: 'Two models or three?', d: 'Choose what your task compares. The hub then shows you the right steps everywhere.' },
+      { t: 'Stuck?', d: 'Type your problem and you get the answer. This works on every page.' },
+      { t: 'Your task, step by step', d: 'Keep this page open next to your task, and go through it step by step.' },
+      { t: 'Check your ratings', d: 'Enter them before you submit. You see at once whether they fit together.' },
+      { t: 'Talk to a person', d: 'See which QM is available now, on your own clock. The War Room is a live call with the team.' },
+      { t: 'Tell us what’s missing', d: 'Something is unclear or wrong? You can send feedback from every page.' }
+    ],
+    bye: { t: 'That’s it!', d: 'You’re new here? Go on with Onboarding. You already have a task? Go through it step by step.', go: 'Start Onboarding', task: 'To my task' }
+  },
   search: 'Search the hub', searchPh: 'Search, or type your problem', searchShort: 'Search', answer: 'Answer', nothing: 'Nothing found for “{q}”. Try fewer or other words.',
   copy: 'Copy', copied: 'Copied', copyFail: 'Select and copy', enlarge: 'Enlarge',
   do: 'Do', dont: 'Don’t', next: 'Next', back: 'Back', nextUp: 'Next', steps: 'Steps', stepOf: 'Step {a} of {n}',

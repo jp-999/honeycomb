@@ -20,7 +20,7 @@ const load = async (l, name) => (existsSync(at('content', l, name + '.mjs')) ? (
 
 /* ---------- a translation laid over English ---------- */
 /* These come from English in every language: how a page is built, and the task's own labels, which stay in English. */
-const FIXED = new Set(['kind', 'id', 'icon', 'tone', 'mock', 'shot', 'mode', 'clip', 'clip2', 'route', 'link', 'key', 'cols', 'type', 'date', 'pick', 'to', 'start', 'url', 'name', 'n']);
+const FIXED = new Set(['kind', 'id', 'icon', 'tone', 'mock', 'shot', 'mode', 'clip', 'clip2', 'route', 'link', 'key', 'cols', 'type', 'date', 'pick', 'to', 'start', 'url', 'name', 'n', 'act']);
 const official = (path) => /: pages\.examples\.good\.\d+\.(f|c)$/.test(path); /* a finished rating: exact options and English comments */
 const fixed = (path, k, v) => official(`${path}.${k}`) || (/: task$/.test(path) && k !== 'steps') /* the order of the steps */ || (FIXED.has(k) && typeof v !== 'object' && !/: ui\b/.test(path));
 /* Nothing to translate: no words left once labels, numbers and signs are gone. */
@@ -84,7 +84,7 @@ const sizeOfWebp = (p) => {
 /* ---------- everything the page needs ---------- */
 export async function collect() {
   const site = JSON.parse(read('content/site.json')), en = {}, lang = {};
-  delete site.feedback.about;
+  delete site.feedback.about; delete site.qms.about;
   site.clipOrder = site.clips; const media = [];
   site.clips = Object.fromEntries(site.clipOrder.map((id) => {
     const c = CLIPS.find((x) => x.id === id), src = `media/clips/${id}.mp4`, poster = `media/posters/${id}.webp`;
@@ -143,7 +143,7 @@ function check(site, lang) {
 }
 
 /* ---------- the page ---------- */
-const SCRIPTS = ['core', 'art', 'mocks', 'blocks', 'search', 'faq', 'check', 'track', 'mp4', 'splitter', 'pages', 'main'];
+const SCRIPTS = ['core', 'art', 'mocks', 'blocks', 'search', 'faq', 'check', 'track', 'hours', 'qm', 'mp4', 'splitter', 'pages', 'tour', 'main'];
 const safe = (s) => s.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
 export function page(variant, { data, media }) {
   const json = JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');

@@ -5,7 +5,7 @@ export default {
     title: 'Start',
     hero: { h: 'Deine Honeycomb-Aufgabe, Schritt für Schritt.', p: 'Du schickst zwei oder drei KI-Modellen denselben Prompt, sicherst Nachweise für jede Unterhaltung und sagst, welches Modell am meisten geholfen hat.', go: 'Loslegen', help: 'Ich komme nicht weiter' },
     pick: { h: 'Was vergleicht deine Aufgabe?', two: { t: 'Zwei Modelle', d: '`Task` und `GPT_ShoppingResearch`. Unentschieden ist erlaubt.' }, three: { t: 'Drei Modelle', d: '`Gemini Agent`, `Dots` und `Muse`. Rangfolge, kein Unentschieden.' } },
-    ob: { t: 'Neu hier? Beginn mit dem Onboarding', d: 'Sechs kurze Schritte: die Plattform, wo du Hilfe bekommst, deine Konten und deine erste Aufgabe.', cont: 'Onboarding fortsetzen' },
+    ob: { t: 'Neu hier? Beginn mit dem Onboarding', d: 'Sieben kurze Schritte: die Plattform, wo du Hilfe bekommst, deine Konten und deine erste Aufgabe.', cont: 'Onboarding fortsetzen', go: 'Onboarding starten' },
     how: { h: 'So läuft eine Aufgabe ab', items: [
       { t: 'Lesen', d: 'Das Ziel des Nutzers, der genaue erste Prompt, die Dateien.' },
       { t: 'Einrichten', d: 'Richtiges Konto, Modell und Modus. Dann ein Screenshot.' },
@@ -17,7 +17,7 @@ export default {
   },
 
   onboarding: {
-    title: 'Willkommen bei Honeycomb', nav: 'Überblick', summary: 'Neu bei Outlier oder in diesem Projekt? Sechs kurze Schritte: die Plattform, wo du Hilfe bekommst, deine Konten und was du vor deiner ersten Aufgabe prüfst.',
+    title: 'Willkommen bei Honeycomb', nav: 'Überblick', summary: 'Neu bei Outlier oder in diesem Projekt? Sieben kurze Schritte: die Plattform, wo du Hilfe bekommst, deine Konten und was du vor deiner ersten Aufgabe prüfst.',
     calm: 'Du musst nicht alles auf einmal lernen. Beginn mit Schritt 1.', go: 'Schritt 1 starten', cont: 'Weiter', redo: 'Noch einmal lesen', read: '{a} von {n} gelesen'
   },
   dashboard: {
@@ -33,19 +33,34 @@ export default {
       { title: 'Wo du fragen kannst', items: [
         { t: 'Project Announcements', d: 'Wichtige Änderungen. Lies sie zuerst.' },
         { t: 'Project Help', d: 'Fragen zu Anleitungen, Tools oder Anforderungen.' },
-        { t: 'Direktnachricht', d: 'An einen Quality Manager (QM), wenn du persönlich Hilfe brauchst. [Wer ist wann da?](help/qms)' }
+        { t: 'Direktnachricht', d: 'An einen Quality Manager (QM), wenn du persönlich Hilfe brauchst. [Wer ist gerade da?](qm-team)' }
       ] },
       { items: [{ label: 'Honeycomb-Kanal' }] },
       { title: 'Nie in einem öffentlichen Beitrag', text: 'Zugangsdaten, Aufgaben-IDs oder Screenshots mit persönlichen Angaben.' }
     ]
   },
   'war-room': {
-    title: 'War Room (WR)', nav: 'War Room', short: 'Live-Hilfe vom Projektteam', summary: 'Ein Live-Call mit dem Projektteam. Komm dazu, stell deine Frage und mach mit deiner Aufgabe weiter.',
+    title: 'War Room (WR)', nav: 'War Room', short: 'Live-Hilfe vom Projektteam', summary: 'Ein Live-Call mit dem Projektteam über Google Meet. Komm dazu, stell deine Frage und mach mit deiner Aufgabe weiter.', open: { label: 'Zum War Room' },
     blocks: [
       { title: 'Gute Gründe, dazuzukommen', items: ['Du brauchst Hilfe beim Einstieg.', 'Eine Anmeldung, ein Modell oder ein Modus funktioniert nicht.', 'Du weißt nicht genau, was eine Aufgabe verlangt.', 'Du möchtest die Richtlinien oder dein Feedback erklärt bekommen.'] },
-      { items: [{ label: 'Zum War Room' }] },
+      { title: 'Lieber persönlich?' },
       { title: 'Frag früh', text: 'Du musst nicht erst eine Aufgabe fertig haben.' }
     ]
+  },
+  'qm-team': {
+    title: 'QM-Team', short: 'Wer gerade da ist, auf deiner Uhr', summary: 'Ein Quality Manager (QM) hilft dir persönlich. Alle Zeiten hier stehen auf deiner Uhr.',
+    blocks: [
+      {},
+      { title: 'So fragst du einen QM', items: ['Wähl einen Namen. Das Profil des QM öffnet sich in der Outlier Community.', 'Schick eine Direktnachricht: welches Modell, welche Seite der Aufgabe und was passiert ist. [Vorlage kopieren](help/message)', 'Es ist dringend? Komm in den [War Room](war-room).'] },
+      { text: 'Schick nie Passwörter, und achte darauf, dass deine Screenshots nichts Privates zeigen.' }
+    ],
+    w: {
+      label: 'Zeitzone', mine: 'Meine Zeit: {z}', posted: 'Pazifische Zeit, wie angegeben', clock: 'Jetzt: {t}',
+      now: 'Gerade da', one: '1 QM ist gerade da', many: '{n} QMs sind gerade da', none: 'Gerade ist kein QM da', next: 'Als Nächstes: {q}, {t}',
+      until: 'bis {t}', today: 'heute um {t}', tomorrow: 'morgen um {t}', day: '{d} um {t}', starts: 'Wieder da: {t}',
+      days: '{a} bis {b}', range: '{a} bis {b}', rangeOver: '{a} bis {b} (am nächsten Tag)', holidays: 'Nicht an Feiertagen', open: 'Zeiten noch nicht bekannt',
+      note: 'Das QM-Team gibt seine Zeiten in pazifischer Zeit (PST) an. Am Wochenende sind nicht alle QMs da.', more: 'Alle QMs und ihre Zeiten'
+    }
   },
   accounts: {
     title: 'Konten und Abos', nav: 'Konten', short: 'Welches Konto für welches Modell', summary: 'Für Gemini nimmst du das Google-Konto aus deiner Aufgabe. Für GPT, Dots und Muse widersprechen sich die Anleitungen, darum sieh zuerst in deiner Aufgabe nach.',
@@ -101,8 +116,9 @@ export default {
   updates: {
     title: 'Was ist neu', summary: 'Änderungen am Projekt und an diesem Hub, das Neueste zuerst.',
     items: [
+      { t: 'Ein Rundgang, der War Room und ein Feedback-Knopf', d: 'Mach den Rundgang von einer Minute: Er startet beim [Onboarding](onboarding). In den [War Room](war-room) kommst du mit einem Klick. Und Feedback geht jetzt von jeder Seite aus.' },
       { t: 'Gemini Agent hat eine eigene Seite', d: 'Neu: [So öffnest du Gemini Agent](gemini-agent), Schritt für Schritt.' },
-      { t: 'QM-Team: Arbeitszeiten', d: 'Wer wann da ist, steht unter [Hilfe bekommen](help/qms).' },
+      { t: 'QM-Team: Zeiten auf deiner Uhr', d: 'Wer gerade da ist und wann die anderen wieder da sind, steht auf der Seite [QM-Team](qm-team).' },
       { t: 'Der Honeycomb Hub ist da', d: 'Anleitungen, Clips, Schnellhilfe und ein Bewertungs-Check, auf Deutsch, Englisch und Koreanisch.' },
       { t: 'Richtlinien: klarere Einrichtung', d: 'Zwei Modelle: Gemini mit Neon und eingeschaltetem Task, und GPT mit Shopping Research. Drei Modelle: Gemini Agent, aus der Seitenleiste von Gemini. Neu: was ein Screenshot der Auswahl zeigen muss. Aufgaben bleiben im Web, die Bewertungsregeln sind gleich.' },
       { t: 'Richtlinien: erste Fassung', d: 'Die erste veröffentlichte Fassung.' }
@@ -345,9 +361,9 @@ export default {
   help: {
     title: 'Hilfe bekommen', summary: 'Versuch zuerst die Schnellhilfe, das geht am schnellsten. Frag dann das Projektteam.',
     blocks: [
-      { items: [{ t: 'Schnellhilfe', d: 'Problem eintippen, Antwort bekommen.' }, { t: 'War Room', d: 'Live-Hilfe vom Projektteam.' }, { t: 'Outlier Community', d: 'Neuigkeiten, Fragen, Nachrichten an einen QM.' }, { t: 'Alle Richtlinien', d: 'Jede Regel an einem Ort.' }] },
+      { items: [{ t: 'Schnellhilfe', d: 'Problem eintippen, Antwort bekommen.' }, { t: 'War Room', d: 'Live-Hilfe vom Projektteam.' }, { t: 'QM-Team', d: 'Persönliche Hilfe. Wer ist gerade da?' }, { t: 'Outlier Community', d: 'Neuigkeiten, Fragen, Nachrichten an einen QM.' }, { t: 'Alle Richtlinien', d: 'Jede Regel an einem Ort.' }, { t: 'Rundgang durch den Hub', d: 'Eine Minute: wo alles ist.' }] },
       { title: 'Frag das Team immer, wenn', items: ['Zugangsdaten fehlen oder beide Google-Konten nicht funktionieren,', 'Neon, Task, Shopping Research oder Agent nicht verfügbar ist,', 'der erste Prompt fehlt oder du nicht sicher bist, welches Modell du brauchst,', 'du eine Unterhaltung nicht vollständig nachweisen kannst.'] },
-      { title: 'QM-Team: Arbeitszeiten', lead: 'Du brauchst persönlich Hilfe? Schreib einem QM in der Outlier Community. Am Wochenende sind nicht alle QMs da.', head: ['Mitglied', 'Arbeitstage', 'Zeiten (PST)'], days: 'Mo bis Fr', range: '{a} bis {b}', and: ' und ', noHolidays: 'nicht an Feiertagen', unknown: 'Noch nicht bekannt', note: 'Alle Zeiten sind in PST (Pacific Standard Time). Im Winter ist es in Deutschland 9 Stunden später und in Korea 17 Stunden.' },
+      { title: 'Schreib einem QM' },
       { title: 'Das gehört in deine Nachricht', text: 'Aufgabe: [zwei oder drei Modelle]\nModell: [Task / GPT_ShoppingResearch / Gemini Agent / Dots / Muse]\nSeite der Aufgabe: [zum Beispiel Model Identity Verification]\nWas passiert ist: [ein, zwei Sätze]\nWas ich versucht habe: [oder „noch nichts“]' },
       { text: 'Schick nie Passwörter, und achte darauf, dass deine Screenshots nichts Privates zeigen.' }
     ]

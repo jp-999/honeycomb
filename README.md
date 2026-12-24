@@ -43,7 +43,9 @@ English holds the whole structure. German and Korean hold the same shape with on
 | Self-help answers | `content/<lang>/faq.mjs`. An answer's id is its link, so never rename it. |
 | Full guidelines | `content/<lang>/guidelines.md` |
 | Links, the order of pages, the feedback form | `content/site.json` |
-| The QM team's working hours | `qms` in `content/site.json`, once for all languages |
+| The QM team's working hours | `qms` in `content/site.json`, once for all languages, in the time zone the team posts them in. The page shows them on each visitor's own clock (`src/hours.js`, `src/qm.js`). |
+| The War Room's address | `links.warRoom` in `content/site.json` |
+| The tour | its stops in `src/tour.js`, its words in `content/<lang>/ui.mjs` → `tour`, in the same order |
 | Words of buttons and menus | `content/<lang>/ui.mjs` |
 | Rating check and Video splitter | words in `content/<lang>/tools.mjs`, rules in `src/check.js`, splitter in `src/splitter.js` |
 | What's new | `updates.items` in `content/<lang>/pages.mjs`, and `updated` in `content/site.json` |
@@ -52,7 +54,7 @@ English holds the whole structure. German and Korean hold the same shape with on
 
 In texts, `**bold**` is bold, `` `Label` `` is a label exactly as the task shows it (it stays English in every language), and `[text](page/part)` is a link inside the hub.
 
-**Links still to add** in `content/site.json`: `guidelines` (the official guidelines), `channel` (the Honeycomb channel) and `warRoom`. Until then the hub shows "link coming soon". Only add an address you have opened yourself. The `Subscription Reimbursement Form` needs no link here: the hub sends people to the one in their task.
+**Links still to add** in `content/site.json`: `guidelines` (the official guidelines) and `channel` (the Honeycomb channel). Until then the hub shows "link coming soon". Only add an address you have opened yourself. The `Subscription Reimbursement Form` needs no link here: the hub sends people to the one in their task.
 
 **Someone didn't find an answer?** Add their words to `tests/questions.mjs`, then to that answer's other ways to ask in `content/<lang>/faq.mjs`, and run `npm test`.
 

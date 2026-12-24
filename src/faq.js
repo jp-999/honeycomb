@@ -98,7 +98,7 @@
       }
       const k = HC.t('faq.keys');
       d.setAttribute('aria-label', HC.t('faq.title'));
-      d.innerHTML = `<header>${HC.art.bee()}<b>${HC.te('faq.title')}</b><button type="button" class="ib" data-x aria-label="${HC.te('close')}">${I('x', 20)}</button></header><div class="spot-b"></div><footer><span><kbd>↑</kbd><kbd>↓</kbd>${esc(k[0])}</span><span><kbd>Enter</kbd>${esc(k[1])}</span><span><kbd>Esc</kbd>${esc(k[2])}</span><span><kbd>${MAC ? '⌘' : 'Ctrl'}</kbd><kbd>F</kbd>${esc(k[3])}</span></footer>`;
+      d.innerHTML = `<header role="presentation">${HC.art.bee()}<b>${HC.te('faq.title')}</b><button type="button" class="ib" data-x aria-label="${HC.te('close')}">${I('x', 20)}</button></header><div class="spot-b"></div><footer><span><kbd>↑</kbd><kbd>↓</kbd>${esc(k[0])}</span><span><kbd>Enter</kbd>${esc(k[1])}</span><span><kbd>Esc</kbd>${esc(k[2])}</span><span><kbd>${MAC ? '⌘' : 'Ctrl'}</kbd><kbd>F</kbd>${esc(k[3])}</span></footer>`;
       const w = HC.selfHelp(HC.$('.spot-b', d), { window: true });
       back = doc.activeElement; d.showModal(); w.focus();
     },
