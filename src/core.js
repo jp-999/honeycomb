@@ -23,6 +23,7 @@
   const write = () => { try { root.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage blocked: keep going */ } };
   HC.save = (now) => { clearTimeout(t); if (now) write(); else t = setTimeout(write, 120); };
   root.addEventListener('pagehide', write); /* the last change counts too */
+  HC.saves = (() => { try { root.localStorage.setItem(KEY + ':try', '1'); root.localStorage.removeItem(KEY + ':try'); return true; } catch (e) { return false; } })();
 
   /* ---------- the language ----------
      The link's own (?lang=de), then the one chosen before, then the browser's, then English. */

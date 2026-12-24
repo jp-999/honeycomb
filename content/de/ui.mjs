@@ -5,6 +5,22 @@ export default {
   isNew: 'Neu hier?', pages: 'Seiten in diesem Bereich', hubSections: 'Bereiche', menu: 'Menü', close: 'Schließen', language: 'Sprache',
   themeDark: 'Zum dunklen Design wechseln', themeLight: 'Zum hellen Design wechseln',
   selfHelp: 'Schnellhilfe', selfHelpTip: 'Problem eintippen, Antwort bekommen (Strg+F auf jeder Seite)',
+  feedback: 'Feedback', feedbackTip: 'Etwas ist unklar, falsch oder fehlt? Sag es uns',
+  tour: {
+    start: 'Rundgang machen', time: '1 Min.', end: 'Rundgang beenden', stop: '{a} von {n}',
+    hello: { t: 'Willkommen im Honeycomb Hub', d: 'Mach einen Rundgang von einer Minute. Er zeigt dir, wo alles ist.', go: 'Rundgang starten', no: 'Jetzt nicht' },
+    stops: [
+      { t: 'Alles hat seinen Platz', d: 'Hier findest du alle Seiten, nach Bereichen sortiert.' },
+      { t: 'Neu hier? Beginn mit dem Onboarding', d: 'Sieben kurze Schritte: die Plattform, wo du Hilfe bekommst, deine Konten und deine erste Aufgabe.' },
+      { t: 'Zwei Modelle oder drei?', d: 'Wähl aus, was deine Aufgabe vergleicht. Der Hub zeigt dir dann überall die richtigen Schritte.' },
+      { t: 'Du kommst nicht weiter?', d: 'Tipp dein Problem ein und du bekommst die Antwort. Das geht auf jeder Seite.' },
+      { t: 'Deine Aufgabe, Schritt für Schritt', d: 'Lass diese Seite neben deiner Aufgabe offen und geh sie Schritt für Schritt durch.' },
+      { t: 'Prüf deine Bewertung', d: 'Gib sie ein, bevor du abschickst. Du siehst sofort, ob alles zusammenpasst.' },
+      { t: 'Sprich mit einem Menschen', d: 'Sieh nach, welcher QM gerade da ist, auf deiner Uhr. Der War Room ist ein Live-Call mit dem Team.' },
+      { t: 'Sag uns, was fehlt', d: 'Etwas ist unklar oder falsch? Feedback kannst du von jeder Seite aus schicken.' }
+    ],
+    bye: { t: 'Das war’s!', d: 'Du bist neu hier? Mach mit dem Onboarding weiter. Du hast schon eine Aufgabe? Geh sie Schritt für Schritt durch.', go: 'Onboarding starten', task: 'Zu meiner Aufgabe' }
+  },
   search: 'Im Hub suchen', searchPh: 'Suchen oder Problem eintippen', searchShort: 'Suchen', answer: 'Antwort', nothing: 'Nichts gefunden für „{q}“. Versuch es mit weniger oder anderen Wörtern.',
   copy: 'Kopieren', copied: 'Kopiert', copyFail: 'Markieren und kopieren', enlarge: 'Vergrößern',
   do: 'Mach das', dont: 'Lass das', next: 'Weiter', back: 'Zurück', nextUp: 'Als Nächstes', steps: 'Schritte', stepOf: 'Schritt {a} von {n}',

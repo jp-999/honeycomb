@@ -12,15 +12,15 @@
   const arrow = (n) => I('arrow', n || 16);
 
   /* ---------- every place in the hub, for the search and for the names on buttons ---------- */
-  const SKIP = new Set(['kind', 'id', 'icon', 'tone', 'mock', 'shot', 'mode', 'alt', 'key', 'route', 'link', 'links', 'clip', 'clip2', 'cols', 'type', 'date', 'nodes', 'start', 'pick', 'n']);
+  const SKIP = new Set(['kind', 'id', 'icon', 'tone', 'mock', 'shot', 'mode', 'alt', 'key', 'route', 'link', 'links', 'clip', 'clip2', 'cols', 'type', 'date', 'nodes', 'start', 'pick', 'n', 'act']);
   const words = (x) => (typeof x === 'string' ? HC.plain(x) : Array.isArray(x) ? x.map(words).join(' ') : x && typeof x === 'object' ? Object.keys(x).filter((k) => !SKIP.has(k)).map((k) => words(x[k])).join(' ') : '');
   const flat = (list) => (list || []).reduce((a, b) => a.concat(b, b.kind === 'byType' ? flat(b.two.concat(b.three)) : []), []);
   HC.places = () => {
     const out = [], T = HC.D.task, sec = (id) => HC.t('sections.' + HC.sectionOf(id).id), add = (r, t, p, x) => out.push({ r, t: HC.plain(t), p, x: words(x).replace(/\s+/g, ' ').trim() });
     ORDER.forEach((id) => {
       const p = P(id), bl = flat(p.blocks), name = HC.plain(p.title);
-      add(id, name, sec(id), [p.summary, p.nav, id === 'home' ? [p.hero.p, p.how.items] : bl.filter((b) => !(b.id && b.title)), id === 'glossary' ? p.items : '', id === 'examples' ? [p.good, p.bad] : '']);
-      bl.forEach((b) => { if (b.id && b.title) add(`${id}/${b.id}`, b.title, name, b.kind === 'finder' ? p.drivers : b.kind === 'qms' ? [b.lead, b.note, HC.site.qms.team.map((q) => '@' + q.name)] : b); if (b.kind === 'qa') b.items.forEach((q) => add(`${id}/q-${q.id}`, q.q, name, [q.a, q.steps])); });
+      add(id, name, sec(id), [p.summary, p.nav, id === 'home' ? [p.hero.p, p.how.items] : bl.filter((b) => !(b.id && b.title)), id === 'glossary' ? p.items : '', id === 'qm-team' ? HC.site.qms.team.map((q) => '@' + q.name) : '', id === 'examples' ? [p.good, p.bad] : '']);
+      bl.forEach((b) => { if (b.id && b.title) add(`${id}/${b.id}`, b.title, name, b.kind === 'finder' ? p.drivers : b); if (b.kind === 'qa') b.items.forEach((q) => add(`${id}/q-${q.id}`, q.q, name, [q.a, q.steps])); });
       if (p.helper) add(id, p.helper.title, name, [p.helper.intro]);
       if (id === 'task') [...new Set(T.two.concat(T.three))].forEach((k) => { const s = T.steps[k]; add('task/' + k, s.title, name, [s.name, s.do, s.note, s.more]); });
       if (id === 'videos') HC.site.clipOrder.forEach((k) => add('videos/' + k, HC.clip(k).title, name, ''));
@@ -41,11 +41,13 @@
   const head = (id, o) => {
     const p = P(id), s = HC.sectionOf(id), first = s.pages[0], k = s.id === 'onboarding' ? s.pages.indexOf(id) : 0;
     const crumb = k ? `<a href="#onboarding">${HC.te('sections.onboarding')}</a> · ${HC.te('stepOf', { a: k, n: s.pages.length - 1 })}` : id === first ? HC.te('sections.' + s.id) : `<a href="#${first}">${HC.te('sections.' + s.id)}</a>`;
-    return `<header class="ph"><p class="crumb">${crumb}</p><h1 tabindex="-1">${rich(p.title)}</h1>${p.summary ? `<p class="sum">${rich(p.summary)}</p>` : ''}${p.open && !(o && o.bare) ? `<p class="row ph-b">${HC.go(p.open, 'btn')}</p>` : ''}</header>`;
+    return `<header class="ph"><p class="crumb">${crumb}</p><h1 tabindex="-1">${rich(p.title)}</h1>${p.summary ? `<p class="sum">${rich(p.summary)}</p>` : ''}${p.open && !(o && o.bare) ? `<p class="row ph-b">${HC.go(p.open, p.open.big ? 'btn pri big' : 'btn')}</p>` : ''}</header>`;
   };
   const fin = (f, cls) => `<div class="fin${cls || ''}">${A.bee()}<div><b>${rich(f.t)}</b><p>${rich(f.d)}</p></div>${f.go ? `<a class="btn pri" href="#start">${esc(f.go)} ${arrow()}</a>` : ''}</div>`;
   /* The card at the end: what comes next in the hub's own order. */
   const nextCard = (id) => { const n = ORDER[ORDER.indexOf(id) + 1]; return n ? `<a class="next" href="#${n}"><span><small>${HC.te('nextUp')}</small><b>${esc(HC.navName(n))}</b></span>${arrow(20)}</a>` : ''; };
+
+  const tourButton = (cls) => `<button type="button" class="btn${cls ? ' ' + cls : ''}" data-tour>${I('eye', 18)} ${HC.te('tour.start')} <i>${HC.te('tour.time')}</i></button>`;
 
   const clips = () => HC.site.clipOrder;
   const R = {}, M = {}; /* R: a page's own drawing. M: what to start once it's on screen. */
@@ -56,9 +58,9 @@
   HC.isNew = () => { const r = readCount(); return r.n < r.list.length; };
   R.home = (p) => {
     const r = readCount();
-    return `<div class="hero"><div class="hero-c"><h1 tabindex="-1">${rich(p.hero.h)}</h1><p>${rich(p.hero.p)}</p><div class="row"><a class="btn pri big" href="#start">${esc(p.hero.go)} ${arrow(18)}</a><button type="button" class="btn big" data-spot>${I('sparkle', 18)} ${esc(p.hero.help)}</button></div></div>${A.hero()}</div>
+    return `<div class="hero"><div class="hero-c"><h1 tabindex="-1">${rich(p.hero.h)}</h1><p>${rich(p.hero.p)}</p><div class="row"><a class="btn pri big" href="#start">${esc(p.hero.go)} ${arrow(18)}</a><span class="starry"><button type="button" class="btn big glow stuck" data-spot>${A.sheen()}${I('sparkle', 18)} <span>${esc(p.hero.help)}</span></button>${A.sparks()}</span></div></div>${A.hero()}</div>
+      ${HC.isNew() ? `<section class="obh glow" aria-labelledby="obh-t">${A.sheen()}${A.bee()}<div><h2 id="obh-t">${rich(r.n ? p.ob.cont : p.ob.t)}</h2><p>${rich(r.n ? HC.fmt(P('onboarding').read, { a: r.n, n: r.list.length }) : p.ob.d)}</p></div><div class="row"><a class="btn pri" href="#${r.n ? r.list.filter((id) => !S.pos['read:' + id])[0] : 'onboarding'}">${esc(r.n ? P('onboarding').cont : p.ob.go)} ${arrow()}</a>${tourButton()}</div></section>` : ''}
       <section class="blk"><h2>${rich(p.pick.h)}</h2><div class="pick">${['two', 'three'].map((k) => `<a href="#task" data-pick="${k}">${cluster(k === 'two' ? 2 : 3)}<span><b>${rich(p.pick[k].t)}</b><span class="d">${rich(p.pick[k].d)}</span></span>${arrow(20)}</a>`).join('')}</div></section>
-      ${HC.isNew() ? `<a class="obh" href="#onboarding">${A.bee()}<span><b>${rich(r.n ? p.ob.cont : p.ob.t)}</b><small>${rich(r.n ? HC.fmt(P('onboarding').read, { a: r.n, n: r.list.length }) : p.ob.d)}</small></span>${arrow(20)}</a>` : ''}
       <section class="blk"><h2>${rich(p.how.h)}</h2><ol class="flow5">${p.how.items.map((x, i) => `<li><a href="#${x.route}">${A.hex(i + 1)}<b>${rich(x.t)}</b><small>${rich(x.d)}</small></a></li>`).join('')}</ol></section>
       <section class="blk"><div class="sec-h"><h2>${rich(p.watch.h)}</h2><a class="lk" href="#videos">${esc(p.watch.all)} ${arrow(14)}</a></div><div class="plist">${HC.video('overview', { bare: true })}<ol class="pl-l">${clips().slice(1).map((id, i) => `<li><a href="#videos/${id}" class="${S.pos['saw:' + id] ? 'seen' : ''}">${A.hex(i + 2)}<span>${esc(HC.clip(id).title)}</span><i>${HC.mmss(HC.site.clips[id].seconds)}</i></a></li>`).join('')}</ol></div></section>`;
   };
@@ -74,13 +76,13 @@
   const obTrail = (at) => A.trail(obPages().map((id) => ({ label: HC.navName(id), href: '#' + id, seen: !!S.pos['read:' + id] })), at, { from: obLast >= 0 && at >= 0 ? obLast : at });
   R.onboarding = (p) => {
     const r = readCount(), next = r.list.filter((id) => !S.pos['read:' + id])[0];
-    return `${head('onboarding')}<div class="row"><a class="btn pri big" href="#${next || r.list[0]}">${esc(!r.n ? p.go : next ? `${p.cont}: ${HC.navName(next)}` : p.redo)} ${arrow(18)}</a><span class="muted">${r.n ? esc(HC.fmt(p.read, { a: r.n, n: r.list.length })) : rich(p.calm)}</span></div>
+    return `${head('onboarding')}<div class="row"><a class="btn pri big${next ? ' pulse' : ''}" href="#${next || r.list[0]}">${esc(!r.n ? p.go : next ? `${p.cont}: ${HC.navName(next)}` : p.redo)} ${arrow(18)}</a>${tourButton('big')}<span class="muted">${r.n ? esc(HC.fmt(p.read, { a: r.n, n: r.list.length })) : rich(p.calm)}</span></div>
       <ol class="ob-g">${r.list.map((id, i) => `<li><a href="#${id}"${S.pos['read:' + id] ? ' class="seen"' : ''}>${A.hex(S.pos['read:' + id] ? I('tick', 19) : i + 1)}<span><b>${esc(HC.navName(id))}</b><small>${rich(P(id).short)}</small></span></a></li>`).join('')}</ol>`;
   };
   const obStep = (id, p) => {
     const list = obPages(), at = list.indexOf(id), prev = at ? list[at - 1] : 'onboarding', nx = list[at + 1];
     return `${obTrail(at)}${head(id)}${HC.blocks(p.blocks)}${p.fin ? fin(p.fin) : ''}
-      <nav class="st-nav ob" aria-label="${HC.te('steps')}"><a class="btn" href="#${prev}">${I('back', 18)} ${esc(at ? HC.navName(prev) : HC.t('back'))}</a>${nx ? `<a class="btn pri" href="#${nx}">${esc(HC.navName(nx))} ${arrow(18)}</a>` : ''}</nav>`;
+      <nav class="st-nav ob" aria-label="${HC.te('steps')}"><a class="btn" href="#${prev}">${I('back', 18)} ${esc(at ? HC.navName(prev) : HC.t('back'))}</a>${nx ? `<a class="btn pri pulse" href="#${nx}">${esc(HC.navName(nx))} ${arrow(18)}</a>` : ''}</nav>`;
   };
 
   /* ---------- Start now: four steps on one page ---------- */
@@ -138,13 +140,6 @@
   /* A link to a step that only one of the two tracks has (Set up both models, the Agent) opens that track. */
   HC.trackFor = (step) => { const T = HC.D.task; if (T.steps[step] && track().indexOf(step) < 0) { S.pref.type = T.two.indexOf(step) >= 0 ? 'two' : 'three'; HC.save(); } };
 
-  /* ---------- The QM team's working hours: who and when stands once in site.json, the words come with the page ---------- */
-  HC.addBlock('qms', (b) => {
-    const clock = (t) => { if (HC.lang !== 'en') return t; const [h, m] = t.split(':'); return `${+h % 12 || 12}:${m}\u00a0${+h < 12 ? 'AM' : 'PM'}`; }, cell = (i, x) => `<td data-l="${esc(b.head[i])}">${x}</td>`;
-    const row = (q) => `<tr>${cell(0, HC.ext(HC.site.qms.profiles + q.name, '@' + esc(q.name)))}${cell(1, esc(b.days) + (q.holidays === false ? `, ${esc(b.noHolidays)}` : ''))}${cell(2, q.hours.length ? q.hours.map(([a, z]) => esc(HC.fmt(b.range, { a: clock(a), b: clock(z) }))).join(esc(b.and)) : `<span class="muted">${esc(b.unknown)}</span>`)}</tr>`;
-    return `<div class="tbl"><table><thead><tr>${b.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${HC.site.qms.team.map(row).join('')}</tbody></table></div><p class="muted qm-n">${rich(b.note)}</p>`;
-  });
-
   /* ---------- Drivers: type what went wrong, get the driver's name ---------- */
   HC.addBlock('finder', () => '<div class="finder"></div>');
   M.drivers = (host, p) => {
@@ -183,23 +178,23 @@
   R.guidelines = (p) => `${head('guidelines')}<nav class="toc" aria-label="${HC.te('contents')}">${HC.D.guidelines.toc.map((g, i) => `<a href="#guidelines/${esc(g.id)}">${A.hex(i + 1)}<span>${esc(g.t)}</span></a>`).join('')}</nav><div class="md">${HC.D.guidelines.html}</div>`;
   R.glossary = (p) => `${head('glossary')}<dl class="gls">${p.items.map(([t, d]) => `<dt>${rich(t)}</dt><dd>${rich(d)}</dd>`).join('')}</dl>`;
 
-  /* ---------- Feedback: typed and sent here ---------- */
+  /* ---------- Feedback: typed and sent here, on its own page or in a window over any page (win: without the rating) ---------- */
   const fb = { kind: -1, page: '', rate: 0, text: '' }; let fromPage = '';
-  R.feedback = (p) => {
-    const f = p.f, pages = ORDER.filter((id) => id !== 'home' && id !== 'feedback'); if (!fb.page && !fb.text) fb.page = fromPage;
-    return `${head('feedback')}<form class="fb" novalidate>
+  const fbForm = (p, win) => {
+    const f = p.f, k0 = win ? 'fbw' : 'fb', pages = ORDER.filter((id) => id !== 'home' && id !== 'feedback');
+    return `<form class="fb" novalidate>
       <fieldset><legend><h2>${esc(f.about)}</h2></legend><div class="fb-k">${f.kinds.map((k, i) => `<button type="button" role="radio" aria-checked="${fb.kind === i}" data-kind="${i}">${esc(k)}</button>`).join('')}</div></fieldset>
-      <div><h2><label for="fb-page">${esc(f.page)}</label></h2><select id="fb-page"><option value="">${esc(f.general)}</option>${SECTIONS.map((s) => `<optgroup label="${HC.te('sections.' + s.id)}">${s.pages.filter((id) => pages.indexOf(id) >= 0).map((id) => `<option value="${id}"${fb.page === id ? ' selected' : ''}>${esc(HC.navName(id))}</option>`).join('')}</optgroup>`).join('').replace(/<optgroup[^>]*><\/optgroup>/g, '')}</select></div>
-      <div><h2><label for="fb-text">${esc(f.text)}</label></h2><textarea id="fb-text" maxlength="980" placeholder="${esc(f.ph)}">${esc(fb.text)}</textarea><p class="fb-p">${I('lock', 15)}<span>${esc(f.privacy)}</span></p></div>
-      <fieldset><legend><h2>${esc(f.rate)} <small class="muted">(${esc(f.optional)})</small></h2></legend><div class="fb-r">${f.rates.map((r, i) => `<button type="button" role="radio" aria-checked="${fb.rate === i + 1}" data-rate="${i + 1}" class="${i < fb.rate ? 'lit' : ''}" aria-label="${i + 1}: ${esc(r)}">${A.hex(i + 1)}<small>${esc(r)}</small></button>`).join('')}</div></fieldset>
+      <div><h2><label for="${k0}-page">${esc(f.page)}</label></h2><select id="${k0}-page"><option value="">${esc(f.general)}</option>${SECTIONS.map((s) => `<optgroup label="${HC.te('sections.' + s.id)}">${s.pages.filter((id) => pages.indexOf(id) >= 0).map((id) => `<option value="${id}"${fb.page === id ? ' selected' : ''}>${esc(HC.navName(id))}</option>`).join('')}</optgroup>`).join('').replace(/<optgroup[^>]*><\/optgroup>/g, '')}</select></div>
+      <div><h2><label for="${k0}-text">${esc(f.text)}</label></h2><textarea id="${k0}-text" maxlength="980" placeholder="${esc(f.ph)}">${esc(fb.text)}</textarea><p class="fb-p">${I('lock', 15)}<span>${esc(f.privacy)}</span></p></div>
+      ${win ? '' : `<fieldset><legend><h2>${esc(f.rate)} <small class="muted">(${esc(f.optional)})</small></h2></legend><div class="fb-r">${f.rates.map((r, i) => `<button type="button" role="radio" aria-checked="${fb.rate === i + 1}" data-rate="${i + 1}" class="${i < fb.rate ? 'lit' : ''}" aria-label="${i + 1}: ${esc(r)}">${A.hex(i + 1)}<small>${esc(r)}</small></button>`).join('')}</div></fieldset>`}
       <p class="fb-s" role="status" hidden></p><div><button type="submit" class="btn pri big">${esc(f.send)} ${arrow(18)}</button></div></form>
       <div class="fin lit fb-ok" hidden>${A.bee()}<div><b tabindex="-1">${esc(f.thanks)}</b><p>${esc(f.sent)}</p></div><button type="button" class="btn" data-more>${I('redo', 16)} ${esc(f.more)}</button></div>`;
   };
-  M.feedback = (host, p) => {
-    const f = p.f, form = HC.$('form', host), ok = HC.$('.fb-ok', host), note = HC.$('.fb-s', host), text = HC.$('#fb-text', host), go = HC.$('[type="submit"]', host);
+  const fbWire = (host, p, win) => {
+    const f = p.f, form = HC.$('form', host), ok = HC.$('.fb-ok', host), note = HC.$('.fb-s', host), text = HC.$('textarea', host), go = HC.$('[type="submit"]', host);
     const say = (t) => { note.textContent = t || ''; note.hidden = !t; };
     text.addEventListener('input', () => { fb.text = text.value; });
-    HC.$('#fb-page', host).addEventListener('change', (e) => { fb.page = e.target.value; });
+    HC.$('select', host).addEventListener('change', (e) => { fb.page = e.target.value; });
     host.addEventListener('click', (e) => {
       const k = e.target.closest('[data-kind]'), r = e.target.closest('[data-rate]');
       if (k) { fb.kind = fb.kind === +k.dataset.kind ? -1 : +k.dataset.kind; HC.$$('[data-kind]', host).forEach((b, i) => b.setAttribute('aria-checked', String(i === fb.kind))); }
@@ -208,15 +203,33 @@
     });
     form.addEventListener('submit', (e) => {
       e.preventDefault(); say('');
-      if (!text.value.trim() && !fb.rate) { text.focus(); text.classList.remove('nudge'); void text.offsetWidth; text.classList.add('nudge'); return; }
+      if (!text.value.trim() && (win || !fb.rate)) { text.focus(); text.classList.remove('nudge'); void text.offsetWidth; text.classList.add('nudge'); return; }
       const html = go.innerHTML; go.disabled = true; go.textContent = f.sending;
-      HC.sendFeedback({ source: 'form', page: fb.page || 'general', section: fb.page ? HC.sectionOf(fb.page).id : 'general', kind: fb.kind >= 0 ? HC.EN.pages.feedback.f.kinds[fb.kind] : '', rating: fb.rate || '', text: text.value }).then((res) => {
+      HC.sendFeedback({ source: 'form', page: fb.page || 'general', section: fb.page ? HC.sectionOf(fb.page).id : 'general', kind: fb.kind >= 0 ? HC.EN.pages.feedback.f.kinds[fb.kind] : '', rating: win ? '' : fb.rate || '', text: text.value }).then((res) => {
         go.disabled = false; go.innerHTML = html;
         if (res !== 'sent') { say(f.say[res] || f.say.failed); return; }
         Object.assign(fb, { kind: -1, rate: 0, text: '' }); form.hidden = true; ok.hidden = false; HC.$('b', ok).focus({ preventScroll: true }); HC.burst(HC.$('.bee', ok), 14);
         HC.$$('[aria-checked]', host).forEach((b) => { b.setAttribute('aria-checked', 'false'); b.classList.remove('lit'); });
       });
     });
+  };
+
+  const fbStart = () => { if (!fb.text) fb.page = fromPage; };
+  R.feedback = (p) => { fbStart(); return head('feedback') + fbForm(p); };
+  M.feedback = (host, p) => fbWire(host, p);
+  /* The window: the page stays where it is, and the form already knows which one it is. */
+  let fw = null, fwBack = null;
+  HC.feedback = () => {
+    const own = HC.$('#fb-text'); if (own) { own.scrollIntoView({ block: 'center', behavior: HC.reduced() ? 'auto' : 'smooth' }); own.focus({ preventScroll: true }); return; }
+    if (!fw) {
+      fw = HC.h('<dialog class="spot fbw" aria-labelledby="fbw-t"></dialog>'); doc.body.appendChild(fw);
+      fw.addEventListener('click', (e) => { if (e.target === fw || e.target.closest('[data-x]')) fw.close(); });
+      fw.addEventListener('close', () => { fw.innerHTML = ''; if (fwBack && fwBack.isConnected) fwBack.focus({ preventScroll: true }); fwBack = null; });
+      root.addEventListener('hashchange', () => { if (fw.open) fw.close(); });
+    }
+    const p = P('feedback'); fbStart(); fwBack = doc.activeElement;
+    fw.innerHTML = `<header role="presentation">${A.bee()}<b id="fbw-t">${esc(p.title)}</b><button type="button" class="ib" data-x aria-label="${HC.te('close')}">${I('x', 20)}</button></header><div class="spot-b"><p class="fbw-s">${rich(p.summary)}</p>${fbForm(p, true)}</div>`;
+    fbWire(HC.$('.spot-b', fw), p, true); fw.showModal(); HC.$('[data-kind]', fw).focus({ preventScroll: true });
   };
 
   /* ---------- "Was this page helpful?" ---------- */
@@ -239,10 +252,10 @@
   /* ---------- putting a page on screen ---------- */
   HC.renderPage = (host, id, anchor) => {
     const p = P(id), ob = obPages().indexOf(id);
-    if (ob >= 0) { S.pos['read:' + id] = 1; HC.save(); }
+    if (ob >= 0 && !HC.tour.isOpen()) { S.pos['read:' + id] = 1; HC.save(); } /* passing through on the tour isn't reading */
     host.innerHTML = (R[id] ? R[id](p) : ob >= 0 ? obStep(id, p) : `${head(id)}${HC.blocks(p.blocks)}${p.fin ? fin(p.fin, ' wait') : ''}`)
       + (id === 'home' || id === 'onboarding' || id === 'task' || ob >= 0 ? '' : nextCard(id)) + helpful(id);
-    HC.$$('.helper-host', host).forEach((h) => HC.helper(h, p.helper));
+    HC.$$('.helper-host', host).forEach((h) => HC.helper(h, p.helper)); HC.$$('.qm-host', host).forEach(HC.qmHours);
     if (M[id]) M[id](host, p, anchor);
     HC.count();
     if (ob >= 0) { A.playTrail(HC.$('.trail', host)); }

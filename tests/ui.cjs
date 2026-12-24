@@ -20,7 +20,9 @@ let browser, base; const fails = []; let passed = 0; const DEVICE = new AsyncLoc
    Without o.phone, it's the device this check is running on. */
 async function visit(hash, o = {}) {
   const phone = o.phone === undefined ? DEVICE.getStore() === 'phone' : o.phone;
-  const ctx = await browser.newContext({ viewport: phone ? { width: 360, height: 740 } : { width: 1366, height: 900 }, isMobile: phone, hasTouch: phone, locale: o.locale || 'en-US', colorScheme: o.dark ? 'dark' : 'light', reducedMotion: o.still ? 'reduce' : 'no-preference' });
+  const ctx = await browser.newContext({ viewport: phone ? { width: 360, height: 740 } : { width: 1366, height: 900 }, isMobile: phone, hasTouch: phone, locale: o.locale || 'en-US', colorScheme: o.dark ? 'dark' : 'light', reducedMotion: o.still ? 'reduce' : 'no-preference', timezoneId: o.zone });
+  /* The tour offers itself to everyone who is new here. Checks that aren't about it have seen it. */
+  if (!o.tour) await ctx.addInitScript(() => { try { const k = 'honeycomb-hub:v1', s = JSON.parse(localStorage.getItem(k) || '{}'); s.pref = Object.assign({ tour: 1 }, s.pref); localStorage.setItem(k, JSON.stringify(s)); } catch (e) { /* no storage */ } });
   ctx.setDefaultTimeout(6000); const p = await ctx.newPage(), log = p.log = []; p.sent = []; p.out = []; p.phone = phone;
   p.on('request', (r) => { const u = r.url(); if (!u.startsWith(base) && !/^(data|blob|file):/.test(u)) p.out.push(u); });
   await ctx.route('**/*', (r) => {
@@ -39,6 +41,7 @@ async function visit(hash, o = {}) {
     log.push('went to ' + u.slice(0, 90)); return r.abort();
   });
   p.on('pageerror', (e) => log.push('error: ' + e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) log.push('console: ' + m.text().slice(0, 160)); });
+  if (o.time) await p.clock.setFixedTime(new Date(o.time));
   await p.goto(o.url || `${base}${o.lang ? '?lang=' + o.lang : ''}${hash ? '#' + hash : ''}`); await p.waitForSelector('#view h1');
   p.done = async () => { assert.deepEqual(log, []); await ctx.close(); };
   return p;
@@ -69,7 +72,7 @@ const probe = (r) => {
 };
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/site.json'), 'utf8')), PAGES = site.sections.flatMap((s) => s.pages);
 const STEPS = ['setup', 'agent', 'rules', 'login', 'plan', 'scenario', 'files', 'identity', 'evidence', 'rating', 'submit'].map((s) => 'task/' + s);
-const PARTS = ['accounts/money', 'questions/q-pause', 'run/rules', 'proof/show', 'proof/share', 'drivers/find', 'outcome/cases', 'not-available/q-neon', 'guidelines/cases', 'troubleshooting/neon-missing', 'videos/setup', 'comment/compare', 'compare/order'];
+const PARTS = ['accounts/money', 'questions/q-pause', 'run/rules', 'proof/show', 'proof/share', 'drivers/find', 'outcome/cases', 'not-available/q-neon', 'guidelines/cases', 'troubleshooting/neon-missing', 'videos/setup', 'comment/compare', 'compare/order', 'qm-team/hours', 'qm-team/ask', 'help/qms'];
 for (const l of LANGS) for (const phone of [false, true]) check(`pages: all in ${l} on a ${phone ? 'phone' : 'computer'}`, async () => {
   const p = await visit('home', { lang: l, phone, still: true }), found = [];
   for (const r of [...PAGES, ...STEPS, ...PARTS]) { await p.evaluate((x) => HC.go2(x), r); await p.waitForTimeout(25); for (const m of await p.evaluate(probe, r)) found.push(`${r}: ${m}`); }
@@ -205,20 +208,90 @@ check('rating check: Gemini Agent in the list and in the field names; earlier ra
   await p.fill('#rc-comment', 'Dots had the right price and a file that opened. The other one named an old price, and Muse left out a request.'); assert.equal(await p.getAttribute('.rc-o', 'class'), 'rc-o review'); assert.match(await p.textContent('.rc-l .warn'), /Gemini Agent/); await p.selectOption('#rc-r0', 'Gemini Agent'); assert.match(await p.textContent('.rc-o'), /Gemini Agent has two ranks/);
   await p.evaluate(() => { HC.state.rating.three = { ranks: ['Muse', 'Monothread', 'Dots'], outcome: 'Failed' }; HC.save(true); }); await p.reload(); await p.waitForSelector('#rc-r1'); assert.deepEqual(await p.evaluate(() => [0, 1, 2].map((i) => document.querySelector('#rc-r' + i).value)), ['Muse', 'Gemini Agent', 'Dots']); assert.match(await p.textContent('.rc-l'), /Each model has its own rank/); await p.done();
 });
-check('QM team: who is there when, with a link to each one', async () => {
-  for (const [l, andy, jake, open, noHol] of [['en', '7:00 AM to 3:00 PM', '8:00 AM to 11:00 AM and 8:00 PM to 11:00 PM', 'Not posted yet', 'Mon to Fri, not on holidays'], ['de', '07:00 bis 15:00', '08:00 bis 11:00 und 20:00 bis 23:00', 'Noch nicht bekannt', 'Mo bis Fr, nicht an Feiertagen'], ['ko', '07:00~15:00', '08:00~11:00, 20:00~23:00', '아직 공지되지 않음', '월~금, 공휴일 제외']]) {
-    const p = await visit('help/qms', { lang: l }), rows = await p.evaluate(() => [...document.querySelectorAll('#qms tbody tr')].map((r) => { const a = r.querySelector('a'); return [a.getAttribute('href'), a.firstChild.textContent, r.children[1].textContent, r.children[2].textContent.replace(/\u00a0/g, ' ')]; })); assert.equal(rows.length, 8);
-    assert.deepEqual(rows[0], ['https://community.outlier.ai/u/Andy.D-QM', '@Andy.D-QM', noHol, andy], l); assert.equal(rows[4][3], jake); assert.deepEqual([rows[5][1], rows[5][3]], ['@Jayanth_Peddi_QM', open]); await p.done();
-  }
-  const q = await visit('community'); await q.click('#view a[href="#help/qms"]'); await on(q, 'help'); await q.fill('#q', 'jake.ruiz'); await q.waitForSelector('.find-r a'); assert.match(await q.textContent('.find-r'), /QM team: working hours/); await q.done();
+/* ---------- the QM team and the War Room ---------- */
+const rows = (p) => p.evaluate(() => Object.fromEntries([...document.querySelectorAll('.qm')].map((li) => { const t = (s) => (li.querySelector(s) || { textContent: '' }).textContent.replace(/[\u00a0\u202f\s]+/g, ' ').trim(); return [li.querySelector('a').firstChild.textContent, [t('.qm-s'), [...li.querySelectorAll('.qm-h > *')].map((x) => x.textContent.replace(/[\u00a0\u202f\s]+/g, ' ').trim())]]; })));
+const said = async (p, s) => (await p.textContent(s)).replace(/[\u00a0\u202f\s]+/g, ' ').trim();
+const EVENING = '2026-12-24T18:20:00Z'; /* a Thursday: 10:20 AM in Los Angeles, 19:20 in Berlin, 3:20 AM on Friday in Seoul */
+check('QM team: everyone’s hours on the visitor’s own clock, in three languages', async () => {
+  const p = await visit('qm-team', { lang: 'de', locale: 'de-DE', zone: 'Europe/Berlin', time: EVENING }); assert.equal(await said(p, '.qm-c'), '4 QMs sind gerade da'); assert.equal(await said(p, '.qm-k'), 'Jetzt: Donnerstag, 19:20'); assert.equal(await p.$eval('.qm-z select', (s) => s.selectedOptions[0].textContent), 'Meine Zeit: Berlin');
+  const de = await rows(p); assert.deepEqual(Object.keys(de), ['@Jesus_O_QMO_AR_Coding', '@Andy.D-QM', '@Huan_QM', '@jake.ruiz', '@gabriel.fonseca', '@Davide_QMO_IT', '@Yash_Attri_QM', '@Jayanth_Peddi_QM']);
+  assert.deepEqual(de['@Andy.D-QM'], ['Gerade da, bis 0:00', ['16:00 bis 0:00 Mo bis Fr', 'Nicht an Feiertagen']]); assert.deepEqual(de['@jake.ruiz'], ['Gerade da, bis 20:00', ['17:00 bis 20:00 Mo bis Fr', '5:00 bis 8:00 Di bis Sa']]); assert.deepEqual(de['@Davide_QMO_IT'], ['Wieder da: morgen um 4:00', ['4:00 bis 11:00 Di bis Sa']]); assert.deepEqual(de['@Jesus_O_QMO_AR_Coding'], ['Gerade da, bis 2:00', ['18:00 bis 2:00 (am nächsten Tag) Mo bis Fr']]); assert.deepEqual(de['@Jayanth_Peddi_QM'], ['Zeiten noch nicht bekannt', []]);
+  assert.equal(await p.locator('.qm-b i.now').count(), 5); /* the running shifts; the one over midnight has two pieces, jake.ruiz's other block stays pale */ await p.done();
+  const u = await visit('qm-team', { locale: 'en-US', zone: 'America/New_York', time: EVENING }), en = await rows(u); assert.deepEqual(en['@Andy.D-QM'], ['Available now, until 6:00 PM', ['10:00 AM to 6:00 PM Mon to Fri', 'Not on holidays']]); assert.deepEqual(en['@gabriel.fonseca'], ['Back today at 3:00 PM', ['3:00 PM to 9:00 PM Mon to Fri']]); assert.deepEqual(en['@Davide_QMO_IT'][1], ['10:00 PM to 5:00 AM (next day) Mon to Fri']); assert.equal(await said(u, '.qm-ax div'), '12 AM6 AM12 PM6 PM12 AM'); await u.done();
+  const k = await visit('qm-team', { lang: 'ko', locale: 'ko-KR', zone: 'Asia/Seoul', time: EVENING }), ko = await rows(k); assert.equal(await said(k, '.qm-k'), '지금: 금요일, 오전 3:20'); assert.deepEqual(ko['@Andy.D-QM'], ['지금 있음, 오전 8:00까지', ['오전 12:00~오전 8:00 화~토', '공휴일 제외']]); assert.deepEqual(ko['@Yash_Attri_QM'], ['오늘 오후 6:00부터', ['오후 6:00~오전 2:00(다음 날) 월~금', '공휴일 제외']]); await k.done();
 });
+check('QM team: another time zone can be chosen and stays; as posted it is Pacific time', async () => {
+  const p = await visit('qm-team', { locale: 'en-US', zone: 'Europe/Berlin', time: EVENING }); await p.selectOption('.qm-z select', 'America/Los_Angeles'); let r = await rows(p); assert.deepEqual(r['@jake.ruiz'][1], ['8:00 AM to 11:00 AM Mon to Fri', '8:00 PM to 11:00 PM Mon to Fri']); assert.deepEqual(r['@Yash_Attri_QM'], ['Back tomorrow at 1:00 AM', ['1:00 AM to 9:00 AM Mon to Fri', 'Not on holidays']]); assert.equal(await said(p, '.qm-k'), 'Now: Thursday, 10:20 AM');
+  await p.reload(); await p.waitForSelector('.qm'); assert.equal(await p.inputValue('.qm-z select'), 'America/Los_Angeles'); await p.selectOption('.qm-z select', { label: 'Kolkata' }); r = await rows(p); assert.deepEqual(r['@Huan_QM'], ['Available now, until 2:30 AM', ['6:30 PM to 2:30 AM (next day) Mon to Fri']]);
+  await p.selectOption('.qm-z select', ''); assert.match(await said(p, '.qm-k'), /7:20 PM/); assert.equal(await p.evaluate(() => 'zone' in HC.state.pref), false); assert.ok(await p.locator('.qm-z option').count() > 300); await p.done();
+});
+check('QM team: nobody on the weekend, then the next one; and it follows the clock by itself', async () => {
+  const w = await visit('qm-team', { locale: 'en-US', zone: 'Europe/Berlin', time: '2026-12-26T18:20:00Z' }); assert.equal(await said(w, '.qm-c'), 'No QM is available right now'); assert.match(await said(w, '.qm-x'), /^Next: @Yash_Attri_QM .*Monday at 10:00 AM$/); assert.equal((await rows(w))['@Huan_QM'][0], 'Back Monday at 2:00 PM'); await w.done();
+  const p = await visit('home', { locale: 'en-US', zone: 'Europe/Berlin' }); await p.clock.install({ time: new Date('2026-12-24T20:59:55Z') }); await p.evaluate(() => HC.go2('qm-team')); await p.waitForSelector('.qm'); assert.equal(await said(p, '.qm-c'), '4 QMs are available now'); await p.focus('.qm a[href$="Andy.D-QM"]');
+  await p.clock.runFor(11000); assert.equal(await said(p, '.qm-c'), '3 QMs are available now'); assert.match((await rows(p))['@Huan_QM'][0], /^Back tomorrow at 2:00 PM$/); assert.match(await p.evaluate(() => document.activeElement.getAttribute('href')), /Andy\.D-QM$/); await p.done();
+});
+check('QM team and War Room: one click from where help is needed', async () => {
+  const p = await visit('war-room', { lang: 'de', time: EVENING, zone: 'Europe/Berlin' }), a = await p.$eval('.ph-b a', (x) => [x.href, x.target, x.rel, x.className, x.firstChild.textContent.trim()]); assert.deepEqual(a, ['https://meet.google.com/nmj-vgss-ohb', '_blank', 'noopener noreferrer', 'btn pri big', 'Zum War Room']); assert.match(await said(p, '.qm-now'), /4 QMs sind gerade da.*@Jesus_O_QMO_AR_Coding.*bis 2:00.*@jake\.ruiz.*bis 20:00/);
+  await p.click('.qm-host .lk'); await on(p, 'qm-team'); assert.equal(await p.getAttribute('.qm a', 'href'), 'https://community.outlier.ai/u/Jesus_O_QMO_AR_Coding'); for (const id of ['help', 'community']) { await p.evaluate((x) => HC.go2(x), id); await on(p, id); assert.ok(await p.locator('#view a[href="#qm-team"]').count(), id); } assert.equal(await p.locator('.soon').count(), 1); /* only the Honeycomb channel is still missing here */
+  await p.fill('#q', 'jake.ruiz'); await p.waitForSelector('.find-r a'); assert.match(await p.textContent('.find-r'), /QM-Team/); await p.fill('#q', 'war room link'); assert.match(await p.textContent('.find-r a'), /Wie komme ich in den War Room\?/); await p.done();
+});
+
+/* ---------- feedback from every page ---------- */
+check('feedback button: a window over any page that already knows which one it is', async () => {
+  const p = await visit('proof', { form: 'ok' }), b = p.phone ? '.tabs [data-fb]' : '.top [data-fb]'; await p.click(b); await p.waitForSelector('.fbw[open]'); assert.equal(await p.inputValue('#fbw-page'), 'proof'); assert.equal(await p.locator('.fbw [data-rate]').count(), 0); assert.equal(await p.evaluate(() => document.activeElement.getAttribute('data-kind')), '0');
+  await p.click('.fbw [type="submit"]'); assert.equal(p.sent.length, 0, 'an empty form sends nothing'); await p.fill('#fbw-text', 'These words stay'); await p.keyboard.press('Escape'); await p.waitForFunction(() => !document.querySelector('.fbw').open); assert.equal(await hash(p), 'proof'); assert.equal(await p.evaluate((s) => document.activeElement === document.querySelector(s), b), true);
+  await p.click(b); assert.equal(await p.inputValue('#fbw-text'), 'These words stay'); await p.click('.fbw [data-kind="3"]'); await p.fill('#fbw-text', 'More pictures, please'); await p.click('.fbw [type="submit"]'); await p.waitForSelector('.fbw .fb-ok:not([hidden])');
+  assert.deepEqual(p.sent.map((x) => new URLSearchParams(x).get(mock.field).split('|')), [['HC1', 'web', 'en', 'form', 'task', 'proof', 'An idea', '', p.phone ? 'phone' : 'desktop', 'More pictures, please']]); await p.click('.fbw [data-x]');
+  await p.evaluate(() => HC.go2('qm-team')); await on(p, 'qm-team'); await p.click(b); assert.equal(await p.inputValue('#fbw-page'), 'qm-team'); assert.equal(await p.inputValue('#fbw-text'), ''); await p.click('.fbw [data-x]');
+  await p.evaluate(() => HC.go2('feedback')); await on(p, 'feedback'); await p.click(b); assert.equal(await p.evaluate(() => document.activeElement.id), 'fb-text'); assert.equal(await p.locator('.fbw[open]').count(), 0); await p.done();
+});
+
+/* ---------- what glows ---------- */
+check('glow: "I’m stuck" and Onboarding catch the eye, and stand still for people who ask for less motion', async () => {
+  const run = (p) => p.evaluate(() => [...new Set(document.getAnimations().filter((a) => a.playState === 'running' && /^(glow|sheen|twinkle|ping-h|pulse)$/.test(a.animationName)).map((a) => a.animationName))].sort());
+  const p = await visit('home'); assert.equal(await p.locator('.stuck.glow .sheen').count(), 1); assert.equal(await p.locator('.starry .sparks i').count(), 6); assert.deepEqual(await run(p), p.phone ? ['glow', 'ping-h', 'sheen', 'twinkle'] : ['glow', 'sheen', 'twinkle']); await p.click('.stuck'); await p.waitForSelector('.spot[open]'); await p.keyboard.press('Escape'); await p.evaluate(() => HC.go2('onboarding')); await on(p, 'onboarding'); assert.ok((await run(p)).includes('pulse')); await p.done();
+  const q = await visit('home', { still: true }); assert.deepEqual(await run(q), []); assert.ok(await q.isVisible('.starry .sparks i')); await q.done();
+});
+
+/* ---------- the tour ---------- */
+const lit = (p) => p.evaluate(() => { /* where the light and the card end up, once they have stopped moving */
+  const d = document.querySelector('.tour'), R = (s) => { const r = d.querySelector(s).getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; }; d.classList.add('first'); d.querySelectorAll('.tour-l, .tour-c, .tour-b').forEach((e) => e.getAnimations().forEach((a) => a.finish()));
+  const at = +d.querySelectorAll('.tour-p .on').length - 1, stop = HC.tour.stops[at], el = stop && stop.el.map((s) => document.querySelector(s)).find((e) => e && e.getClientRects().length), r = el && el.getBoundingClientRect(), L = R('.tour-l'), C = R('.tour-c'), B = R('.tour-b'), W = document.documentElement.clientWidth, H = innerHeight;
+  return { at, page: document.querySelector('#view .page').className.match(/p-([\w-]+)/)[1], title: d.querySelector('#tour-t').textContent, inView: C.l >= 0 && C.t >= 0 && C.r <= W && C.b <= H, bee: B.l >= 0 && B.t >= 0 && B.r <= W && B.b <= H, onTarget: !!r && Math.abs(L.l - Math.max(r.left - 8, 5)) < 2 && Math.abs(L.t - Math.max(r.top - 8, 5)) < 2 && L.r - L.l > 20 && L.b - L.t > 20, apart: C.r <= L.l || C.l >= L.r || C.b <= L.t || C.t >= L.b };
+});
+const nextStop = async (p, k) => { await p.click('[data-t="on"]'); await p.waitForFunction((n) => document.querySelectorAll('.tour-p .on').length === n, k + 1); };
+for (const l of LANGS) check(`tour: eight stops on the real pages, in ${l}`, async () => {
+  const p = await visit('home', { lang: l, still: true }), words = require('fs').readFileSync(path.join(ROOT, `content/${l}/ui.mjs`), 'utf8'), seen = []; await p.click('.obh [data-tour]'); await p.waitForSelector('.tour[open]');
+  for (let k = 0; k < 8; k++) { if (k) await nextStop(p, k); const x = await lit(p); seen.push(x.page); assert.deepEqual([x.at, x.inView, x.bee, x.onTarget, x.apart], [k, true, true, true, true], `${l} stop ${k + 1}: ${JSON.stringify(x)}`); assert.ok(words.includes(`t: '${x.title}'`), x.title); }
+  assert.deepEqual(seen, ['home', 'home', 'home', 'home', 'task', 'rating-check', 'qm-team', 'qm-team']); await p.click('[data-t="on"]'); await p.waitForSelector('.tour.mid'); assert.equal((await lit(p)).inView, true); await p.click('[data-t="on"]'); await on(p, 'onboarding'); assert.equal(await p.locator('.tour[open]').count(), 0);
+  assert.equal(await p.locator('.ob-g .seen').count(), 0, 'passing through isn’t reading'); await p.done();
+});
+check('tour: offers itself once, on Home, and never in the middle of something', async () => {
+  const p = await visit('home', { tour: true }); await p.waitForSelector('.tour[open].mid'); assert.match(await p.textContent('.tour-c'), /Welcome to the Honeycomb Hub.*Not now.*Start the tour/s); assert.equal((await lit(p)).inView, true); await p.click('[data-t="off"]'); await p.waitForFunction(() => !document.querySelector('.tour').open); await p.reload(); await p.waitForSelector('#view h1'); await p.waitForTimeout(1300); assert.equal(await p.locator('.tour[open]').count(), 0); await p.done();
+  const q = await visit('troubleshooting/neon-missing', { tour: true }); await q.waitForTimeout(1300); assert.equal(await q.locator('.tour[open]').count(), 0, 'a link to an answer opens the answer'); await q.evaluate(() => HC.go2('home')); await q.focus('#q'); await q.waitForTimeout(1300); assert.equal(await q.locator('.tour[open]').count(), 0, 'someone is typing'); await q.evaluate(() => { document.activeElement.blur(); HC.go2('home'); }); await q.waitForSelector('.tour[open].mid'); await q.click('[data-t="on"]'); await q.waitForFunction(() => document.querySelector('.tour.stops')); await q.done();
+});
+check('tour: by keyboard, back and forth, and it ends where you are', async () => {
+  const p = await visit('help', { still: true }); await p.focus('#view .card[data-tour]'); await p.keyboard.press('Enter'); await p.waitForSelector('.tour[open]'); await on(p, 'home'); assert.equal(await p.isVisible('[data-t="off"]'), false); for (let k = 1; k < 6; k++) { await p.keyboard.press('ArrowRight'); await p.waitForFunction((n) => document.querySelectorAll('.tour-p .on').length === n, k + 1); } await on(p, 'rating-check'); assert.equal(await p.evaluate(() => document.activeElement.getAttribute('data-t')), 'on');
+  await p.keyboard.press('ArrowLeft'); await on(p, 'task'); assert.equal((await lit(p)).onTarget, true); await p.keyboard.press('Escape'); await p.waitForFunction(() => !document.querySelector('.tour').open); assert.equal(await hash(p), 'task'); assert.equal(await p.evaluate(() => document.activeElement.tagName), 'H1');
+  await p.evaluate(() => HC.tour.start()); await p.waitForSelector('.tour[open]'); await on(p, 'home'); for (let k = 1; k < 5; k++) await nextStop(p, k); await on(p, 'task'); await p.goBack(); await p.waitForFunction(() => !document.querySelector('.tour').open); await on(p, 'home'); await p.done();
+});
+check('tour: fits on small and sideways screens', async () => {
+  for (const [width, height] of [[320, 568], [360, 640], [740, 360], [1024, 600]]) { const p = await visit('home', { lang: 'de', phone: width < 900, still: true }); await p.setViewportSize({ width, height }); await p.evaluate(() => HC.tour.start()); await p.waitForSelector('.tour[open]'); for (let k = 0; k < 8; k++) { if (k) await nextStop(p, k); const x = await lit(p); assert.ok(x.inView, `${width}x${height} stop ${k + 1}`); } await p.done(); }
+}, 'once');
+check('tour: starts from the menu and from Onboarding', async () => {
+  const p = await visit('onboarding'); await p.click('#view [data-tour]'); await p.waitForSelector('.tour[open]'); await on(p, 'home'); await p.click('[data-t="end"]'); await p.evaluate(() => HC.go2('proof')); await on(p, 'proof');
+  if (p.phone) { await p.click('.tabs [data-tab="menu"]'); await p.click('.sheet [data-tour]'); assert.equal(await p.locator('.sheet[open]').count(), 0); } else await p.click('.rail [data-tour]'); await p.waitForSelector('.tour[open]'); await on(p, 'home'); await p.done();
+});
+
 check('drivers: type what went wrong', async () => { const p = await visit('drivers/find', { lang: 'de' }); await p.fill('.finder input', 'datei öffnet nicht'); assert.match(await p.textContent('.fd-l li'), /Deliverable & mobile UX/); await p.fill('.finder input', 'zzzqqq'); assert.match(await p.textContent('.fd-l'), /Nichts gefunden/); await p.fill('.finder input', ''); assert.equal(await p.evaluate(() => document.querySelectorAll('.fd-l li').length), 6); await p.done(); });
 check('checklists: ticks stay, and the last one lights up the end', async () => {
   const p = await visit('checklist'); assert.equal(await p.isVisible('.fin'), false); const n = await p.locator('.cks label').count(); assert.equal(n, 12); for (let i = 0; i < n; i++) await p.locator('.cks label').nth(i).click({ position: { x: 12, y: 20 } });
   assert.equal(await p.isVisible('.fin'), true); assert.match(await p.textContent('[data-count]'), /12 of 12/); await p.reload(); assert.equal(await p.isVisible('.fin'), true); await p.click('[data-untick]'); assert.equal(await p.isVisible('.fin'), false); await p.done();
 });
-check('onboarding: six steps, and "New here?" goes when they’re read', async () => {
-  const p = await visit('onboarding'); assert.equal(await p.locator('.rail .nav-h em').count(), 1); await p.click('#view .btn.pri'); for (const id of ['dashboard', 'community', 'war-room', 'accounts', 'questions']) { await on(p, id); await p.click('.st-nav.ob .btn.pri'); } await on(p, 'first-task'); assert.equal(await p.locator('.rail .nav-h em').count(), 0);
+check('onboarding: seven steps, and "New here?" and its glow go when they’re read', async () => {
+  const p = await visit('home'); assert.equal(await p.locator('.obh.glow').count(), 1); assert.equal(await p.locator('.rail .nav-s.new, .tabs .new').count(), 2); await p.click('.obh .pri'); await on(p, 'onboarding'); assert.equal(await p.locator('.rail .nav-h em').count(), 1); await p.click('#view .btn.pri'); await on(p, 'dashboard');
+  await p.evaluate(() => HC.go2('home')); await on(p, 'home'); assert.match(await p.textContent('.obh'), /Continue Onboarding.*1 of 7 read/s); await p.click('.obh .pri');
+  for (const id of ['community', 'war-room', 'qm-team', 'accounts', 'questions']) { await on(p, id); await p.click('.st-nav.ob .btn.pri'); } await on(p, 'first-task'); assert.equal(await p.locator('.rail .nav-h em').count(), 0); assert.equal(await p.locator('.rail .nav-s.new, .tabs .new').count(), 0);
   await p.click('.fin .btn'); await on(p, 'start'); await p.click(p.phone ? '.tabs [data-tab="home"]' : '.rail [data-page="home"]'); await on(p, 'home'); assert.equal(await p.locator('.obh').count(), 0); await p.done();
 });
 check('videos: one after another', async () => {

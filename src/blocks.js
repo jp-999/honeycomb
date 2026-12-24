@@ -130,7 +130,7 @@
     nums: (b) => nums(b.items), list: (b) => `<ul class="ticks${b.tone ? ' ' + b.tone : ''}">${b.items.map((x) => `<li>${I(b.tone === 'no' ? 'no' : 'ok', 18)}<span>${rich(x)}</span></li>`).join('')}</ul>`,
     dd, table, callout: HC.callout, copy: copyBox, qa: (b) => qa(b.items), checks,
     picture: (b) => HC.picture(b), pictures: (b) => `<div class="pics">${pictures(b.items)}</div>`, media: (b) => HC.media(b.picture, b.clip), clip: (b) => HC.video(b.clip, b),
-    cards: (b) => `<div class="cards c${b.cols || Math.min(3, b.items.length)}">${b.items.map((x) => { const inner = `<span class="cd-ic">${x.n ? HC.art.hex(x.n) : HC.art.hex(I(x.icon, 19), 'soft')}</span><span><b>${rich(x.t)}</b><small>${rich(x.d)}</small></span>`; return x.route ? `<a class="card" href="#${esc(x.route)}">${inner}</a>` : `<div class="card">${inner}</div>`; }).join('')}</div>`,
+    cards: (b) => `<div class="cards c${b.cols || Math.min(3, b.items.length)}">${b.items.map((x) => { const inner = `<span class="cd-ic">${x.n ? HC.art.hex(x.n) : HC.art.hex(I(x.icon, 19), 'soft')}</span><span><b>${rich(x.t)}</b><small>${rich(x.d)}</small></span>`; return x.route ? `<a class="card" href="#${esc(x.route)}">${inner}</a>` : x.act === 'tour' ? `<button type="button" class="card" data-tour>${inner}</button>` : `<div class="card">${inner}</div>`; }).join('')}</div>`,
     links: (b) => HC.links(b.items),
     ladder: (b) => `<ol class="ladder">${b.items.map((x, i) => `<li>${HC.art.hex(i + 1)}<div><b>${rich(x.t)}</b><p>${rich(x.d)}</p></div></li>`).join('')}</ol>`,
     helper: (b) => `<div class="helper-host" data-helper="${esc(b.id)}"></div>`,

@@ -63,6 +63,10 @@
   };
   A.playTrail = (el) => { if (el) root.requestAnimationFrame(() => root.requestAnimationFrame(() => el.classList.add('go'))); };
 
+  /* ---------- what should catch the eye (with the class `glow`): a light that passes, sparkles that twinkle ---------- */
+  A.sheen = () => '<span class="sheen" aria-hidden="true"></span>';
+  A.sparks = () => `<span class="sparks" aria-hidden="true">${'<i></i>'.repeat(6)}</span>`;
+
   /* ---------- small celebrations ---------- */
   HC.burst = (el, count) => {
     if (!el || HC.reduced()) return;
@@ -72,7 +76,7 @@
       const a = (i / n) * Math.PI * 2 + Math.random() * 0.5, d = 38 + Math.random() * 40;
       b.insertAdjacentHTML('beforeend', `<i style="--x:${(Math.cos(a) * d).toFixed(1)}px;--y:${(Math.sin(a) * d).toFixed(1)}px;--r:${Math.round(Math.random() * 240 - 120)}deg;--d:${Math.round(Math.random() * 120)}ms;--s:${(0.6 + Math.random() * 0.7).toFixed(2)}"></i>`);
     }
-    doc.body.appendChild(b);
+    (el.closest('dialog') || doc.body).appendChild(b); /* an open window lies over the page */
     root.setTimeout(() => b.remove(), 1300);
   };
   HC.flyBy = () => {

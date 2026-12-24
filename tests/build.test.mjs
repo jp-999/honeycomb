@@ -80,8 +80,20 @@ test('Gemini Agent: how to open it, in six explicit steps and in the self-help',
 test('QM team: the hours as posted, once for every language, with nothing made up', () => {
   const H = Object.fromEntries(site.qms.team.map((q) => [q.name, q.hours.map((x) => x.join('-')).join(' ') + (q.holidays === false ? ' no holidays' : '')]));
   assert.deepEqual(H, { 'Andy.D-QM': '07:00-15:00 no holidays', Davide_QMO_IT: '19:00-02:00', 'gabriel.fonseca': '12:00-18:00', Huan_QM: '05:00-13:00', 'jake.ruiz': '08:00-11:00 20:00-23:00', Jayanth_Peddi_QM: '', Jesus_O_QMO_AR_Coding: '09:00-17:00', Yash_Attri_QM: '01:00-09:00 no holidays' });
-  for (const q of site.qms.team) { assert.match(q.name, /^[\w.-]+$/); for (const t of q.hours.flat()) assert.match(t, /^([01]\d|2[0-3]):[0-5]\d$/); } assert.equal(site.qms.profiles, 'https://community.outlier.ai/u/');
-  for (const l of LANGS) { const b = lang[l].pages.help.blocks.find((x) => x.id === 'qms'); assert.match(b.note, /PST/, l); assert.match(b.lead, { en: /Not all QMs.*weekends/, de: /Wochenende sind nicht alle/, ko: /주말에는 모든 QM이/ }[l], l); assert.ok(/9/.test(b.note) && /17/.test(b.note), l); }
+  for (const q of site.qms.team) { assert.match(q.name, /^[\w.-]+$/); for (const t of q.hours.flat()) assert.match(t, /^([01]\d|2[0-3]):[0-5]\d$/); } assert.equal(site.qms.profiles, 'https://community.outlier.ai/u/'); assert.equal(site.qms.zone, 'America/Los_Angeles');
+  for (const l of LANGS) { const w = lang[l].pages['qm-team'].w; assert.match(w.note, /PST/, l); assert.match(w.note, { en: /Not all QMs.*weekends/, de: /Wochenende sind nicht alle/, ko: /주말에는 모든 QM이/ }[l], l); for (const [k, need] of [['next', ['{q}', '{t}']], ['many', ['{n}']], ['range', ['{a}', '{b}']], ['rangeOver', ['{a}', '{b}']], ['days', ['{a}', '{b}']], ['day', ['{d}', '{t}']], ['mine', ['{z}']]]) for (const x of need) assert.ok(w[k].includes(x), `${l} ${k} ${x}`); }
+});
+test('the War Room has its address, and every page that names it leads there', () => {
+  assert.equal(site.links.warRoom.url, 'https://meet.google.com/nmj-vgss-ohb'); assert.equal(lang.en.pages['war-room'].open.link, 'warRoom'); assert.ok(lang.en.faq.entries.find((e) => e.id === 'war-room-join').links.includes('war-room'));
+});
+test('Onboarding: seven steps, and the texts say so', () => {
+  const steps = site.sections.find((s) => s.id === 'onboarding').pages.slice(1); assert.deepEqual(steps, ['dashboard', 'community', 'war-room', 'qm-team', 'accounts', 'questions', 'first-task']);
+  const seven = { en: /Seven short steps/, de: /Sieben kurze Schritte/, ko: /일곱 단계/ }; for (const l of LANGS) for (const t of [lang[l].pages.home.ob.d, lang[l].pages.onboarding.summary, lang[l].ui.tour.stops[1].d]) assert.match(t, seven[l], l);
+});
+test('the tour: every stop has its words in every language, and is short', () => {
+  const stops = readFileSync(join(ROOT, 'src/tour.js'), 'utf8').match(/\{ page: '[\w-]+'/g).map((x) => x.slice(9, -1)), pages = site.sections.flatMap((s) => s.pages);
+  assert.equal(stops.length, 8); for (const p of stops) assert.ok(pages.includes(p), p);
+  for (const l of LANGS) { const t = lang[l].ui.tour; assert.equal(t.stops.length, stops.length, l); for (const x of [t.hello, ...t.stops, t.bye]) { assert.ok(x.t && x.d, l); assert.ok(x.t.length <= 42 && x.d.length <= 150, `${l}: ${x.t}`); } }
 });
 test('a reminder needs a message that is left, counts, and is sent once', () => {
   const LEFT = { en: /only if you have a message left/, de: /nur, wenn du noch eine Nachricht übrig hast/, ko: /보낼 메시지가 남아 있을 때만/ }, ONCE = { en: /only once|\*\*one\*\*|<strong>one<\/strong>|only <strong>once/, de: /nur einmal|\*\*eine\*\*|<strong>eine<\/strong>|nur <strong>einmal/, ko: /한 번/ };
@@ -122,7 +134,7 @@ test('nothing is published by itself: a push only runs the checks', () => {
 });
 test('links: the README names exactly the ones that are still missing, and none is a guess', () => {
   const listed = readFileSync(join(ROOT, 'README.md'), 'utf8').match(/\*\*Links still to add\*\*(.*?)Until then/s)[1].match(/`(\w+)`/g).map((x) => x.slice(1, -1)), missing = Object.entries(site.links).filter(([, x]) => !x.url).map(([k]) => k);
-  assert.deepEqual(listed.sort(), missing.sort()); assert.deepEqual(missing, ['channel', 'guidelines', 'warRoom']);
+  assert.deepEqual(listed.sort(), missing.sort()); assert.deepEqual(missing, ['channel', 'guidelines']);
   const used = new Set(WORDS.flatMap((n) => texts(lang.en[n], n)).filter(([p]) => /\.link$/.test(p)).map((x) => x[1])); for (const k of missing) assert.ok(used.has(k) || k === 'guidelines', `${k} is shown somewhere`);
 });
 test('drawn screens: the small grey text is dark enough to read', () => {
