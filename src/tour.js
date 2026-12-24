@@ -83,7 +83,7 @@
     stops: STOPS, isOpen: () => !!(d && d.open),
     start: () => open(0),
     /* Once per browser, and only where the answer can be remembered. */
-    offer: () => { if (S.pref.tour || !HC.saves) return; root.clearTimeout(asked); asked = root.setTimeout(() => { if (!S.pref.tour && !busy()) open(-1); }, 900); }
+    offer: () => { if (S.pref.tour || !HC.saves) return; root.clearTimeout(asked); asked = root.setTimeout(() => { if (!S.pref.tour && !busy()) open(-1); }, 900 + HC.hold()); }
   };
   doc.addEventListener('visibilitychange', () => { if (!doc.hidden && here('home')) HC.tour.offer(); });
 })(window);
