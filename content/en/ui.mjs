@@ -14,7 +14,7 @@ export default {
   share: { no: 'Never this: the address at the top opens only for you.', yes: 'This: the link the Share button makes.' },
   turns: { first: 'The first prompt', mid: 'Follow-up', last: 'Last one', stop: 'No sixth message' },
   foot: 'Updated {d}', footRule: 'The official guidelines are the source of truth.', footOpen: 'Open them', footFb: 'Something unclear? Tell us',
-  helpful: { q: 'Was this page helpful?', where: 'Goes to the team’s Google Form.', yes: 'Yes', no: 'Not really', more: 'What was missing? (no names or IDs)', send: 'Send', thanks: 'Thank you!', fail: 'That didn’t go through. Please try again.' },
+  helpful: { q: 'Was this page helpful?', where: 'Sent to the Honeycomb team through Google Forms.', yes: 'Yes', no: 'Not really', more: 'What was missing? (no names or IDs)', send: 'Send', thanks: 'Thank you!', fail: 'That didn’t go through. Please try again.' },
   faq: {
     ph: 'e.g. share link, Neon is missing, model stuck', label: 'Describe your problem', topics: 'Browse by topic', clear: 'Clear', tryOne: 'Try one:',
     most: 'Most asked', all: '{n} answers in all', count: '{n} answers', one: '1 answer', closest: 'closest matches', fixed: 'Showing results for “{q}”', more: 'Show all {n}', less: 'Show fewer',
