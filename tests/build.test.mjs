@@ -1,0 +1,125 @@
+// The content and the three versions of the hub: npm test
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { collect, page, warnings, LANGS } from '../scripts/build.mjs';
+import * as CUTS from '../content/clips.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), all = await collect(), { site, lang } = all.data;
+const texts = (x, path = '') => (typeof x === 'string' ? [[path, x]] : Array.isArray(x) ? x.flatMap((y, i) => texts(y, `${path}.${i}`)) : x && typeof x === 'object' ? Object.entries(x).flatMap(([k, v]) => texts(v, `${path}.${k}`)) : []);
+const plain = (s) => s.replace(/`[^`]*`/g, '').replace(/<span class="ui">.*?<\/span>/g, '');
+const WORDS = ['ui', 'pages', 'task', 'scenario', 'tools', 'clips'];
+
+test('nothing is missing: every translation, link, picture and clip', () => assert.deepEqual(warnings, []));
+test('the sections and their order', () => assert.deepEqual(site.sections.map((s) => s.id), ['home', 'onboarding', 'start', 'task', 'rate', 'quality', 'troubleshooting', 'help']));
+test('every picture and clip has its file, and every clip its subtitles in each language', () => {
+  for (const f of all.media) assert.ok(existsSync(join(ROOT, f)), f);
+  for (const l of LANGS) for (const id of site.clipOrder) {
+    const c = lang[l].captions[id]; assert.ok(c.length, `${l} ${id}`); let t = 0;
+    for (const [a, b, s] of c) { assert.ok(a >= t - 0.001 && b > a && s.trim(), `${l} ${id} at ${a}`); t = b; }
+    assert.ok(Math.abs(t - site.clips[id].seconds) < 0.1, `${l} ${id}: subtitles end at ${t}, the clip at ${site.clips[id].seconds}`);
+  }
+});
+test('no text was left in English by mistake', () => {
+  const same = [], en = new Map(WORDS.flatMap((n) => texts(lang.en[n], n)));
+  const ok = /\.(name|kind|id|to|icon|tone|mock|shot|mode|clip2?|route|link|key|type|date|start|n|c)$|\.good\.\d+\.f\.|^task\.(two|three)|^clips\.|glossary\.items\.\d+\.0$/;
+  for (const l of ['de', 'ko']) for (const n of WORDS) for (const [p, s] of texts(lang[l][n], n)) if (!ok.test(p) && en.get(p) === s && (plain(s).replace(/\*\*/g, '').match(/[A-Za-z]{2,}/g) || []).length > 2) same.push(`${l} ${p}: ${s}`);
+  /* These are names, so they're the same in every language. */
+  assert.deepEqual(same.filter((x) => !/About the same|is (much|somewhat) better|Outlier|War Room|Monothread|Honeycomb Hub/.test(x)), []);
+});
+test('plain writing: long dashes only in the task’s own labels', () => {
+  const found = LANGS.flatMap((l) => [...WORDS.flatMap((n) => texts(lang[l][n], `${l} ${n}`)), ...texts(lang[l].faq.entries.map((e) => [e.q, e.html]), `${l} faq`), [`${l} guidelines`, lang[l].guidelines.html]]).filter(([p, s]) => !/\.(name)$/.test(p) && /[—–]/.test(plain(s)));
+  assert.deepEqual(found.map(([p, s]) => `${p}: ${s.slice(0, 80)}`), []);
+});
+test('the task’s labels are written the same way in every language', () => {
+  const labels = (l) => new Set([...WORDS.flatMap((n) => texts(lang[l][n]).map((x) => x[1])).join('\n').matchAll(/`([^`]+)`/g)].map((m) => m[1])), en = labels('en');
+  for (const l of ['de', 'ko']) assert.deepEqual([...labels(l)].filter((x) => !en.has(x)), [], l);
+});
+test('nothing private: no email addresses, private chat links or passwords', () => {
+  const files = [...readdirSync(join(ROOT, 'content'), { recursive: true }), ...readdirSync(join(ROOT, 'src')).map((f) => '../src/' + f)].filter((f) => /\.(mjs|md|json|js|html)$/.test(f));
+  for (const f of files) {
+    const s = readFileSync(join(ROOT, 'content', f), 'utf8');
+    assert.ok(!/[\w.+-]{2,}@[\w-]{2,}\.[a-z]{2,}/i.test(s), `${f}: an email address`);
+    assert.ok(!/(gemini|chatgpt)\.(google\.)?com\/(share|c|app|g)\/[\w-]{12,}/i.test(s), `${f}: a real chat link`);
+    assert.ok(!/passw(or|)d\s*[:=]\s*["'`]?[\w!@#$%]{6,}/i.test(s), `${f}: a password`);
+  }
+});
+const TEAM = { en: /project team/, de: /Projektteam/, ko: /프로젝트 팀/ }, answer = (l, id) => lang[l].faq.entries.find((e) => e.id === id).html;
+test('accounts: where the course and the PDF disagree, both are named, and the task or the team decides', () => {
+  const COURSE = { en: /course/, de: /Kurs/, ko: /온보딩 과정/ };
+  for (const l of LANGS) {
+    const box = lang[l].pages.accounts.blocks.find((b) => b.id === 'which'), step = lang[l].task.steps.login.do.join('\n'), login = lang[l].guidelines.html.split('Demo Account Login</h3>')[1].split('<h3')[0];
+    for (const [where, t] of [['accounts', box.text], ['step login', step], ['guidelines', login], ['which-account', answer(l, 'which-account')], ['pay', answer(l, 'pay')]]) { assert.match(t, /PDF/, `${l} ${where}`); assert.match(t, COURSE[l], `${l} ${where}`); assert.match(t, TEAM[l], `${l} ${where}`); }
+    for (const [where, t] of [['accounts', box.text], ['which-account', answer(l, 'which-account')]]) assert.match(t, /Demo Account Login/, `${l} ${where}`);
+    assert.match(lang[l].clips.accounts.note, /PDF.*accounts\/which/, l);
+    /* Nowhere else is "your own account" stated as a rule for them. */
+    const own = { en: /(?<!not |not with )your own (personal )?account/, de: /(?<!nicht (mit )?)(dein|mit deinem) eigene[sm] Konto/, ko: /본인 계정(?!이 아니라)/ }[l];
+    const loose = [...WORDS.flatMap((n) => texts(lang[l][n], `${l} ${n}`)), ...lang[l].faq.entries.map((e) => [`${l} faq ${e.id}`, e.html])].filter(([, t]) => own.test(t) && !COURSE[l].test(t) && !/\.alt$/.test(t)).filter(([p]) => !/\.alt$/.test(p));
+    assert.deepEqual(loose, [], l);
+  }
+});
+test('a reminder needs a message that is left, counts, and is sent once', () => {
+  const LEFT = { en: /only if you have a message left/, de: /nur, wenn du noch eine Nachricht übrig hast/, ko: /보낼 메시지가 남아 있을 때만/ }, ONCE = { en: /only once|\*\*one\*\*|<strong>one<\/strong>|only <strong>once/, de: /nur einmal|\*\*eine\*\*|<strong>eine<\/strong>|nur <strong>einmal/, ko: /한 번/ };
+  for (const l of LANGS) {
+    const run = lang[l].pages.run, N = run.helper.nodes, rule = lang[l].guidelines.html.match(/<li>[^\n]*?(5 minutes|5 Minuten|5분)[^\n]*<\/li>/)[0];
+    for (const [where, t] of [['picture', run.blocks[1].caption], ['step scenario', lang[l].task.steps.scenario.more[3]], ['guidelines', rule], ['stuck', answer(l, 'stuck')], ['reminder', answer(l, 'reminder')]]) { assert.match(t, LEFT[l], `${l} ${where}`); assert.match(t, ONCE[l], `${l} ${where}`); }
+    assert.match(N.nudged.help, LEFT[l], l); assert.match(N.rNudge.text, { en: /no second one/, de: /eine zweite gibt es nicht/, ko: /두 번은 보내지 않습니다/ }[l], l); assert.match(N.rCap.text, { en: /not even for a reminder/, de: /auch nicht für eine Erinnerung/, ko: /재촉 메시지도 안 됩니다/ }[l], l);
+  }
+});
+test('no Share button: record from choosing the model to the end, and still take both screenshots', () => {
+  for (const l of LANGS) {
+    const N = lang[l].pages.run.helper.nodes; assert.match(N.rFirst.text, { en: /No Share button.*\*\*before\*\* you select the model and mode.*until the end/, de: /Kein Share-Button.*\*\*bevor\*\* du Modell und Modus auswählst.*bis zum Ende/, ko: /Share 버튼이 없나요.*모델과 모드를 선택하기 \*\*전에\*\*.*끝까지/ }[l], l);
+    assert.match(N.rGoal.text, { en: /No Share button.*from selecting the model and mode to the end.*both screenshots/, de: /Kein Share-Button.*von der Auswahl von Modell und Modus bis zum Ende.*beide Screenshots/, ko: /Share 버튼이 없나요.*모델과 모드를 선택할 때부터 대화가 끝날 때까지.*스크린샷 두 장/ }[l], l);
+    for (const n of ['rFirst', 'rGoal']) assert.ok(lang.en.pages.run.helper.nodes[n].links.some((x) => x.route === 'no-share-link') && N[n].links.length === lang.en.pages.run.helper.nodes[n].links.length, `${l} ${n}`);
+  }
+});
+test('the checklist and the splitter’s tip say what the task really asks for', () => {
+  const shots = (l) => lang[l].pages.checklist.blocks[0].items[6].text;
+  assert.match(shots('de'), /zwei eigene Screenshots.*Auswahl.*Unterhaltung/); assert.match(shots('en'), /selection screenshot, conversation screenshot/); assert.match(shots('ko'), /선택 화면 스크린샷, 대화 스크린샷/);
+  const tip = (l) => lang[l].tools.splitter.modeTip; assert.match(tip('en'), /where possible/); assert.match(tip('de'), /Wenn es geht/); assert.match(tip('ko'), /가능하면/);
+  for (const l of LANGS) assert.doesNotMatch(tip(l), /task asks|Aufgabe fragt|Aufgabe verlangt|요구/, l);
+});
+test('the walkthrough’s other model is only for the demo: said on the page and under each of its clips', () => {
+  const DEMO = { en: /[Oo]nly for th(e|is) demo/, de: /[Nn]ur für (die|diese) Demo/, ko: /시연/ }, NEVER = { en: /never/, de: /nie/, ko: /대신할 수 없습니다|뜻이 아닙니다/ };
+  for (const l of LANGS) for (const [where, t] of [['videos', lang[l].pages.videos.note.text], ['setup', lang[l].clips.setup.note], ['selection', lang[l].clips.selection.note]]) for (const r of [DEMO[l], NEVER[l], TEAM[l], /Neon/]) assert.match(t, r, `${l} ${where}`);
+});
+test('clips: screenshots that were uploaded while recording are covered by drawn ones', () => {
+  const V = CUTS.VIEWS, form = JSON.stringify(V.shots.box); let n = 0;
+  for (const c of CUTS.CLIPS) for (const p of c.parts) { const [view, ...x] = p[1], at = x.find((y) => typeof y === 'number'); if (!V[view] || JSON.stringify(V[view].box) !== form || !(at > 285 && at < 405)) continue; n++; assert.ok(V[view].thumbs && V[view].thumbs.length >= 5 && V[view].pane, `${c.id} at ${at} s`); }
+  assert.ok(n >= 4, `${n} parts`);
+});
+test('nothing is published by itself: a push only runs the checks', () => {
+  const dir = join(ROOT, '.github/workflows'), W = Object.fromEntries(readdirSync(dir).map((f) => [f, readFileSync(join(dir, f), 'utf8').replace(/#.*$/gm, '')])), on = (s) => s.match(/^on:\n((?: .*\n|\n)+)/m)[1].match(/^ {2}\w+/gm).map((x) => x.trim());
+  assert.deepEqual(on(W['deploy.yml']), ['workflow_dispatch']); assert.match(W['deploy.yml'], /confirm:[\s\S]*required: true/); assert.match(W['deploy.yml'], /build:\n {4}if: \$\{\{ inputs\.confirm == 'publish' \}\}/); assert.match(W['deploy.yml'], /publish:\n {4}needs: build/);
+  assert.ok(on(W['test.yml']).includes('push')); assert.match(W['test.yml'], /npm test/);
+  for (const [f, s] of Object.entries(W)) if (f !== 'deploy.yml') assert.doesNotMatch(s, /pages: write|deploy-pages|upload-pages|id-token/, f);
+  assert.match(readFileSync(join(ROOT, 'README.md'), 'utf8'), /Nothing is ever published by itself/);
+});
+test('links: the README names exactly the ones that are still missing, and none is a guess', () => {
+  const listed = readFileSync(join(ROOT, 'README.md'), 'utf8').match(/\*\*Links still to add\*\*(.*?)Until then/s)[1].match(/`(\w+)`/g).map((x) => x.slice(1, -1)), missing = Object.entries(site.links).filter(([, x]) => !x.url).map(([k]) => k);
+  assert.deepEqual(listed.sort(), missing.sort()); assert.deepEqual(missing, ['channel', 'guidelines', 'warRoom']);
+  const used = new Set(WORDS.flatMap((n) => texts(lang.en[n], n)).filter(([p]) => /\.link$/.test(p)).map((x) => x[1])); for (const k of missing) assert.ok(used.has(k) || k === 'guidelines', `${k} is shown somewhere`);
+});
+test('drawn screens: the small grey text is dark enough to read', () => {
+  const css = readFileSync(join(ROOT, 'src/styles.css'), 'utf8'), lum = (h) => h.match(/../g).map((x) => parseInt(x, 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
+  for (const r of [/\.gp-ask \{ color: #([0-9A-F]{6}); \}/i, /\.sc-li i \{ font-style: normal; color: #([0-9A-F]{6}); \}/i]) assert.ok(1.05 / (lum(css.match(r)[1]) + 0.05) >= 4.5, css.match(r)[0]);
+});
+test('feedback: the four kinds the team’s sheet knows, and page names it accepts', () => {
+  assert.deepEqual(lang.en.pages.feedback.f.kinds, ['Something is unclear', 'Something is wrong or out of date', 'Something is missing', 'An idea']);
+  for (const id of [...site.sections.map((s) => s.id), ...site.sections.flatMap((s) => s.pages)]) assert.match('honeycomb-' + id, /^[a-z0-9][a-z0-9-]{0,59}$/);
+  assert.equal(site.feedback.usage, false);
+});
+test('the website and the Claude preview load nothing from other sites', () => {
+  for (const v of ['web', 'claude']) {
+    const html = page(v, all), loads = [...html.matchAll(/<(?:script|link|img|video|iframe)[^>]*\s(?:src|href)="(https?:[^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(loads, [], v); assert.ok(!/url\(\s*['"]?https?:|@import/.test(html), `${v}: styles from elsewhere`);
+    assert.ok(html.startsWith('<!DOCTYPE html>')); assert.equal(html.includes('claude:search'), v === 'claude');
+  }
+});
+test('the one-file version carries everything inside', () => {
+  const html = page('file', all);
+  for (const f of all.media) if (f.endsWith('.mp4')) assert.ok(html.includes(`data-file="${f}"`), f); else assert.ok(!html.includes(`"${f}"`), `${f} is still a link`);
+  assert.ok(html.length < 24e6, `${(html.length / 1e6).toFixed(1)} MB is a lot to send around`);
+});

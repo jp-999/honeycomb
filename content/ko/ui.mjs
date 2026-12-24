@@ -1,0 +1,27 @@
+// 화면에 쓰는 말(한국어). content/en/ui.mjs와 같은 구조입니다.
+export default {
+  name: 'Honeycomb Hub', skip: '본문으로 건너뛰기', newTab: '(새 탭에서 열림)', soon: '링크 준비 중',
+  sections: { home: '홈', onboarding: '온보딩', start: '시작하기', task: '작업', rate: '평가', quality: '품질', troubleshooting: '문제 해결', help: '도움말' },
+  isNew: '처음이세요?', pages: '이 메뉴의 페이지', hubSections: '메뉴', menu: '메뉴', close: '닫기', language: '언어',
+  themeDark: '어두운 화면으로 바꾸기', themeLight: '밝은 화면으로 바꾸기',
+  selfHelp: '빠른 도움말', selfHelpTip: '문제를 입력하면 답이 바로 나옵니다 (어느 페이지에서나 Ctrl+F)',
+  search: '허브에서 검색', searchPh: '검색하거나 문제를 입력하세요', searchShort: '검색', answer: '답변', nothing: '“{q}”에 대한 결과가 없습니다. 단어를 줄이거나 다른 말로 찾아보세요.',
+  copy: '복사', copied: '복사했습니다', copyFail: '선택해서 복사하세요', enlarge: '크게 보기',
+  do: '이렇게 하세요', dont: '이렇게 하지 마세요', next: '다음', back: '이전', nextUp: '다음 페이지', steps: '단계', stepOf: '{n}단계 중 {a}단계',
+  ticked: '{n}개 중 {a}개 완료', untick: '모두 해제', again: '처음부터', done: '완료', fullRule: '전체 규칙', where: '작업 페이지 이름',
+  watch: '재생', watchStep: '이 단계 영상 보기', showPicture: '그림 보기', clipFail: '여기서는 이 영상을 재생할 수 없습니다.', clipOf: '영상 {n}개 중 {a}번째', nextClip: '다음 영상', autoNext: '다음 영상이 자동으로 시작됩니다.', clipCount: '영상 {n}개', contents: '이 페이지의 내용',
+  type: { label: '작업에서 모델을 몇 개 비교하나요?', two: '두 모델', three: '세 모델' },
+  share: { no: '이것은 안 됩니다. 브라우저 위쪽 주소는 본인에게만 열립니다.', yes: '이것을 쓰세요. Share 버튼이 만들어 주는 링크입니다.' },
+  turns: { first: '첫 프롬프트', mid: '후속 질문', last: '마지막', stop: '여섯 번째는 없음' },
+  foot: '업데이트: {d}', footRule: '기준은 언제나 공식 가이드라인입니다.', footOpen: '가이드라인 열기', footFb: '잘 이해되지 않는 부분이 있나요? 알려 주세요',
+  helpful: { q: '이 페이지가 도움이 되었나요?', where: '팀의 Google 설문지로 보내집니다.', yes: '네', no: '아니요', more: '무엇이 부족했나요? (이름이나 ID는 쓰지 마세요)', send: '보내기', thanks: '고맙습니다!', fail: '보내지 못했습니다. 다시 시도해 주세요.' },
+  faq: {
+    ph: '예: 공유 링크, Neon이 없어요, 모델이 멈췄어요', label: '문제를 설명해 주세요', topics: '주제별로 보기', clear: '지우기', tryOne: '예를 들면:',
+    most: '자주 묻는 질문', all: '답변 총 {n}개', count: '답변 {n}개', one: '답변 1개', closest: '가장 비슷한 결과', fixed: '“{q}” 검색 결과', more: '{n}개 모두 보기', less: '접기',
+    none: '아직 답변이 없습니다', noneText: '단어를 줄이거나 다른 말로 찾아보거나, [프로젝트 팀에 물어보세요](help).', pages: '허브의 페이지', copyLink: '이 답변의 링크 복사', still: '아직 해결되지 않았나요? 도움 받기',
+    title: '빠른 도움말', keys: ['선택', '열기', '닫기', '한 번 더: 브라우저 검색']
+  },
+  scenarioTip: '항목을 누르면 무엇에 쓰는지 알려 드립니다.',
+  finder: { label: '무엇이 잘못되었나요?', ph: '무엇이 잘못되었나요? 예: 가격이 틀림, 느림, 파일이 안 열림', none: '맞는 항목이 없습니다. 다른 단어로 찾거나, 칸을 비우고 여섯 가지를 모두 살펴보세요.' },
+  home: { artAlt: '프롬프트 하나를 두 모델에, 이어서 세 모델에 보냅니다. 모델마다 벌집 칸에 꿀이 다르게 차고, 가장 좋은 모델에 표시가 붙습니다.' }
+};

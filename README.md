@@ -1,0 +1,90 @@
+# Honeycomb Hub
+
+Everything a Honeycomb contributor needs, step by step, in English, German and Korean: onboarding, the task page by page, a self-help that answers as you type, a check for finished ratings, and a tool that makes screen recordings smaller. It is one static page. It has no server and no accounts, and it keeps ticks and choices only in the visitor's own browser.
+
+It is based on the Beekeeper Hub, with the same sections in the same order.
+
+## See it
+
+| Version | File | For |
+|---|---|---|
+| Website | `dist/index.html` with `dist/media/` | GitHub Pages or any web server |
+| One file | `dist/honeycomb-hub.html` (about 14 MB) | Sending around. Pictures and videos are inside. |
+| Claude preview | `dist/claude/` | A private preview as a Claude artifact |
+
+```bash
+npm ci
+```
+
+```bash
+npm run build
+```
+
+```bash
+npm test
+```
+
+```bash
+npm run test:ui
+```
+
+`npm test` checks the content (every translation, link, picture and clip), the rating rules, the search and the Video splitter. `npm run test:ui` opens every page in a real browser, in three languages, on a computer and a phone, and presses everything. It needs Playwright and stops all requests to other sites, so no test ever sends feedback.
+
+On GitHub, `.github/workflows/test.yml` runs `npm test` and the build on every push. It publishes nothing.
+
+## Change something
+
+English holds the whole structure. German and Korean hold the same shape with only the words, and the build says exactly what is missing.
+
+| What | Where |
+|---|---|
+| Text of a page | `content/en/pages.mjs`, then the same place in `content/de` and `content/ko` |
+| The task, step by step | `content/<lang>/task.mjs` |
+| Self-help answers | `content/<lang>/faq.mjs`. An answer's id is its link, so never rename it. |
+| Full guidelines | `content/<lang>/guidelines.md` |
+| Links, the order of pages, the feedback form | `content/site.json` |
+| Words of buttons and menus | `content/<lang>/ui.mjs` |
+| Rating check and Video splitter | words in `content/<lang>/tools.mjs`, rules in `src/check.js`, splitter in `src/splitter.js` |
+| What's new | `updates.items` in `content/<lang>/pages.mjs`, and `updated` in `content/site.json` |
+| Colours and layout | `src/styles.css`, first lines |
+| Drawings | `src/art.js` (honeycomb, bee), `src/mocks.js` (drawn screens of Gemini, GPT and the task) |
+
+In texts, `**bold**` is bold, `` `Label` `` is a label exactly as the task shows it (it stays English in every language), and `[text](page/part)` is a link inside the hub.
+
+**Links still to add** in `content/site.json`: `guidelines` (the official guidelines), `channel` (the Honeycomb channel) and `warRoom`. Until then the hub shows "link coming soon". Only add an address you have opened yourself. The `Subscription Reimbursement Form` needs no link here: the hub sends people to the one in their task.
+
+**Someone didn't find an answer?** Add their words to `tests/questions.mjs`, then to that answer's other ways to ask in `content/<lang>/faq.mjs`, and run `npm test`.
+
+## Pictures and clips
+
+The ten clips and the screenshots come from the team's walkthrough. The pages with real logins, the real scenario, the real chat and the names of test models are not in them: drawn scenes with made-up data stand in, under the original voice. `content/clips.mjs` is the cut list with the subtitles in three languages. To cut them again (needs ffmpeg, Playwright and the original recording, which is not in this repository):
+
+```bash
+WALKTHROUGH="/path/to/recording.mp4" node scripts/clips.mjs
+```
+
+```bash
+WALKTHROUGH="/path/to/recording.mp4" node scripts/stills.mjs
+```
+
+The screenshots that were uploaded while recording are covered too: small drawn ones stand in for them, also while the page scrolls (`thumbs` in `content/clips.mjs`).
+
+In the walkthrough, Neon wasn't available, so another model is shown. The note under each of these clips (`note` in `content/<lang>/clips.mjs`) says that this is only for the demo.
+
+Never add a picture or clip that shows a login, a real scenario or a real conversation.
+
+## Publish
+
+Nothing is ever published by itself. `.github/workflows/deploy.yml` puts the hub on GitHub Pages only when someone starts it by hand and confirms it:
+
+1. **Decide that the hub may be public.** Anyone with the link can open a GitHub Pages site. The page asks search engines not to list it, but that doesn't protect it.
+2. **Turn on Pages:** Settings → Pages → Source: GitHub Actions.
+3. **Start it:** Actions → Publish to GitHub Pages (by hand) → Run workflow, and type `publish`. With anything else, or while Pages is off, it stops without publishing.
+
+To update the site after a change, do step 3 again.
+
+After the first publish, put the hub's address into `content/site.json` → `url`. The self-help then offers a link to copy for each answer.
+
+## Feedback
+
+"Send feedback" and "Was this page helpful?" go to the team's Google Form that the Beekeeper Hub already uses, marked `honeycomb-…`. The hub can't check whether they arrive, and it doesn't promise anonymity. The Claude preview sends nothing at all. See [support/README.md](support/README.md).

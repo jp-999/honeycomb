@@ -1,0 +1,15 @@
+{
+  "name": "honeycomb-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Honeycomb Hub: everything a Honeycomb contributor needs, step by step, in English, German and Korean. One static page.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/build.test.mjs tests/tools.test.mjs tests/feedback.test.mjs tests/splitter.test.mjs",
+    "test:ui": "node tests/ui.cjs"
+  },
+  "devDependencies": {
+    "marked": "15.0.12"
+  }
+}

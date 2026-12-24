@@ -1,0 +1,85 @@
+/* Honeycomb Hub · drawn screens: Gemini, GPT, the task's own pages. They are drawings, not screenshots: no real account,
+   scenario or test model is in them, they stay readable on a phone, and they can show the state that is right.
+   Labels stay in English, because the apps and the task show them in English. The walkthrough clips use the same
+   drawings (scripts/scenes.mjs), so the hub and its videos match. */
+(function (root) {
+  'use strict';
+  const HC = root.HC, esc = HC.esc, I = HC.icon;
+  /* A numbered marker on a drawing. Its words are in the list under the picture. */
+  const mk = (n, on) => (n ? `<i class="mk${on === false ? ' off' : ''}">${n}</i>` : '');
+  const bar = (url, o) => `<div class="mw-bar"><i></i><i></i><i></i><span class="mw-url${o && o.bad ? ' bad' : ''}">${I('lock', 11)}<em>${esc(url)}</em></span></div>`;
+  const win = (cls, top, body, shot) => `<div class="mock mw ${cls}">${top}<div class="mw-in">${body}</div>${shot ? '<i class="cam"></i>' : ''}</div>`;
+  const it = (ic, label, cls, more) => `<span class="${cls || ''}">${I(ic, 14)}<b>${label}</b>${more || ''}</span>`;
+
+  /* The switch under Gemini's message box, with Task on. */
+  const taskOn = (m) => `<div class="gm-mode"><span>Chat</span><span class="on">Task${m ? mk(m) : ''}</span></div>`;
+
+  /* Gemini on the Web. mode 'task': Neon is selected and Task is on. mode 'agent': Agent is selected in the sidebar. */
+  function gemini(o) {
+    const agent = o.mode === 'agent', m = o.marks !== false;
+    return win('gem' + (agent ? ' is-agent' : ''), bar('gemini.google.com'), `
+      <aside class="gm-side"><strong>Gemini</strong>${it('sparkle', 'Agent', agent ? 'on' : '', `<em>NEW</em>${agent && m ? mk(1) : ''}`)}${it('pen', 'New chat', agent ? '' : 'on')}${it('list', 'Library')}${it('eye', 'Images')}${it('clock', 'Scheduled')}</aside>
+      <div class="gm-stage"><p class="gm-hi">${agent ? 'Agent' : 'Hello, Demo!'}</p>
+        <div class="gm-box"><i class="gm-plus">+</i><span>${agent ? 'Ask Gemini' : 'Describe a task'}</span>${agent ? '' : `<b class="gm-model">Neon <i></i>${m ? mk(1) : ''}</b>`}</div>
+        ${agent ? '' : taskOn(m ? 2 : 0)}</div>`, o.shot);
+  }
+
+  /* GPT with Shopping Research on. The command is typed, then the active control appears: that control is the proof. */
+  function gpt(o) {
+    const m = o.marks !== false;
+    return win('gpt', bar('chatgpt.com'), `<div class="gp-stage"><p class="gp-hi">What can I help with?</p>
+        <div class="gp-box"><span class="gp-type"><b>/shoppingresearch</b></span><span class="gp-ask">Ask anything</span><div class="gp-row"><i>+</i><span class="gp-chip">${I('store', 13)} Shopping research${m ? mk(1) : ''}</span></div></div></div>`);
+  }
+
+  /* The task's Demo Account Login page, with made-up dots where the logins are. */
+  function accounts(o) {
+    const h = o.hi || '', on = (k) => (h ? (h === k ? ' hi' : ' lo') : ''), m = o.marks !== false;
+    const box = (k, n, t, u) => `<div class="tp-acc${on(k)}">${m ? mk(n) : ''}<b>${t}</b><span>Username: <u>${u}</u></span><span>Password: <s>••••••••</s></span></div>`;
+    return win('tp', '', `<div class="tp-h"><small>Step 3</small><b>Demo Account Login</b></div><div class="tp-b">
+      <p class="tp-t">${I('lock', 14)} Google demo accounts for this task</p>${box('main', 1, 'Main Google account', 'demo.main@…')}${box('backup', 2, 'Backup Google account', 'demo.backup@…')}
+      <div class="tp-acc own${on('own')}">${m ? mk(3) : ''}<b>Non-Google models</b><span>Your own personal account</span></div>
+      <p class="tp-link${on('money')}">Subscription Reimbursement Form</p></div>`);
+  }
+
+  /* The task's Assigned Scenario page with a made-up scenario (content: scenario). o.pick: its fields can be tapped. */
+  function scenario(o) {
+    const s = o.data || HC.D.scenario, h = o.hi || '';
+    const f = (k, label, body) => `<${o.pick ? 'button type="button"' : 'div'} class="sc-f${h ? (h.split(' ').indexOf(k) >= 0 ? ' hi' : ' lo') : ''}" data-f="${k}"><b>${label}</b>${body}</${o.pick ? 'button' : 'div'}>`;
+    const p = (x) => `<span>${esc(x)}</span>`, li = (a) => `<span class="sc-li">${a.map((x, i) => `<span><i>${i + 1}.</i> ${esc(x)}</span>`).join('')}</span>`;
+    return win('tp sc', '', `<div class="tp-h"><small>Step 5</small><b>Assigned Scenario</b></div><div class="tp-b">
+      ${f('turns', 'Maximum user turns per model', p('5 (hard cap 5)'))}${f('goal', 'User goal — native', p(s.goal))}${f('prompt', 'Initial prompt — native', p(s.prompt))}
+      ${f('follow', 'Suggested follow-ups — native', li(s.follow))}${f('attach', 'Attachment links', p(s.attach))}${f('artifacts', 'Required artifacts', p(s.artifacts))}
+      ${f('rubric', 'Reference rubric — scoring anchor only', li(s.rubric))}${f('english', 'English reference', p(s.english))}${f('trace', 'Traceability — read only', p(s.trace))}</div>`);
+  }
+
+  /* A finished chat with Gemini Neon and Task on: the screenshot has to show both. upTo: how many messages show; hi: which
+     one is lit; whole: the frame of the screenshot. */
+  function chat(o) {
+    const s = o.data || HC.D.scenario, list = s.chat.slice(0, o.upTo || s.chat.length); let me = 0;
+    return win('gem ch' + (o.whole ? ' whole' : ''), bar('gemini.google.com'), `<div class="ch-in">${list.map((x, i) => { const mine = x[0] === 'me'; if (mine) me++; return `<div class="ch-m ${mine ? 'me' : 'ai'}${o.hi === i ? ' hi' : ''}">${mine ? `<i class="ch-n">${me}</i>` : ''}<p>${esc(x[1])}</p>${x[2] ? `<span class="ch-file">${I('file', 14)} ${esc(x[2])}</span>` : ''}</div>`; }).join('')}</div>
+      <div class="gm-box ch-box"><i class="gm-plus">+</i><span>Ask a follow-up</span><b class="gm-model">Neon <i></i>${o.marks ? mk(3) : ''}</b></div>${taskOn(o.marks ? 4 : 0)}`, o.whole);
+  }
+
+  /* The share link against the address bar: the one mistake that makes a run impossible to check. */
+  function share(o) {
+    const w = o.words || HC.D.ui.share;
+    return `<div class="mock shr"><div class="shr-c no">${bar('gemini.google.com/u/1/app/3f…', { bad: true })}<p>${I('no', 18)}<span>${esc(w.no)}</span></p></div>
+      <div class="shr-c yes"><div class="shr-row"><span class="shr-btn">${I('up', 15)} Share</span><i>${I('arrow', 16)}</i><span class="shr-link">${I('link', 13)}<em>gemini.google.com/share/8b…</em></span></div><p>${I('ok', 18)}<span>${esc(w.yes)}</span></p></div></div>`;
+  }
+
+  /* Five messages at most: a row of cells that fills up. */
+  function turns(o) {
+    const w = o.words || HC.D.ui.turns;
+    return `<div class="mock trn" style="--max:5">${[1, 2, 3, 4, 5].map((n) => `<div class="trn-c" style="--i:${n - 1}">${HC.art.hex(n, 'fill')}<small>${esc(n === 1 ? w.first : n === 5 ? w.last : w.mid)}</small></div>`).join('')}<div class="trn-c stop"><span class="trn-x">${I('x', 20)}</span><small>${esc(w.stop)}</small></div></div>`;
+  }
+
+  /* Outlier's menu bar. */
+  function dash() {
+    const on = { Home: 1, Earnings: 2, Missions: 3, Quality: 4 };
+    return `<div class="mock dsh"><b>Outlier</b><nav>${['Home', 'Marketplace', 'Earnings', 'Missions', 'Quality', 'Playground'].map((x) => `<span${on[x] ? ' class="on"' : ''}>${x}${mk(on[x])}</span>`).join('')}</nav><span class="dsh-me">${I('users', 16)}${mk(5)}</span></div>`;
+  }
+
+  const KINDS = { gemini, gpt, accounts, scenario, chat, share, turns, dash };
+  HC.mock = (kind, o) => (KINDS[kind] ? KINDS[kind](o || {}) : '');
+  HC.mockKinds = Object.keys(KINDS);
+})(window);

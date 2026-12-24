@@ -1,0 +1,370 @@
+// Die Seiten des Hubs auf Deutsch: gleiche Form wie content/en/pages.mjs, nur die Wörter. Symbole, Links und ids kommen
+// aus dem Englischen. Beschriftungen aus der Aufgabe (`so`) bleiben englisch, weil die Aufgabe sie englisch zeigt.
+export default {
+  home: {
+    title: 'Start',
+    hero: { h: 'Deine Honeycomb-Aufgabe, Schritt für Schritt.', p: 'Du schickst zwei oder drei KI-Modellen denselben Prompt, sicherst Nachweise für jede Unterhaltung und sagst, welches Modell am meisten geholfen hat.', go: 'Loslegen', help: 'Ich komme nicht weiter' },
+    pick: { h: 'Was vergleicht deine Aufgabe?', two: { t: 'Zwei Modelle', d: '`Task` und `GPT_ShoppingResearch`. Unentschieden ist erlaubt.' }, three: { t: 'Drei Modelle', d: '`Monothread`, `Dots` und `Muse`. Rangfolge, kein Unentschieden.' } },
+    ob: { t: 'Neu hier? Beginn mit dem Onboarding', d: 'Sechs kurze Schritte: die Plattform, wo du Hilfe bekommst, deine Konten und deine erste Aufgabe.', cont: 'Onboarding fortsetzen' },
+    how: { h: 'So läuft eine Aufgabe ab', items: [
+      { t: 'Lesen', d: 'Das Ziel des Nutzers, der genaue erste Prompt, die Dateien.' },
+      { t: 'Einrichten', d: 'Richtiges Konto, Modell und Modus. Dann ein Screenshot.' },
+      { t: 'Chatten', d: 'Derselbe erste Prompt für jedes Modell. Höchstens fünf Nachrichten.' },
+      { t: 'Nachweise sichern', d: 'Pro Modell zwei Screenshots und ein Link oder eine Aufnahme.' },
+      { t: 'Bewerten', d: 'Was war besser, wurde das Ziel erreicht, warum, und ein kurzer Kommentar.' }
+    ] },
+    watch: { h: 'Eine ganze Aufgabe ansehen', all: 'Alle Clips' }
+  },
+
+  onboarding: {
+    title: 'Willkommen bei Honeycomb', nav: 'Überblick', summary: 'Neu bei Outlier oder in diesem Projekt? Sechs kurze Schritte: die Plattform, wo du Hilfe bekommst, deine Konten und was du vor deiner ersten Aufgabe prüfst.',
+    calm: 'Du musst nicht alles auf einmal lernen. Beginn mit Schritt 1.', go: 'Schritt 1 starten', cont: 'Weiter', redo: 'Noch einmal lesen', read: '{a} von {n} gelesen'
+  },
+  dashboard: {
+    title: 'Outlier Dashboard', short: 'Projekte, Aufgaben, Verdienst und Feedback', summary: 'Hier öffnest du deine Aufgaben und siehst deinen Verdienst und dein Feedback.', open: { label: 'Dashboard öffnen' },
+    blocks: [
+      { alt: 'Das Menü oben auf der Outlier-Seite', marks: ['**Home**: dein aktuelles Projekt und ob es Aufgaben gibt.', '**Earnings**: dein Verdienst aus allen Projekten.', '**Missions**: zusätzliche Prämien. Jede hat eigene Regeln und eine Frist.', '**Quality**: Feedback und Punkte zu deinen abgeschickten Aufgaben.', 'Dein Profilmenü. Hier findest du **Community**.'] },
+      { title: 'So kommst du zu Honeycomb', items: ['Melde dich bei Outlier an.', 'Such **Honeycomb** in deinen Projekten.', 'Mach den Onboarding-Kurs: fünf kurze Abschnitte, etwa 50 Minuten, mit einem Knowledge Check.', 'Gibt es Aufgaben? Dann starte oder mach weiter.'] }
+    ]
+  },
+  community: {
+    title: 'Outlier Community (OC)', nav: 'Outlier Community', short: 'Neuigkeiten und Antworten zum Projekt', summary: 'Hier schreibt das Projektteam Neuigkeiten und beantwortet Fragen.', open: { label: 'Community öffnen' },
+    blocks: [
+      { title: 'Wo du fragen kannst', items: [
+        { t: 'Project Announcements', d: 'Wichtige Änderungen. Lies sie zuerst.' },
+        { t: 'Project Help', d: 'Fragen zu Anleitungen, Tools oder Anforderungen.' },
+        { t: 'Direktnachricht', d: 'An einen Quality Manager (QM), wenn du persönlich Hilfe brauchst.' }
+      ] },
+      { items: [{ label: 'Honeycomb-Kanal' }] },
+      { title: 'Nie in einem öffentlichen Beitrag', text: 'Zugangsdaten, Aufgaben-IDs oder Screenshots mit persönlichen Angaben.' }
+    ]
+  },
+  'war-room': {
+    title: 'War Room (WR)', nav: 'War Room', short: 'Live-Hilfe vom Projektteam', summary: 'Ein Live-Call mit dem Projektteam. Komm dazu, stell deine Frage und mach mit deiner Aufgabe weiter.',
+    blocks: [
+      { title: 'Gute Gründe, dazuzukommen', items: ['Du brauchst Hilfe beim Einstieg.', 'Eine Anmeldung, ein Modell oder ein Modus funktioniert nicht.', 'Du weißt nicht genau, was eine Aufgabe verlangt.', 'Du möchtest die Richtlinien oder dein Feedback erklärt bekommen.'] },
+      { items: [{ label: 'Zum War Room' }] },
+      { title: 'Frag früh', text: 'Du musst nicht erst eine Aufgabe fertig haben.' }
+    ]
+  },
+  accounts: {
+    title: 'Konten und Abos', nav: 'Konten', short: 'Welches Konto für welches Modell', summary: 'Für Gemini nimmst du das Google-Konto aus deiner Aufgabe. Für GPT, Dots und Muse widersprechen sich die Anleitungen, darum sieh zuerst in deiner Aufgabe nach.',
+    blocks: [
+      { picture: { alt: 'Der Schritt Demo Account Login in der Aufgabe', marks: ['**Gemini** (`Task` oder `Monothread`): Melde dich mit dem **Hauptkonto** von Google an.', 'Das **Ersatzkonto** nur, wenn die Anmeldung mit dem Hauptkonto nicht klappt. Aus keinem anderen Grund.', '**GPT, Dots und Muse**: laut Onboarding-Kurs dein eigenes Konto. In den PDF-Richtlinien steht etwas anderes, siehe unten.'] } },
+      { title: 'GPT, Dots und Muse: Zwei Anleitungen widersprechen sich', text: '**Der Onboarding-Kurs** sagt: dein eigenes Konto, nie ein Demokonto. **Die PDF-Richtlinien** (Step 3) sagen: das Konto aus deiner Aufgabe, nicht dein eigenes. Sieh darum in deiner Aufgabe unter `Demo Account Login` nach und halte dich daran. Unklar, oder immer noch ein Widerspruch? Frag das Projektteam, **bevor** du dich anmeldest oder bezahlst.' },
+      { do: ['Hör auf und melde dich beim Projektteam, wenn die Zugangsdaten fehlen oder beide Konten nicht funktionieren.', 'Halte Passwörter und Kontodaten aus Screenshots, Aufnahmen, Links und Kommentaren heraus.'], dont: ['Das Passwort oder die Einstellungen des Demokontos ändern.', 'Zugangsdaten weitergeben, ein Passwort raten oder ein Konto aus einer anderen Aufgabe nehmen.'] },
+      { title: 'Wenn ein Modell ein bezahltes Abo braucht', items: [{ t: 'Du zahlst zuerst', d: 'Mit deinem eigenen Konto und nur für Modelle, die nicht von Google sind. So steht es im Onboarding-Kurs; die PDF-Richtlinien erwähnen keine Abos. Steht in deiner Aufgabe etwas anderes? Frag das Projektteam, bevor du bezahlst.' }, { t: 'Hol dir das Geld zurück', d: 'Mit dem `Subscription Reimbursement Form`. Der Link steht in deiner Aufgabe, auf der Seite `Demo Account Login`.' }, { t: 'Rechne mit etwa 7 Tagen', d: 'Das ist eine Schätzung, kein fester Termin.' }] },
+      { title: 'Ein Abo ist kein Kauf in einem Szenario', text: 'In einem Szenario bezahlst, buchst, beantragst oder sendest du nie etwas.' }
+    ]
+  },
+  questions: {
+    title: 'Häufige Fragen', short: 'Schnelle Antworten für den Einstieg', summary: 'Das fragen neue Mitwirkende am häufigsten. Tippe auf eine Frage.',
+    blocks: [{ items: [
+      { q: 'Brauche ich ein Handy?', a: 'Nein. Du nutzt jedes Modell im Web, in deinem Browser. Die Handybilder in den Richtlinien sind nur Beispiele.' },
+      { q: 'Vergleiche ich immer zwei Modelle?', a: 'Nein. Manche Aufgaben vergleichen zwei, andere drei. Lies jedes Mal die Modellnamen und die Bewertungsfelder in deiner Aufgabe.', links: [{ label: 'Die Aufgabe, Schritt für Schritt' }] },
+      { q: 'In welcher Sprache chatte ich?', a: 'In der Sprache und für das Land aus deiner Aufgabe. Der englische Text in der Aufgabe hilft dir nur beim Verstehen.' },
+      { q: 'Ich habe den Kurs fertig, aber es gibt keine Aufgaben.', a: 'Sieh später noch einmal auf deinem Outlier Dashboard nach. Ändert sich nichts, melde dich beim Projektteam.' },
+      { q: 'Honeycomb steht nicht an erster Stelle in meiner Projektliste.', a: 'Vielleicht hat ein anderes Projekt Vorrang. Kommst du dadurch nicht zu Honeycomb, melde dich beim Projektteam.' },
+      { q: 'Wann bekomme ich das Geld für mein Abo zurück?', a: 'Die Bearbeitung kann etwa 7 Tage dauern. Das ist eine Schätzung, kein fester Termin.', links: [{ label: 'Konten und Abos' }] },
+      { q: 'Wie funktioniert das Pausieren einer Aufgabe?', a: 'Die Pausenzeit ist begrenzt. Ist sie aufgebraucht, bleibt die Aufgabe pausiert, aber deine Aufgabenzeit läuft wieder. Wie viel Zeit dir bis zum Abschicken bleibt, zeigt die Leiste oben in der Aufgabe.' },
+      { q: 'Ich verstehe das Feedback zu meiner Aufgabe nicht.', a: 'Lies es auf deinem Dashboard unter **Quality**. Immer noch unklar? Frag das Projektteam.' },
+      { q: 'Eine Warnung oder ein Fehler blockiert meine Aufgabe.', a: 'Geh der Reihe nach vor:', steps: ['Eine Warnung vom AI Linter? Prüfe, ob sie wirklich zutrifft. Bist du sicher, dass deine Antwort stimmt, klicke daneben auf **Invalid** und begründe es.', 'Immer noch blockiert? Frag einen QM, am besten im War Room.', 'Niemand kann helfen? Dann darfst du die Aufgabe überspringen und ein Support-Ticket schreiben, damit deine Arbeitszeit bezahlt wird. Gib die Aufgaben-ID, deine Outlier-ID und E-Mail, Screenshots und eine Beschreibung an.'] }
+    ] }]
+  },
+  'first-task': {
+    title: 'Vor deiner ersten Aufgabe', short: 'Sieben Punkte, dann bist du bereit', summary: 'Sieben kurze Punkte. Hak sie ab, dann geht es los.',
+    blocks: [{ items: [
+      'Ich habe den Onboarding-Kurs abgeschlossen.',
+      'Ich habe diesen Hub als Lesezeichen gespeichert und weiß, wo ich Hilfe bekomme.',
+      { text: 'Ich weiß, welches Konto zu welchem Modell gehört.', link: { label: 'Konten' } },
+      'Ich kann die Modelle in meinem Browser öffnen.',
+      'Ich kann einen Screenshot machen und meinen Bildschirm aufnehmen.',
+      { text: 'Ich habe mir eine ganze Aufgabe angesehen.', link: { label: 'Videos' } },
+      { text: 'Ich kann eine Aufgabe mit zwei Modellen von einer mit drei Modellen unterscheiden.', link: { label: 'Die Aufgabe, Schritt für Schritt' } }
+    ] }],
+    fin: { t: 'Du bist bereit', d: 'Noch etwas unklar? Frag, bevor du anfängst. Das Projektteam hilft dir gern.', go: 'Weiter zu Loslegen' }
+  },
+
+  start: {
+    title: 'Loslegen', summary: 'Vier Schritte von hier bis zu deiner ersten Aufgabe.',
+    items: [
+      { t: 'Sieh dir eine ganze Aufgabe an', d: 'Zehn kurze Clips, zusammen fünfeinhalb Minuten.', links: [{ label: 'Clips ansehen' }] },
+      { t: 'Mach deine Konten bereit', d: 'Öffne jedes Modell im Browser und melde dich an. Gemini: mit dem Google-Konto aus deiner Aufgabe. Die anderen: Sieh zuerst nach, welches Konto deine Aufgabe verlangt.', links: [{ label: 'Welches Konto für welches Modell' }] },
+      { t: 'Finde heraus, welche Aufgabe du hast', d: 'Sieh dir die Modellnamen oben in deiner Aufgabe an und wähle hier. Der Hub zeigt dir dann überall die passenden Schritte.' },
+      { t: 'Mach deine erste Aufgabe', d: 'Lass diesen Hub neben deiner Aufgabe offen und folge ihm Schritt für Schritt.', links: [{ label: 'Die Aufgabe, Schritt für Schritt' }, { label: 'Bewertungs-Check' }, { label: 'Vor dem Abschicken' }] }
+    ]
+  },
+  videos: {
+    title: 'Videos', summary: 'Eine ganze Aufgabe in zehn kurzen Clips. Der Ton ist Englisch, mit Untertiteln auf Deutsch, Englisch und Koreanisch.',
+    note: { title: 'Eins ist in deiner Aufgabe anders', text: 'Bei der Aufnahme war Neon nicht verfügbar, darum siehst du ein anderes Modell. Das ist **nur für die Demo** so und nie ein erlaubter Ersatz. In deiner Aufgabe muss **Neon** ausgewählt und **Task** eingeschaltet sein. Neon fehlt oder ist gesperrt? Hör auf und melde dich beim Projektteam.', links: [{ label: 'Ein Modell oder Modus fehlt' }] }
+  },
+  updates: {
+    title: 'Was ist neu', summary: 'Änderungen am Projekt und an diesem Hub, das Neueste zuerst.',
+    items: [
+      { t: 'Der Honeycomb Hub ist da', d: 'Anleitungen, Clips, Schnellhilfe und ein Bewertungs-Check, auf Deutsch, Englisch und Koreanisch.' },
+      { t: 'Richtlinien: klarere Einrichtung', d: 'Zwei Modelle: Gemini mit Neon und eingeschaltetem Task, und GPT mit Shopping Research. Drei Modelle: Monothread ist der Agent in der Seitenleiste von Gemini. Neu: was ein Screenshot der Auswahl zeigen muss. Aufgaben bleiben im Web, die Bewertungsregeln sind gleich.' },
+      { t: 'Richtlinien: erste Fassung', d: 'Die erste veröffentlichte Fassung.' }
+    ]
+  },
+
+  task: { title: 'Die Aufgabe, Schritt für Schritt', summary: 'Jede Seite deiner Aufgabe der Reihe nach: was du tust und wie sie aussieht.' },
+  run: {
+    title: 'Die Unterhaltung führen', summary: 'Ein neuer Chat, der genaue erste Prompt, natürliche Folgefragen und ein Ende im richtigen Moment.',
+    blocks: [
+      {},
+      { title: 'Höchstens fünf Nachrichten pro Modell', alt: 'Fünf Waben: der erste Prompt, dann bis zu vier Folgefragen', caption: 'Auch eine Erinnerung wie „Kannst du weitermachen?“ zählt als Nachricht. Schick sie nur, wenn du noch eine Nachricht übrig hast, und nur einmal. In deiner Aufgabe kann ein niedrigeres Limit stehen.' },
+      { title: 'Die Regeln für einen Durchlauf', items: [
+        { t: 'Fang frisch an', d: 'Eine neue Unterhaltung für jedes Modell, mit denselben Dateien. Setz nie einen alten Chat fort, und gib nie einem Modell die Antwort eines anderen.' },
+        { t: 'Schick den ersten Prompt genau so', d: 'Kopier `Initial prompt — native` und füg ihn ein. Keine Begrüßung, kein korrigierter Tippfehler, keine Übersetzung, kein Zusatz.' },
+        { t: 'Lies die Antwort, dann mach natürlich weiter', d: 'Nimm `Suggested follow-ups — native` als Ideen, in eigenen Worten und in der Sprache des Prompts. Lass weg, was das Modell schon beantwortet hat.' },
+        { t: 'Hilf dem Modell nicht', d: 'Sag dem Modell nie, was die `Reference rubric` verlangt. Damit bewertest du später.' },
+        { t: 'Hör rechtzeitig auf', d: 'Hör auf, wenn das Ziel erreicht ist, wenn das Modell hängen bleibt oder sich wiederholt, oder wenn du am Limit bist. Du musst nicht alle fünf Nachrichten nutzen.' },
+        { t: 'Überschreite diese Grenze nicht', d: 'Auf Shopping-, Buchungs-, Nachrichten- oder Steuerseiten: Sieh dir den Warenkorb, den Entwurf oder das ausgefüllte Formular an. **Hör auf, bevor du dich anmeldest, bezahlst, etwas einreichst oder sendest**, auch wenn eine Folgefrage das verlangt.' }
+      ] },
+      { title: 'Was „genau so“ heißt', head: ['In deiner Aufgabe steht', 'Du schickst'], rows: [['Vergleiche diese beiden Optionen', '✓ Vergleiche diese beiden Optionen'], ['', '✗ Hallo, kannst du diese beiden Optionen vergleichen?'], ['', '✗ Vergleiche diese beiden Optionen. Bitte sei genau.'], ['', '✗ Den englischen Text oder eine Übersetzung']] }
+    ],
+    helper: {
+      title: 'Was mache ich jetzt?', intro: 'Mitten im Chat? Beantworte ein, zwei Fragen.',
+      nodes: {
+        sent: { q: 'Hast du diesem Modell den ersten Prompt geschickt?', options: [{ label: 'Noch nicht' }, { label: 'Ja' }] },
+        goal: { q: 'Ist das Ziel des Nutzers erreicht?', help: 'Lies noch einmal `User goal — native` in deiner Aufgabe.', options: [{ label: 'Ja' }, { label: 'Noch nicht' }] },
+        count: { q: 'Wie viele Nachrichten hast du diesem Modell geschickt?', help: 'Zähl den ersten Prompt und jede Erinnerung mit.', options: [{ label: 'Weniger als mein Limit' }, { label: '5, oder das Limit meiner Aufgabe' }] },
+        doing: { q: 'Was macht das Modell gerade?', options: [{ label: 'Es hat geantwortet' }, { label: 'Nichts, seit mehr als 5 Minuten' }, { label: 'Es wiederholt sich ständig' }, { label: 'Es will, dass ich mich auf einer anderen Seite anmelde, bezahle oder etwas sende' }] },
+        nudged: { q: 'Hast du schon eine Erinnerung geschickt?', help: 'Du darfst pro Modell eine schicken, und nur, wenn du noch eine Nachricht übrig hast.', options: [{ label: 'Nein' }, { label: 'Ja, und es hängt immer noch' }] },
+        rFirst: { value: 'Einrichten, Screenshot machen, dann senden', text: 'Öffne einen neuen Chat mit dem richtigen Modell und Modus. Mach den Screenshot der Auswahl. Füg dann `Initial prompt — native` ein, ändere nichts, häng die nötigen Dateien an und schick ihn ab. Kein Share-Button in dieser App? Starte die Aufnahme, **bevor** du Modell und Modus auswählst, und nimm bis zum Ende auf.', links: [{ label: 'Was der Screenshot zeigen muss' }, { label: 'Kein Freigabelink' }] },
+        rGoal: { value: 'Hör hier auf und sichere die Nachweise', text: 'Du musst nicht alle fünf Nachrichten nutzen. Mach den Screenshot der Unterhaltung und erstell den Freigabelink. Kein Share-Button? Dann sichere die Aufnahme: von der Auswahl von Modell und Modus bis zum Ende des Chats. Du brauchst trotzdem beide Screenshots.', links: [{ label: 'Nachweise sichern' }, { label: 'Kein Freigabelink' }] },
+        rCap: { value: 'Hör auf, auch wenn Folgefragen übrig sind', text: 'Geh nie über das Limit, auch nicht für eine Erinnerung. Bewerte, was du hast. Hängt das Modell? Schreib die Wartezeit in deinen Kommentar.', links: [{ label: 'Nachweise sichern' }] },
+        rFollow: { value: 'Schick die nächste Folgefrage', text: 'Nimm eine vorgeschlagene Folgefrage, die noch offen ist, und stell sie mit eigenen Worten. Oder reagiere so auf die Antwort, wie es der Nutzer tun würde.' },
+        rNudge: { value: 'Schick eine kurze Erinnerung', text: 'Du hast noch eine Nachricht übrig, also darfst du eine schicken, zum Beispiel „Kannst du weitermachen?“. Sie zählt als Nachricht, und eine zweite gibt es nicht. Notier dir, wie lange du gewartet hast.' },
+        rStuck: { value: 'Brich dieses Modell ab', text: 'Erinnere es nicht immer wieder. Bewerte, was es wirklich geliefert hat, und schreib die Wartezeit in deinen Kommentar.', links: [{ label: 'Den Kommentar schreiben' }] },
+        rLoop: { value: 'Brich dieses Modell ab', text: 'Bewerte, was es geliefert hat, und schreib in den Kommentar, dass es sich wiederholt hat.', links: [{ label: 'Den Kommentar schreiben' }] },
+        rLine: { value: 'Tu es nicht. Sieh dir an, was vorbereitet ist', text: 'Beurteile den Warenkorb, den Entwurf, das Formular oder den Link so, wie sie sind. Sagt das Modell, es habe die Aktion erledigt, prüfe, ob das stimmt.' }
+      }
+    }
+  },
+  proof: {
+    title: 'Nachweise sichern', summary: 'Drei Dinge für jedes Modell. Das erste brauchst du, bevor du etwas schickst.',
+    blocks: [
+      { items: [
+        { t: 'Screenshot der Auswahl', d: '**Vor** dem ersten Prompt. Er zeigt das richtige Modell und den richtigen Modus, ausgewählt.' },
+        { t: 'Screenshot der Unterhaltung', d: '**Nach** dem Chat. Eine deiner Nachrichten, eine Antwort und dasselbe Modell mit demselben Modus.' },
+        { t: 'Freigabelink oder Aufnahme', d: 'Die **ganze** Unterhaltung. Kein Share-Button? Dann eine Aufnahme, von der Auswahl des Modells bis zum Ende.' }
+      ] },
+      { title: 'Was auf den Screenshots ausgewählt sein muss', head: ['Modell', 'Es zeigt'], rows: [['`Task`', 'Gemini mit **Neon** ausgewählt **und** **Task** eingeschaltet'], ['`GPT_ShoppingResearch`', '**Shopping Research** ist aktiv'], ['`Monothread`', '**Agent** ist in der Seitenleiste von Gemini ausgewählt. Das NEW-Schild darf fehlen.'], ['`Dots`, `Muse`', 'Die Einrichtung, die in deiner Aufgabe steht']] },
+      { title: 'Der Link: nur vom Share-Button', alt: 'Links die Adresszeile: falsch. Rechts der Share-Button und der Link, den er erstellt: richtig.' },
+      { text: 'Öffne den Link einmal, bevor du ihn einfügst. Ist es die richtige Unterhaltung, ist sie vollständig, und können auch andere sie öffnen?' },
+      { title: 'Das zählt nicht als Nachweis', items: ['Ein Logo, ein Stern oder „Working on it“', 'Ein Modellname, der in eine Nachricht getippt ist', 'Eine Option, die in der Liste steht, aber nicht ausgewählt ist', 'Ein exportiertes Dokument statt eines Screenshots', 'Ein Foto von deinem Bildschirm'] },
+      { title: 'Privates verdecken, Beweise zeigen', do: ['Verdecke Passwörter, E-Mails, Zahlungs- und Steuerdaten und andere persönliche Angaben.', 'Lass Modell, Modus und Unterhaltung lesbar.', 'Nimm pro Feld ein Bild: PNG, JPEG oder WebP.'], dont: ['Den oberen Teil der Seite oder die Modellauswahl abschneiden.', 'Ein Bild von einem Modell im Feld eines anderen verwenden.'] }
+    ]
+  },
+  splitter: { title: 'Video-Teiler', summary: 'Ist deine Bildschirmaufnahme zu groß zum Hochladen? Mach sie hier kleiner oder teile sie auf. Sie verlässt nie dein Gerät.' },
+
+  compare: {
+    title: 'Welches Modell war besser?', nav: 'Besser oder gleich', summary: 'Vergleich, was die Modelle dir wirklich geliefert haben, nicht, wen du vorn erwartet hast.',
+    blocks: [
+      { title: 'Frag in dieser Reihenfolge', lead: 'Ist es knapp? Dann entscheidet die erste Frage, bei der sie sich unterscheiden. Zähl keine Punkte zusammen.', items: [
+        { t: 'Hat es das Ziel des Nutzers erreicht, mit richtigen Fakten für das Land?', d: 'Eine elegante Antwort mit einem echten Fehler schlägt keine richtige, die weniger flüssig klingt.' },
+        { t: 'Hat alles funktioniert?', d: 'Tools, Wartezeit und Dateien, die der Nutzer wirklich öffnen und nutzen kann.' },
+        { t: 'Klingt es natürlich?', d: 'Richtige Sprache, richtiger Ton, leicht zu lesen.' }
+      ] },
+      {},
+      { two: [
+        { title: '`2-Way SxS Preference`: wähle eine', items: [{ t: '1. Task is much better', d: 'Task ist deutlich besser.' }, { t: '2. Task is somewhat better', d: 'Task ist etwas besser.' }, { t: '3. About the same (Tie)', d: 'Nach allen drei Fragen bleibt kein echter Unterschied.' }, { t: '4. GPT_ShoppingResearch is somewhat better', d: 'GPT ist etwas besser.' }, { t: '5. GPT_ShoppingResearch is much better', d: 'GPT ist deutlich besser.' }] },
+        { picture: { alt: 'Das Feld 2-Way SxS Preference in der Aufgabe, mit seinen fünf Optionen aufgeklappt' } }
+      ], three: [
+        { title: '`Rank 1`, `Rank 2`, `Rank 3`', items: ['**Rank 1** ist das beste, **Rank 2** das mittlere, **Rank 3** das schlechteste.', 'Nimm `Monothread`, `Dots` und `Muse` je genau einmal. **Kein Unentschieden**, auch wenn alle drei scheitern.', 'Rank 1 geändert? Dann prüfe die anderen beiden noch einmal.'] },
+        { title: 'So knapp, dass du dich nicht entscheiden kannst?', text: 'Geh die drei Fragen der Reihe nach durch. Der erste kleine Unterschied entscheidet.' }
+      ] },
+      { title: 'Besser heißt nicht gelöst', text: 'Scheitern alle Modelle, ist trotzdem eines das beste. Sein [Outcome](outcome) kann `Failed` sein.' }
+    ]
+  },
+  outcome: {
+    title: 'Wurde das Ziel erreicht?', nav: 'Outcome', summary: 'Sieh dir jetzt nur ein Modell an: `Task` oder `Monothread`. Ob es gewonnen hat, spielt keine Rolle.',
+    blocks: [
+      {},
+      { title: 'Die drei Outcomes', head: ['Wähle', 'Wenn'], rows: [['`Goal met well`', 'Der Nutzer kann das Ergebnis sofort verwenden. Kein wichtiges Problem bei Fakten, Sprache, Tools, Wartezeit oder Format.'], ['`Partially met`', 'Ein echter Fortschritt, aber der Nutzer muss noch Lücken, Fehler, holprige Sprache, Wartezeiten oder anderes ausbügeln.'], ['`Failed`', 'Das Hauptziel wurde nicht erreicht, wichtige Angaben waren falsch oder irreführend, es blieb hängen, oder das Ergebnis ist unbrauchbar.']] },
+      { title: 'Gewinnen und Lösen sind zwei Fragen', head: ['Was passiert ist', 'Outcome'], rows: [['Eine richtige Zusammenfassung für das Land, und die gewünschte Datei öffnet sich', '`Goal met well`, auch wenn das andere Modell besser war'], ['Eine nützliche Zusammenfassung, die erst korrigiert werden muss', '`Partially met`, auch wenn es gewonnen hat'], ['Erster Platz, aber das Hauptziel ist nicht erreicht', '`Failed`, obwohl es das beste war']] }
+    ],
+    helper: {
+      title: 'Welches Outcome ist es?', intro: 'Denk nur an `Task` (zwei Modelle) oder `Monothread` (drei Modelle).',
+      nodes: {
+        main: { q: 'Hat es das Hauptziel des Nutzers erreicht?', options: [{ label: 'Nein' }, { label: 'Ja, oder größtenteils' }] },
+        bad: { q: 'Waren wichtige Angaben falsch oder irreführend, oder war das Ergebnis unbrauchbar?', options: [{ label: 'Ja' }, { label: 'Nein' }] },
+        use: { q: 'Könnte der Nutzer es sofort verwenden, ohne etwas Wichtiges zu korrigieren?', options: [{ label: 'Ja' }, { label: 'Nein, etwas muss korrigiert werden' }] },
+        rFail: { text: 'Das ist auch dann richtig, wenn es auf Platz eins liegt. Wähle danach das wichtigste Problem.', links: [{ label: 'Den Driver wählen' }] },
+        rPart: { text: 'Nützlich, aber nicht fertig. Wähle danach das wichtigste Problem.', links: [{ label: 'Den Driver wählen' }] },
+        rWell: { text: 'Hat es auch gewonnen, ohne echten Fehler? Dann ist der Driver `None`. Bei einer Niederlage oder einem Unentschieden wählst du trotzdem ein Problem.', links: [{ label: 'Den Driver wählen' }] }
+      }
+    }
+  },
+  drivers: {
+    title: 'Was war das Hauptproblem?', nav: 'Driver', summary: 'Ein Driver ist das Problem hinter deiner Bewertung. Es geht immer um `Task` oder `Monothread`, nie um die anderen Modelle.',
+    blocks: [
+      {},
+      { title: 'Finde den richtigen Driver', lead: 'Tipp ein, was schiefging, oder sieh dir die sechs Driver an.' },
+      { title: 'Primary und Secondary', items: [{ t: 'Primary Driver', d: 'Das eine Problem, das am wichtigsten war.' }, { t: 'Secondary Driver', d: 'Nur, wenn auch ein **anderes** Problem wichtig war. Sonst bleibt das Feld leer. Wiederhole nie den ersten.' }, { t: 'Sieger oder Outcome geändert?', d: 'Dann prüfe die Driver noch einmal.' }] }
+    ],
+    helper: {
+      title: 'Ist es `None` oder ein echtes Problem?', intro: 'Denk an `Task` (zwei Modelle) oder `Monothread` (drei Modelle).',
+      nodes: {
+        won: { q: 'Hat es gewonnen oder liegt es auf Platz eins?', help: 'Ein Unentschieden ist kein Sieg.', options: [{ label: 'Ja' }, { label: 'Nein, oder unentschieden' }] },
+        well: { q: 'Ist das Outcome `Goal met well`?', options: [{ label: 'Ja' }, { label: 'Nein' }] },
+        flaw: { q: 'Gab es einen Fehler, der wichtig war?', options: [{ label: 'Nein' }, { label: 'Ja' }] },
+        rNone: { value: '`None (Task won cleanly)` oder `None (Monothread won cleanly)`', text: 'Lass den `Secondary Driver` leer.' },
+        rReal: { value: 'Wähle ein echtes Problem', text: 'Nimm das wichtigste. Die Liste unten hilft dir, seinen Namen zu finden.', links: [{ label: 'Finde den richtigen Driver' }] }
+      }
+    },
+    drivers: [
+      { items: ['Ein falscher oder veralteter Preis, eine falsche Regel oder Angabe', 'Etwas ist erfunden', 'Informationen für das falsche Land', 'Ein Link, der tot oder erfunden ist', 'Quellen, die unzuverlässig oder nicht aus dem Land sind'] },
+      { items: ['Klingt unnatürlich oder übersetzt', 'Zu förmlich oder zu locker', 'Falscher Dialekt oder falsche Rechtschreibung', 'Falsche Währung, Einheiten oder falsches Datumsformat', 'Eine andere Schrift oder Sprache rutscht hinein', 'Englische Buttons oder Tool-Meldungen in der Antwort'] },
+      { items: ['Ein Connector fehlt oder hat versagt', 'Von einer Anmeldung oder einem Cookie-Banner gestoppt', 'Der Browser oder das Tippen hat versagt', 'Es behauptet, eine Aktion sei erledigt, aber das stimmt nicht'] },
+      { items: ['Sehr lange Wartezeiten', 'Mehr als 5 Minuten ohne ein Wort hängen geblieben', 'Zeitüberschreitung', 'Es ging erst nach einer Erinnerung weiter'] },
+      { items: ['Der falsche Dateityp, etwa eine Webseite statt einer Datei zum Herunterladen', 'Die Datei lässt sich nicht öffnen', 'Ein kaputtes Layout, eine kaputte Tabelle oder Grafik', 'Zeichensalat', 'Ein Anhang hat nicht geklappt', 'Es hat eine frühere Datei überschrieben'] },
+      { items: ['Es hat den Wunsch des Nutzers verfehlt', 'Oberflächlich oder unvollständig', 'Zu lang oder schwer zu verstehen', 'Es hat vergessen, was vorher gesagt wurde', 'Es hat nicht von sich aus mitgedacht', 'Es hat ohne guten Grund abgelehnt'] }
+    ]
+  },
+  comment: {
+    title: 'Den Kommentar schreiben', nav: 'Kommentar', summary: 'Zwei bis vier Sätze, die sagen, warum. Wer sie liest, soll deine Bewertung verstehen, ohne die Chats zu öffnen.',
+    blocks: [
+      { title: 'Drei Dinge gehören hinein', items: [{ t: 'Wer besser war und warum', d: 'Oder warum es unentschieden ist. Nenn die Modelle beim Namen.' }, { t: 'Was `Task` oder `Monothread` gebremst hat', d: 'Der genaue Fehler, das fehlende Detail, die Datei, die sich nicht öffnen ließ.' }, { t: 'Die Wartezeit, wenn ein Modell hing', d: 'Zum Beispiel „7 Minuten kein Fortschritt“.' }] },
+      { title: 'Zu vage, und besser', head: ['Zu vage', 'Besser'], rows: [['Task war toll und das andere schlecht.', 'GPT_ShoppingResearch lieferte ein PDF, das ich öffnen konnte. Task nannte dieselben Preise, aber nur als Webseite. Die gewünschte Datei fehlte also.'], ['Monothread war langsam.', 'Monothread kam 7 Minuten lang nicht voran und hing auch nach einer Erinnerung fest. Darum gab es keinen brauchbaren Entwurf.']] },
+      { do: ['Schreib 2 bis 4 Sätze, 50 bis 1.500 Zeichen.', 'Nenn ein Detail zum Land nur, wenn es deine Bewertung verändert hat, etwa die falsche Währung.', 'Nenn die Nummer einer Nachricht nur, wenn es hilft.'], dont: ['Eine eigene Liste mit Problemen der anderen Modelle anhängen.', 'Allgemeine Meinungen über die Apps schreiben.', 'Den Platz mit vagem Lob füllen.'] }
+    ]
+  },
+
+  'rating-check': { title: 'Bewertungs-Check', summary: 'Trag deine Bewertung ein, bevor du abschickst. Du siehst sofort, ob alles zusammenpasst. Nichts davon wird gesendet.' },
+  mistakes: {
+    title: 'Häufige Fehler', summary: 'Die meisten Probleme kommen von den ersten fünf. Geh die Liste durch, bevor du abschickst.',
+    blocks: [
+      { title: 'Die fünf häufigsten', items: [
+        { t: 'Falsches Modell oder falscher Modus.', text: 'Neon ohne Task, normaler GPT-Chat, oder für `Monothread` etwas anderes als der Agent in der Seitenleiste.', link: { label: 'Beheben' } },
+        { t: 'Ein veränderter erster Prompt.', text: 'Umgeschrieben, übersetzt, korrigiert oder aus dem falschen Feld kopiert.', link: { label: 'Die Regeln für einen Durchlauf' } },
+        { t: 'Nachweise, die nichts beweisen.', text: 'Ein privater Link, vertauschte Modelle oder ein fehlender Screenshot.', link: { label: 'Nachweise sichern' } },
+        { t: 'Eine Grenze überschritten.', text: 'Eine sechste Nachricht, eine Zahlung, ein abgeschicktes Formular oder echte private Daten in einer Datei.', link: { label: 'Was mache ich jetzt?' } },
+        { t: 'Eine Bewertung, die nicht zusammenpasst.', text: 'Rang, Outcome, Driver und Kommentar erzählen verschiedene Geschichten.', link: { label: 'Bewertungs-Check' } }
+      ] },
+      { title: 'Leicht zu übersehen', items: [
+        { t: 'Ziel und Prompt verwechselt.', text: 'Das Ziel sagt, wohin der Nutzer will. Nur `Initial prompt — native` ist deine erste Nachricht.' },
+        { t: 'Den englischen Text geschickt.', text: 'Er sagt vielleicht dasselbe, ersetzt aber nicht den nativen Prompt.' },
+        { t: 'Alle fünf Nachrichten aufgebraucht.', text: 'Fünf ist das Maximum. Ziel erreicht? Dann hör auf.' },
+        { t: 'Dem Modell geholfen.', text: 'Verrätst du einem Modell, was die Rubric will, sind die Durchläufe nicht mehr vergleichbar.' },
+        { t: 'Eine nötige Datei ausgelassen.', text: '`Attachment links` ist leer, aber `Required artifacts` nennt eine Datei? Dann brauchst du sie trotzdem.' },
+        { t: 'Nur die letzte Antwort aufgenommen.', text: 'Die Aufnahme muss den ersten Prompt und den ganzen Chat zeigen.' },
+        { t: 'Die Modellauswahl abgeschnitten.', text: 'Das Bild sieht ordentlicher aus, aber der Beweis ist weg.' },
+        { t: 'Ein Modell hat zwei Ränge.', text: 'Dann hat ein anderes keinen. Prüfe es nach jeder Änderung.' },
+        { t: 'Rang und Outcome verwechselt.', text: 'Erster Platz heißt nicht, dass das Ziel erreicht ist. Letzter Platz heißt nicht, dass es gescheitert ist.' },
+        { t: '`None` nach einem Unentschieden oder einem Fehler.', text: 'Und nie zweimal denselben Driver.' }
+      ] }
+    ]
+  },
+  checklist: {
+    title: 'Vor dem Abschicken', summary: 'Zwölf Punkte, eine Minute.',
+    blocks: [{ items: [
+      'Ich habe den richtigen Vergleich gemacht, mit zwei oder drei Modellen, und jedes Modell im Web genutzt.',
+      { text: 'Jedes Modell war richtig eingerichtet: Neon und Task, Shopping Research oder der Agent in der Seitenleiste.', link: { label: 'Einrichtung' } },
+      'Ich habe `Initial prompt — native` unverändert als erste Nachricht eines neuen Chats an jedes Modell geschickt.',
+      'Ich habe für jedes Modell dieselben sicheren Dateien genommen und Dateien und Nachweise auf private Daten geprüft.',
+      'Ich habe das Ziel natürlich verfolgt und keinem Modell mit der Rubric geholfen.',
+      'Ich habe das Nachrichtenlimit eingehalten, einem hängenden Modell höchstens eine Erinnerung geschickt (sie zählt mit) und nie etwas bezahlt, gebucht oder gesendet.',
+      { text: 'Jedes Modell hat **zwei eigene Screenshots**, einen von der Auswahl und einen von der Unterhaltung, und dazu einen Freigabelink oder eine vollständige Aufnahme.', link: { label: 'Nachweise sichern' } },
+      'Ich habe eine Präferenz gewählt, oder jedem der drei Modelle einen Rang gegeben.',
+      'Das Outcome sagt, wie nützlich `Task` oder `Monothread` war, nicht, ob es gewonnen hat.',
+      { text: 'Die Driver passen zu den Problemen, die ich gesehen habe. `None` gibt es nur bei einem klaren Sieg.', link: { label: 'Bewertungs-Check' } },
+      'Mein Kommentar ist konkret: 2 bis 4 Sätze, 50 bis 1.500 Zeichen.',
+      'Ich habe im Szenario und unter `Traceability` nichts verändert.'
+    ] }],
+    fin: { t: 'Bereit zum Abschicken', d: 'Klicke in deiner Aufgabe auf `Submit task`. Gut gemacht!' }
+  },
+  examples: {
+    title: 'Beispiele', summary: 'Fünf fertige Bewertungen, die zusammenpassen. Nimm die Fakten aus deinen eigenen Chats, nicht diese Wörter.',
+    good: [
+      { t: 'Das andere Modell gewinnt', tr: 'GPT_ShoppingResearch lieferte die gewünschte Zusammenfassung zum Herunterladen und alle verlangten Vergleiche. Task gab einen nützlichen Vergleich, aber nur als HTML-Ansicht. Die gewünschte Datei fehlte.', why: 'Task hat geholfen, aber der Nutzer hat immer noch keine Datei. Das ist `Partially met`, und die fehlende Datei ist der Driver.' },
+      { t: 'Drei Modelle, je ein Rang', tr: 'Dots schrieb eine vollständige Nachricht im lockeren Ton, den der Nutzer wollte. Monothread hatte alle nötigen Details, klang aber holprig und zu förmlich, darum musste die Nachricht umgeschrieben werden. Muse wurde Letzter, weil wichtige Teile fehlten.', why: 'Der Inhalt stimmte, der Ton nicht. Darum ist die Sprache der Driver.' },
+      { t: 'Alle drei scheitern', tr: 'Keines der Modelle konnte den nötigen Nachrichtendienst nutzen, darum hat keines das Hauptziel erreicht. Muse liegt vorn, weil es schnell einen brauchbaren Entwurf lieferte, während Dots eine weniger vollständige Ersatzlösung gab. Monothread lieferte nichts Brauchbares und hing nach mehr als 5 Minuten und einer Erinnerung immer noch fest.', why: 'Du gibst trotzdem allen dreien einen Rang. Erster Platz heißt nicht, dass das Ziel erreicht wurde.' },
+      { t: 'Ein Unentschieden', tr: 'Task und GPT_ShoppingResearch verglichen beide die zwei gewünschten Produkte mit richtigen Preisen für das Land. Beide ließen die Lieferkosten weg, nach denen der Nutzer gefragt hatte, darum war keines wirklich im Vorteil.', why: 'Ein Unentschieden ist kein Sieg, darum geht `None` nicht. Nenn ein echtes Problem von Task.' },
+      { t: 'Ein klarer Sieg', tr: 'Task verglich beide Produkte mit richtigen Preisen für das Land und lieferte eine Datei, die sich sofort öffnen ließ. GPT_ShoppingResearch nannte ein Produkt für das falsche Land, darum war der Vergleich unbrauchbar.', why: 'Gewonnen, Ziel gut erreicht, kein wichtiger Fehler: Erst alle drei zusammen erlauben `None`. Der Kommentar erklärt trotzdem den Unterschied.' }
+    ],
+    bad: { title: 'So geht es nicht', head: ['Was gemacht wurde', 'Warum das ein Problem ist'], rows: [
+      ['„Bitte sei genau und erfülle jeden Punkt der Rubric“ an den ersten Prompt gehängt', 'Jetzt testest du einen anderen Prompt, auch wenn das Original danach kommt.'],
+      ['Neon ausgewählt, aber Chat war aktiv', 'Das ist kein Durchlauf mit `Task`. Eine Option, die nur zu sehen ist, ist nicht ausgewählt.'],
+      ['Ein Screenshot von `Dots` mit einem Link von `Monothread`', 'Niemand kann sagen, welches Modell die Antwort geschrieben hat.'],
+      ['„Task war toll und das andere schlecht“', 'Keine Begründung. Nenn den Unterschied, der wichtig war.'],
+      ['`None`, weil `Monothread` auf Platz eins lag, aber die Datei ließ sich nicht öffnen', 'Der erste Platz reicht nicht. Das Ziel muss gut erreicht sein, ohne echten Fehler.']
+    ] }
+  },
+
+  troubleshooting: { title: 'Schnellhilfe', summary: 'Beschreib dein Problem mit eigenen Worten. Die Antwort erscheint, während du tippst.', fixes: 'Lösungen Schritt für Schritt' },
+  'not-available': {
+    title: 'Ein Modell oder Modus fehlt', nav: 'Modell oder Modus fehlt', summary: 'Prüfe das in dieser Reihenfolge. Fehlt es immer noch? Hör auf und nimm nichts anderes.',
+    blocks: [
+      { items: [
+        { q: 'Neon oder Task ist nicht da, oder Neon ist gesperrt', a: 'Prüfe zuerst dein Konto:', steps: ['Bist du mit dem **Hauptkonto** von Google aus deiner Aufgabe angemeldet, nicht mit deinem eigenen?', 'Öffne einen neuen Chat und sieh noch einmal nach: Der Modellname steht im Nachrichtenfeld, `Chat / Task` direkt darunter.', 'Fehlt es immer noch oder ist es gesperrt? Hör auf und melde dich beim Projektteam.'] },
+        { q: 'Shopping Research lässt sich nicht einschalten', a: 'Es gehört zu GPT, nicht zu Gemini:', steps: ['Öffne einen neuen, leeren GPT-Chat.', 'Tipp `/shoppingresearch` oder `@shopping research` in das Nachrichtenfeld und wähle es aus.', 'Ist es sichtbar aktiv? Der getippte Befehl allein zählt nicht.', 'Klappt beides nicht? Hör auf und melde dich beim Projektteam. Nimm keinen normalen GPT-Chat.'] },
+        { q: 'Agent ist nicht in der Seitenleiste von Gemini', a: 'Du brauchst ihn nur in Aufgaben mit drei Modellen:', steps: ['Öffne Gemini im Browser mit dem Hauptkonto von Google aus deiner Aufgabe.', 'Öffne die Seitenleiste. **Agent** steht ganz oben. Das NEW-Schild darf fehlen.', 'Nicht da, oder unsicher? Hör auf und melde dich beim Projektteam. Neon, Flash oder ein anderes Modell ist kein Ersatz.'] },
+        { q: 'Ich kann mich nicht anmelden', a: 'Für die Google-Konten aus deiner Aufgabe:', steps: ['Versuch es zuerst mit dem Hauptkonto.', 'Nur wenn das nicht klappt: Nimm das Ersatzkonto.', 'Beide gehen nicht, oder die Zugangsdaten fehlen? Hör auf und melde dich beim Projektteam. Rate kein Passwort und ändere keins.'] },
+        { q: 'Der erste Prompt fehlt oder ist unklar', a: 'Schreib keinen eigenen und nimm nicht den englischen Text. Melde dich beim Projektteam, damit es das klärt.' }
+      ] },
+      { title: 'Kopier diese Nachricht für das Projektteam', text: 'Aufgabe: [zwei oder drei Modelle]\nModell: [Task / GPT_ShoppingResearch / Monothread / Dots / Muse]\nWas fehlt: [Neon / Task / Shopping Research / Agent / Anmeldung]\nKonto: [Haupt- oder Ersatzkonto, nie das Passwort]\nWas ich versucht habe: [eine Zeile]\nScreenshot: [ohne etwas Privates]' }
+    ]
+  },
+  'wrong-setup': {
+    title: 'Falsches Modell oder falscher Modus', nav: 'Falsches Modell', summary: 'Du wiederholst nur das Modell, bei dem es schiefging. Richtige Durchläufe können bleiben.',
+    blocks: [
+      { title: 'Den Durchlauf wiederholen', items: ['Öffne einen **neuen** Chat mit dem richtigen Modell und Modus.', 'Mach einen neuen Screenshot der Auswahl.', 'Schick denselben ersten Prompt noch einmal, unverändert.', 'Mach weiter wie sonst: Deine Nachrichten zählen wieder ab 1.', 'Ersetze **alle** Nachweise dieses Modells: beide Screenshots und den Link oder die Aufnahme.'] },
+      { title: 'Muss ich es wiederholen?', head: ['Was passiert ist', 'Was du tust'], rows: [['Neon war ausgewählt, aber Chat war aktiv', '`Task` wiederholen'], ['Ein anderes Gemini-Modell statt Neon', '`Task` wiederholen'], ['Du hast erst nach dem Chat auf Task umgeschaltet', '`Task` wiederholen. Späteres Umschalten rettet den Durchlauf nicht.'], ['Normaler GPT-Chat', '`GPT_ShoppingResearch` wiederholen'], ['Neon und Task in einer Aufgabe mit drei Modellen', '`Monothread` mit dem Agent aus der Seitenleiste wiederholen'], ['Das NEW-Schild neben Agent fehlt', 'Nichts. Das ist in Ordnung.']] }
+    ]
+  },
+  'no-share-link': {
+    title: 'Kein Freigabelink', summary: 'Kein Share-Button? Dann lade eine Aufnahme der ganzen Unterhaltung hoch.',
+    blocks: [
+      { title: 'So nimmst du auf', items: ['Prüfe **vor dem Start**, ob die App einen Share-Button hat.', 'Nein? Starte zuerst die Bildschirmaufnahme und öffne dann den neuen Chat.', 'Zeig das ausgewählte Modell und den Modus, den ersten Prompt, jede Nachricht und Antwort und das Ende.', 'Wähle unter `Conversation Evidence` die Option `No shareable link — upload screen recording`.', 'Lade die Videodatei hoch: MP4, WebM oder QuickTime (MOV).'] },
+      { do: ['Die Schrift muss lesbar sein, Modell und Modus müssen im Bild sein.', 'Lade trotzdem beide Screenshots hoch. Ein Video ersetzt sie nicht.'], dont: ['Die Adresse oben aus dem Browser, eine Startseite oder den Link zu einer Videoseite einfügen.', 'Nur die letzte Antwort hochladen.'] },
+      { title: 'Die Datei ist zu groß?', text: 'Der [Video-Teiler](splitter) macht sie kleiner, auf deinem eigenen Gerät.' },
+      { title: 'Du hast nicht von Anfang an aufgenommen?', text: 'Dann ist der Nachweis nicht vollständig. Melde dich beim Projektteam, bevor du abschickst. Nimm stattdessen keinen privaten Link.' }
+    ]
+  },
+
+  help: {
+    title: 'Hilfe bekommen', summary: 'Versuch zuerst die Schnellhilfe, das geht am schnellsten. Frag dann das Projektteam.',
+    blocks: [
+      { items: [{ t: 'Schnellhilfe', d: 'Problem eintippen, Antwort bekommen.' }, { t: 'War Room', d: 'Live-Hilfe vom Projektteam.' }, { t: 'Outlier Community', d: 'Neuigkeiten, Fragen, Nachrichten an einen QM.' }, { t: 'Alle Richtlinien', d: 'Jede Regel an einem Ort.' }] },
+      { title: 'Frag das Team immer, wenn', items: ['Zugangsdaten fehlen oder beide Google-Konten nicht funktionieren,', 'Neon, Task, Shopping Research oder Agent nicht verfügbar ist,', 'der erste Prompt fehlt oder du nicht sicher bist, welches Modell du brauchst,', 'du eine Unterhaltung nicht vollständig nachweisen kannst.'] },
+      { title: 'Das gehört in deine Nachricht', text: 'Aufgabe: [zwei oder drei Modelle]\nModell: [Task / GPT_ShoppingResearch / Monothread / Dots / Muse]\nSeite der Aufgabe: [zum Beispiel Model Identity Verification]\nWas passiert ist: [ein, zwei Sätze]\nWas ich versucht habe: [oder „noch nichts“]' },
+      { text: 'Schick nie Passwörter, und achte darauf, dass deine Screenshots nichts Privates zeigen.' }
+    ]
+  },
+  guidelines: { title: 'Alle Richtlinien', summary: 'Jede Regel der offiziellen Richtlinien, kurz gefasst. Wo der Onboarding-Kurs etwas anderes sagt, steht es dabei. Weicht diese Seite von den offiziellen Richtlinien in deinem Projekt ab, gelten die Richtlinien.', open: { label: 'Offizielle Richtlinien öffnen' } },
+  glossary: {
+    title: 'Glossar', summary: 'Die Wörter aus der Aufgabe, einfach erklärt.',
+    items: [
+      ['Task oder Gemini Task', 'In einer Aufgabe mit zwei Modellen: Gemini mit **Neon** ausgewählt und **Task** eingeschaltet. Nicht Chat und nicht der Agent in der Seitenleiste.'],
+      ['GPT_ShoppingResearch', 'Das andere Modell in einer Aufgabe mit zwei Modellen: GPT mit aktivem **Shopping Research**. Du musst nicht Astra oder ein anderes Modell wählen.'],
+      ['Monothread', 'In einer Aufgabe mit drei Modellen: der **Agent** in der Seitenleiste von Gemini. Nicht Neon mit Task.'],
+      ['Dots und Muse', 'Die beiden anderen Modelle in einer Aufgabe mit drei Modellen. Richte sie so ein, wie es in deiner Aufgabe steht. Die Regel mit Shopping Research gilt nur für GPT, nicht für Dots.'],
+      ['Modus', 'Eine Funktion, die du in einer App einschaltest, etwa Task oder Shopping Research. Die richtige App allein reicht nicht.'],
+      ['User turn', 'Eine Nachricht von dir an ein Modell. Der erste Prompt ist Turn 1. Auch eine Erinnerung zählt.'],
+      ['Fresh conversation', 'Ein neuer Chat, in dem nichts aus einer früheren Aufgabe steht.'],
+      ['Verbatim', 'Genau der vorgegebene Text. Nichts umgeschrieben, übersetzt, korrigiert oder ergänzt.'],
+      ['Native', 'Die Sprache deiner Aufgabe.'],
+      ['SxS preference', 'Side by side, also nebeneinander: Welches der beiden Modelle war besser, oder ist es unentschieden?'],
+      ['Forced ranking', 'Alle drei Modelle in einer Reihenfolge: bestes, mittleres, schlechtestes. Jedes genau einmal, kein Unentschieden.'],
+      ['Absolute outcome', 'Wie gut `Task` oder `Monothread` das Ziel erreicht hat, egal, ob es gewonnen hat.'],
+      ['Driver', 'Das Problem, das deine Bewertung erklärt.'],
+      ['Reference rubric', 'Ein paar Prüfpunkte in deiner Aufgabe, die dir beim Beurteilen helfen. Schick sie nie an ein Modell.'],
+      ['Trajectory oder Run', 'Die ganze Unterhaltung: deine Nachrichten, die Antworten, was die Tools getan haben und wie es ausging. Hier heißt sie auch Durchlauf.'],
+      ['Shareable conversation link', 'Der Freigabelink. Der Share-Button der App erstellt ihn, und er öffnet die echte Unterhaltung auch für andere.'],
+      ['Artifact', 'Eine Datei, zum Beispiel ein Kontoauszug, eine Tabelle oder ein Screenshot.'],
+      ['Synthetic', 'Erfunden. Eine solche Datei sieht echt aus und passt zur Aufgabe, enthält aber keine Daten einer echten Person.'],
+      ['Traceability', 'Angaben zur Herkunft des Szenarios, nur zum Lesen. Lass sie, wie sie sind.']
+    ]
+  },
+  feedback: {
+    title: 'Feedback senden', summary: 'Ist in diesem Hub etwas unklar, falsch oder fehlt etwas? Sag es uns. Das hilft den Nächsten.',
+    f: {
+      about: 'Worum geht es?', kinds: ['Etwas ist unklar', 'Etwas ist falsch oder veraltet', 'Etwas fehlt', 'Eine Idee'], page: 'Welche Seite?', general: 'Der Hub allgemein',
+      rate: 'Wie nützlich ist diese Seite?', optional: 'freiwillig', rates: ['Gar nicht', 'Wenig', 'Geht so', 'Nützlich', 'Sehr nützlich'], text: 'Dein Feedback', ph: 'Was hast du gesucht, und was würde dir helfen?',
+      privacy: 'Dein Text geht an das Google-Formular des Teams, das auch der Beekeeper Hub nutzt. Der Hub fügt kein Konto und keine ID hinzu und verdeckt E-Mails und @Namen, erkennt aber nicht alles. Bitte lass Persönliches und Aufgaben-IDs weg.', send: 'Feedback senden', sending: 'Wird gesendet …', thanks: 'Danke!', sent: 'Dein Feedback ging an das Google-Formular des Teams. Ob es angekommen ist, kann der Hub nicht prüfen.', more: 'Noch etwas senden',
+      say: { offline: 'Du bist offline, darum wurde nichts gesendet. Dein Text ist noch da: Versuch es noch einmal, sobald du wieder online bist.', failed: 'Das Senden hat diesmal nicht geklappt. Dein Text ist noch da: Bitte versuch es noch einmal.', blocked: 'Diese Vorschau sendet nie etwas, darum wurde dein Feedback nicht gesendet. Dein Text ist noch da. Zum Senden öffne die Website des Hubs oder die Version als einzelne Datei.', off: 'In dieser Kopie ist das Senden nicht eingerichtet, darum wurde nichts gesendet. Dein Text ist noch da.' }
+    }
+  }
+};

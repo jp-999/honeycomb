@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+# The original walkthrough shows real logins. It must never be committed.
+walkthrough*
+*.heic

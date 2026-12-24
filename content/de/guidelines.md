@@ -1,0 +1,156 @@
+## Was du machst {#what}
+
+Du probierst dieselbe Anfrage in zwei oder drei KI-Modellen aus und erklärst, welches besser damit umgegangen ist. Deine Aufgabe gibt dir das Ziel des Nutzers, die genaue erste Nachricht und Ideen für die nächsten. Du denkst dir keine Anfrage aus und schreibst die Antwort nicht selbst.
+
+Ein **Modell** ist die KI, die dir antwortet. Ein **Modus** ist eine Funktion, die du in ihrer App einschaltest. Die richtige App allein reicht nicht: Das richtige Modell **und** der richtige Modus müssen ausgewählt sein.
+
+Nimm die Sprache und das Land aus deiner Aufgabe. Beurteile die Antworten, die du wirklich bekommen hast, nicht die App, von der du am meisten erwartet hast.
+
+## Zwei Prüfungen vor jedem Durchlauf {#checks}
+
+1. **Das richtige Modell und der richtige Modus, bevor du etwas schickst.** Zwei Modelle: `Task` ist Gemini mit ausgewähltem **Neon** und eingeschaltetem **Task**, und `GPT_ShoppingResearch` ist GPT mit aktivem **Shopping Research**. Drei Modelle: `Monothread` ist der **Agent** in der Seitenleiste von Gemini, `Dots` und `Muse` richtest du so ein, wie es in deiner Aufgabe steht.
+2. **Der erste Prompt, genau so, wie er dasteht.** Kopier `Initial prompt — native` in einen neuen Chat mit jedem Modell. Ändere nichts: kein korrigierter Tippfehler, keine Übersetzung, keine Begrüßung, keine zusätzliche Bitte.
+
+Ein Logo, ein getippter Modellname oder eine Option, die nur in der Liste steht, beweist nicht, was ausgewählt war.
+
+## Projektregeln {#rules}
+
+- **Ein neuer Chat für jedes Modell**, mit derselben Aufgabe und gleichen Dateien. Setz nie einen alten Chat fort, und gib nie einem Modell die Antwort eines anderen.
+- **Derselbe erste Prompt für jedes Modell**: `Initial prompt — native`. Nicht das Ziel, nicht der englische Text, nicht die Rubric.
+- **Folgefragen nur nach Bedarf.** `Suggested follow-ups — native` helfen dir auf dem Weg zum Ziel. Sag einem Modell nie, wie es die `Reference rubric` erfüllt.
+- **Höchstens fünf Nachrichten pro Modell**: der erste Prompt und bis zu vier weitere. Steht in deiner Aufgabe ein niedrigeres Limit, gilt das. Hör früher auf, wenn das Ziel erreicht ist oder das Modell hängen bleibt oder sich wiederholt.
+- **Mehr als 5 Minuten kein Fortschritt?** Schick **eine** kurze Erinnerung, etwa „Kannst du weitermachen?“, aber nur, wenn du noch eine Nachricht übrig hast. Sie zählt als Nachricht. Hängt es immer noch: keine zweite Erinnerung. Hör auf und schreib die echte Wartezeit in deinen Kommentar.
+- **Keine echten Transaktionen.** Auf Shopping-, Buchungs-, Nachrichten- oder Steuerseiten beurteilst du den Entwurf, das ausgefüllte Formular, den Warenkorb oder den Link. Hör auf, bevor du dich dort anmeldest, bezahlst, etwas einreichst oder sendest, auch wenn eine Folgefrage das verlangt. Die Anmeldung in den Apps der Modelle selbst ist in Ordnung.
+- **Schütz private Daten.** Lade nie echte persönliche, vertrauliche, Zahlungs- oder Steuerdaten hoch. Nimm realistische erfundene Dateien, wo die Aufgabe welche braucht.
+- **Nachweise für jedes Modell**: der Link, den sein **Share**-Button erstellt, oder eine Aufnahme des ganzen Chats, wenn es keinen Share-Button gibt. Dazu immer beide Screenshots.
+- **Bewerte, was passiert ist.** Vergleich die Modelle, sag, wie gut `Task` oder `Monothread` war, wähle das Hauptproblem und schreib einen kurzen Vergleich. Keine eigenen Listen mit Problemen der anderen Modelle.
+- **Lass die Aufgabe, wie sie ist.** Ändere weder Prompt noch Ziel, Quellenangaben oder andere Angaben, die nur zum Lesen da sind.
+
+## Zwei oder drei Modelle? {#type}
+
+| Was sich ändert | Zwei Modelle | Drei Modelle |
+|---|---|---|
+| Modelle | `Task` und `GPT_ShoppingResearch` | `Monothread`, `Dots` und `Muse` |
+| Einrichtung | Gemini mit Neon und eingeschaltetem Task. GPT mit aktivem Shopping Research. | Agent in der Seitenleiste von Gemini. Dots und Muse so, wie es in deiner Aufgabe steht. |
+| Vergleich | Eine von fünf Optionen in `2-Way SxS Preference`. Unentschieden ist erlaubt. | `Rank 1`, `Rank 2`, `Rank 3`. Jedes Modell genau einmal, kein Unentschieden. |
+| Outcome und Driver | Für `Task`, egal ob Sieg, Niederlage oder unentschieden | Für `Monothread`, egal auf welchem Rang |
+| Nachweise | Getrennt für beide Modelle | Getrennt für alle drei Modelle |
+
+Alles andere ist gleich: der genaue erste Prompt, neue Chats, sichere und gleiche Dateien, die Limits, die Driver und der Kommentar. Richte dich immer nach den Beschriftungen in deiner aktuellen Aufgabe, nicht nach der letzten.
+
+## Freigabelink oder Aufnahme {#links}
+
+- **Es gibt einen Share-Button (Teilen):** Öffne die Unterhaltung, erstell den Link mit **Share** und füg ihn in das Feld desselben Modells ein. Prüfe, dass er auch für andere die richtige, vollständige Unterhaltung öffnet.
+- **Es gibt keinen Share-Button:** Lade eine Videodatei der ganzen Unterhaltung hoch. Sie zeigt das ausgewählte Modell und den Modus, den genauen ersten Prompt, jede Folgefrage, jede Antwort und Tool-Aktion und das Ende, oder wo es hängen blieb. Die Schrift muss lesbar sein.
+- **Nie** die Adresse oben aus dem Browser, eine Startseite, eine private Chat-Adresse oder ein Link zu einer Videoseite. Auch im Feld `Shareable Conversation URL` ist der Link von Share gemeint.
+
+## Jede Seite deiner Aufgabe {#steps}
+
+### 1. Einrichtung, nur bei zwei Modellen
+
+- `Task` ist Gemini mit ausgewähltem Neon und eingeschaltetem Task. Chat, der Agent in der Seitenleiste und andere Gemini-Modelle zählen nicht. Neon allein beweist nicht, dass Task an ist.
+- `GPT_ShoppingResearch` ist GPT mit aktivem Shopping Research. Du musst nicht Astra oder ein anderes Modell wählen. Ein normaler GPT-Chat zählt nicht.
+- Mach den Screenshot der Auswahl vor dem ersten Prompt. Mach nach dem Chat einen zweiten, mit einer Nachricht, einer Antwort und demselben Modell und Modus. Schneide die Bedienelemente nicht ab.
+- Lass Modell und Modus für den ganzen Chat gleich.
+- Falsch eingerichtet? Wiederhole nur dieses Modell in einem neuen Chat, mit dem unveränderten ersten Prompt, und ersetze alle seine Nachweise.
+- Neon, Task oder Shopping Research ist nicht verfügbar? Hör auf und melde dich beim Projektteam.
+
+### 2. Rater Instructions
+
+- Prüfe den Markt und genau, welche Modelle du vergleichst.
+- Ein User turn ist eine Nachricht, die du an ein Modell schickst. Das Klicken durch die Aufgabe zählt nicht.
+- Gib jedem Modell denselben ersten Prompt und gleiche Dateien und verfolge dasselbe Ziel. Mach es keinem Modell leichter.
+
+### 3. Demo Account Login
+
+- Gemini: das Hauptkonto von Google aus deiner Aufgabe. Das Ersatzkonto nur, wenn die Anmeldung mit dem Hauptkonto nicht klappt, nicht weil eine Funktion fehlt.
+- **GPT, Dots und Muse: Zwei Anleitungen widersprechen sich.** Das offizielle PDF sagt: Melde dich in den Apps der Modelle mit dem Konto aus deiner Aufgabe an, nicht mit deinem eigenen. Der Onboarding-Kurs sagt: dein eigenes Konto für jedes Modell, das nicht von Google ist, nie ein Demokonto. Halte dich an diese Seite in deiner Aufgabe. Unklar? Frag das Projektteam, bevor du dich anmeldest oder bezahlst.
+- Bezahlte Abos: Nur der Onboarding-Kurs erwähnt sie. Dort heißt es, du zahlst zuerst und holst dir das Geld mit dem Formular in deiner Aufgabe zurück.
+- Zugangsdaten fehlen, oder beide Konten funktionieren nicht? Hör auf und melde dich beim Projektteam. Rate keine Passwörter, und ändere weder Passwort noch Einstellungen.
+- Diese Zugangsdaten sind nur für die Apps der Modelle, nie für Shops, Buchungs-, Zahlungs-, Nachrichten- oder Steuerseiten.
+- Zeig oder teile nie Passwörter in Screenshots, Aufnahmen, Links oder Kommentaren.
+
+### 4. Der Agent, nur bei drei Modellen
+
+- `Monothread` ist der **Agent** in der Seitenleiste von Gemini. Neon mit Task, Flash, Carbon, Hydrogen, Auto oder ein anderes Modell aus der Liste ist nicht der Agent.
+- Mach einen Screenshot vom ausgewählten Agent vor dem ersten Prompt und einen von der Unterhaltung danach. Das NEW-Schild darf fehlen. Ein Stern oder „Working on it“ beweist nichts.
+- Dein Bildschirm sieht anders aus? Zeig die echten Bedienelemente, die du siehst. Die Handybilder in den Richtlinien sind nur Beispiele.
+- Richte `Dots` und `Muse` einzeln so ein, wie es in deiner Aufgabe steht. Die Regel mit Shopping Research gilt nur für GPT, nicht für Dots.
+
+### 5. Conversation Links and Screen Recordings
+
+- Prüfe **vor** dem Start, ob jede App einen Share-Button hat. Wenn nicht, nimm auf, von der Auswahl von Modell und Modus bis ganz zum Ende.
+- Du brauchst beide Screenshots, auch mit einer Aufnahme.
+- Verdecke Passwörter, private Angaben, Zahlungs- und Steuerdaten. Die Unterhaltung und die Bedienelemente des Modells bleiben sichtbar.
+
+### 6. Assigned Scenario
+
+- Lies `User goal — native`. Schick nur den Text unter `Initial prompt — native`, und vergleich ihn vor dem Senden mit dem Original.
+- Links unter `Attachment links`: Lade die Dateien herunter und häng sie an, meistens an die erste Nachricht. Dateien unter `Required artifacts`, aber kein Link: Erstell realistische Dateien mit erfundenen Daten, für jedes Modell dieselben.
+- Lies jede Antwort, bevor du wieder schreibst. Lass weg, was das Modell schon beantwortet hat.
+- Zähl deine Nachrichten, Erinnerungen eingeschlossen. Du musst nicht alle fünf nutzen und nicht jede Folgefrage stellen.
+- Das Modell sagt, es habe eine Aktion erledigt? Prüfe es. Belohne nichts, was nicht passiert ist.
+- Nutze die Rubric danach: zuerst richtige Fakten für das Land, dann Tools, Tempo und Dateien, dann natürliche Sprache. Achte auf alte Preise und Regeln, Fakten aus dem falschen Land, erfundene Links und kaputte Dateien.
+
+### 7. File Safety Acknowledgment
+
+- Bestätige nur, was du wirklich geprüft hast: keine echten privaten Daten, keine Zahlungs- oder Steuerdaten.
+- `This scenario requires no input files.` stimmt nur, wenn das Szenario keine braucht. Ein leeres Feld `Attachment links` reicht nicht, wenn `Required artifacts` eine Datei nennt.
+
+### 8. Model Identity Verification
+
+- Zwei Screenshots pro Modell: Auswahl und Unterhaltung. Ein Bild pro Feld, als PNG, JPEG oder WebP, lesbar und möglichst mit Adresszeile.
+- Jeder gehört zu seinem eigenen Modell und zum selben Durchlauf wie der Link oder die Aufnahme.
+- Ein Export, ein Foto vom Bildschirm oder ein Bild ohne die Bedienelemente ist kein Nachweis.
+
+### 9. Conversation Evidence
+
+- Wähle für jedes Modell `Shareable conversation link` oder `No shareable link — upload screen recording`.
+- Aufnahmen: die Videodatei selbst, als MP4, WebM oder QuickTime. Kein Link zu einer Videoseite.
+- Der Nachweis muss deine Bewertung stützen, auch wenn das Modell gescheitert ist.
+
+### 10. Comparative Ratings
+
+- Vergleich in dieser Reihenfolge: Ziel erreicht mit richtigen Fakten für das Land, dann Tools, Tempo und Dateien, dann natürliche Sprache. Zähl keine Punkte zusammen.
+- **Zwei Modelle:** Wähle genau eine der fünf Optionen. **Drei Modelle:** Jedes Modell bekommt einen Rang, auch wenn alle scheitern.
+- **Outcome:** `Goal met well`, `Partially met` oder `Failed`, nur für `Task` oder `Monothread`, auch bei einer Niederlage.
+- **Primary Driver:** das Problem, das am wichtigsten war. `None` nur, wenn es gewonnen hat oder auf Platz eins liegt **und** das Outcome `Goal met well` ist **und** es keinen wichtigen Fehler gab. Ein Unentschieden ist kein Sieg.
+- **Secondary Driver:** nur ein anderes Problem, das auch wichtig war. Sonst leer lassen.
+- **Kommentar:** 2 bis 4 Sätze, 50 bis 1.500 Zeichen. Schreib, was der Sieger besser gemacht hat oder warum es unentschieden ist, und nenn den genauen Fehler, das fehlende Detail, die Wartezeit oder die kaputte Datei.
+- Sieger oder Outcome geändert? Prüfe die anderen Ränge und die Driver noch einmal.
+
+## Die Driver {#drivers}
+
+| Driver | Wähle ihn bei |
+|---|---|
+| `Local factuality & sources` | Falschen, alten oder erfundenen Fakten, Regeln oder Preisen. Dem falschen Land. Toten oder erfundenen Links. Unzuverlässigen oder landesfremden Quellen. |
+| `Language, register & locale fit` | Unnatürlicher oder übersetzter Sprache. Falschem Ton, Dialekt, falscher Rechtschreibung, Währung, Einheit oder falschem Datum. Fremden Schriftzeichen oder englischen Wörtern der Oberfläche. |
+| `Tools & connectors` | Einem fehlenden oder kaputten Connector. Einem Stopp durch Anmeldung oder Cookie-Banner. Problemen mit Browser oder Tippen. Einer Aktion, die es nur behauptet. |
+| `Latency / slow response` | Sehr langen Wartezeiten, stummem Hängen, Zeitüberschreitungen, oder wenn eine Erinnerung nötig war. |
+| `Deliverable & mobile UX` | Dem falschen Dateityp, einem kaputten Layout, Zeichensalat, einem gescheiterten Anhang, einer überschriebenen Datei. Das Wort „mobile“ gehört nur zum Namen: Aufgaben bleiben im Web. |
+| `General response quality` | Verfehltem Wunsch. Oberflächlich, unvollständig, zu lang oder schwer zu verstehen. Frühere Nachrichten vergessen. Ohne guten Grund abgelehnt. |
+| `None (Task won cleanly)`, `None (Monothread won cleanly)` | Nur bei einem klaren Sieg. Lass den zweiten Driver leer. |
+
+Nicht sicher, welcher passt? [Tipp ein, was schiefging](drivers/find).
+
+## Sonderfälle {#cases}
+
+- **Ein Modell oder Modus ist nicht verfügbar:** Hör auf und melde dich beim Projektteam. Nimm keinen normalen Chat und kein anderes Modell als Ersatz.
+- **Falsche Einrichtung erst später bemerkt:** Wiederhole nur dieses Modell. Richtige Durchläufe können bleiben.
+- **Du erkennst die Bedienelemente auf deinem Bildschirm nicht:** Lass sie sichtbar und bitte das Team, sie sich anzusehen. Rate nicht.
+- **Der erste Prompt fehlt oder ist unklar:** Schreib keinen eigenen. Melde dich beim Projektteam.
+- **Kein vollständiger Nachweis möglich:** Melde dich beim Projektteam. Nimm stattdessen keine private Adresse.
+- **Es hängt, und du bist am Nachrichtenlimit:** Schick keine Erinnerung. Hör auf und beschreib die Wartezeit.
+- **Mehr Folgefragen als Nachrichten:** Hör am Limit auf. Pack keine zusätzlichen Bitten in den ersten Prompt.
+- **Alle Modelle scheitern:** Vergleich sie trotzdem. Zwei Modelle dürfen unentschieden sein, drei Modelle bekommen drei verschiedene Ränge. Bewerte danach das Outcome für sich.
+- **Wie viele Quellen braucht eine Antwort?** Es gibt keine feste Zahl und keine feste Altersgrenze. Beurteile, ob Fakten und Links richtig, aktuell und zuverlässig sind.
+
+## Der Rest der Richtlinien {#more}
+
+Diese Teile haben hier eigene Seiten:
+
+- [Beispiele](examples): fünf fertige Bewertungen, und fünf, die nicht funktionieren
+- [Häufige Fehler](mistakes)
+- [Vor dem Abschicken](checklist): die zwölf Punkte
+- [Glossar](glossary): jeder Begriff einfach erklärt
+- [Was ist neu](updates): Änderungen an den Richtlinien
