@@ -1,6 +1,7 @@
 // Die Wörter der beiden Werkzeuge auf Deutsch: Bewertungs-Check und Video-Teiler.
 export default {
   check: {
+    agent: 'In deiner Aufgabe heißt Gemini Agent `Monothread`. Die Felder hier heißen genauso wie dort.',
     choose: 'Auswählen …', blank: '(leer lassen)', chars: 'Zeichen: {n} (50 bis 1.500)', sentences: 'Sätze: {n} (2 bis 4)', clear: 'Alles löschen',
     ph: 'Füge deinen Kommentar hier ein oder schreib ihn hier.',
     verdict: { empty: ['Trag deine Bewertung ein', 'Der Check läuft dabei mit.'], bad: ['Noch nicht', 'Zu korrigieren: {n}'], open: ['So weit, so gut', 'Noch offen: {n}'], review: ['Sieh dir das noch einmal an', 'Zu prüfen: {n}'], good: ['Keine Widersprüche gefunden', 'Das ist keine Garantie. Geh vor dem Abschicken die Checkliste durch.'] },

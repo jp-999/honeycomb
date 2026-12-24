@@ -8,7 +8,7 @@
 
 ## 실행하기 전 두 가지 확인 {#checks}
 
-1. **메시지를 보내기 전에, 맞는 모델과 모드.** 두 모델: `Task`는 **Neon**을 선택하고 **Task**를 켠 Gemini이고, `GPT_ShoppingResearch`는 **Shopping Research**를 활성화한 GPT입니다. 세 모델: `Monothread`는 Gemini 사이드바의 **Agent**이고, `Dots`와 `Muse`는 작업에 적힌 대로 설정합니다.
+1. **메시지를 보내기 전에, 맞는 모델과 모드.** 두 모델: `Task`는 **Neon**을 선택하고 **Task**를 켠 Gemini이고, `GPT_ShoppingResearch`는 **Shopping Research**를 활성화한 GPT입니다. 세 모델: **Gemini Agent**(작업에서는 `Monothread`)는 Gemini 사이드바의 Agent이고, `Dots`와 `Muse`는 작업에 적힌 대로 설정합니다.
 2. **적힌 그대로의 첫 프롬프트.** 모든 모델의 새 대화에 `Initial prompt — native`를 복사해 넣으세요. 아무것도 바꾸지 마세요. 오타 수정, 번역, 인사말, 추가 요청은 모두 안 됩니다.
 
 로고, 입력한 모델 이름, 목록에만 있는 옵션으로는 무엇이 선택되었는지 증명할 수 없습니다.
@@ -23,17 +23,17 @@
 - **실제 거래는 하지 않습니다.** 쇼핑, 예약, 메시지, 세금 사이트에서는 초안, 작성된 양식, 장바구니, 링크를 평가하세요. 후속 질문에서 요구하더라도 그 사이트에서 로그인, 결제, 신고, 전송을 하기 전에 멈추세요. 모델 앱 자체에 로그인하는 것은 괜찮습니다.
 - **개인 정보를 지키세요.** 실제 개인 정보, 결제 정보, 세금 정보, 기밀 정보를 절대 올리지 마세요. 작업에 파일이 필요하면 그럴듯한 가상 파일을 쓰세요.
 - **모든 모델에 증빙**: **Share** 버튼이 만든 링크, 버튼이 없으면 대화 전체의 녹화. 그리고 항상 스크린샷 두 장.
-- **일어난 일을 평가하세요.** 모델을 비교하고, `Task`나 `Monothread`가 얼마나 잘했는지 정하고, 가장 큰 문제를 고르고, 짧은 비교를 쓰세요. 다른 모델의 문제를 따로 나열하지 마세요.
+- **일어난 일을 평가하세요.** 모델을 비교하고, `Task`나 Gemini Agent가 얼마나 잘했는지 정하고, 가장 큰 문제를 고르고, 짧은 비교를 쓰세요. 다른 모델의 문제를 따로 나열하지 마세요.
 - **작업은 그대로 두세요.** 프롬프트, 목표, 출처 정보, 그 밖의 읽기 전용 내용을 고치지 마세요.
 
 ## 두 모델인가요, 세 모델인가요? {#type}
 
 | 다른 점 | 두 모델 | 세 모델 |
 |---|---|---|
-| 모델 | `Task`와 `GPT_ShoppingResearch` | `Monothread`, `Dots`, `Muse` |
-| 설정 | Neon을 선택하고 Task를 켠 Gemini. Shopping Research를 활성화한 GPT. | Gemini 사이드바의 Agent. Dots와 Muse는 작업에 적힌 대로. |
+| 모델 | `Task`와 `GPT_ShoppingResearch` | Gemini Agent(`Monothread`), `Dots`, `Muse` |
+| 설정 | Neon을 선택하고 Task를 켠 Gemini. Shopping Research를 활성화한 GPT. | Gemini 사이드바에 있는 Gemini Agent. Dots와 Muse는 작업에 적힌 대로. |
 | 비교 | `2-Way SxS Preference`의 다섯 가지 중 하나. 무승부도 됩니다. | `Rank 1`, `Rank 2`, `Rank 3`. 모델마다 한 번씩, 무승부 없음. |
-| Outcome과 Driver | 이기든 지든 비기든 `Task`에 대해 | 순위와 상관없이 `Monothread`에 대해 |
+| Outcome과 Driver | 이기든 지든 비기든 `Task`에 대해 | 순위와 상관없이 Gemini Agent에 대해 |
 | 증빙 | 두 모델 각각 | 세 모델 각각 |
 
 나머지는 모두 같습니다. 정확한 첫 프롬프트, 새 대화, 안전하고 같은 파일, 한도, Driver, 코멘트. 지난 작업이 아니라 항상 지금 작업에 나오는 이름을 따르세요.
@@ -48,7 +48,7 @@
 
 ### 1. 설정, 두 모델 작업만
 
-- `Task`는 Neon을 선택하고 Task를 켠 Gemini입니다. Chat, 사이드바 Agent, 다른 Gemini 모델은 인정되지 않습니다. Neon만으로는 Task가 켜졌다는 증거가 되지 않습니다.
+- `Task`는 Neon을 선택하고 Task를 켠 Gemini입니다. Chat, Gemini Agent, 다른 Gemini 모델은 인정되지 않습니다. Neon만으로는 Task가 켜졌다는 증거가 되지 않습니다.
 - `GPT_ShoppingResearch`는 Shopping Research를 활성화한 GPT입니다. Astra나 다른 모델을 고를 필요는 없습니다. 일반 GPT 대화는 인정되지 않습니다.
 - 첫 프롬프트를 보내기 전에 선택 화면 스크린샷을 찍으세요. 대화가 끝나면 메시지 하나, 답변 하나, 같은 모델과 모드가 나오는 두 번째 스크린샷을 찍으세요. 버튼을 잘라 내지 마세요.
 - 대화가 끝날 때까지 같은 모델과 모드를 유지하세요.
@@ -70,9 +70,9 @@
 - 이 로그인 정보는 모델 앱에만 씁니다. 쇼핑, 예약, 결제, 메시지, 세금 사이트에는 절대 쓰지 마세요.
 - 스크린샷, 녹화, 링크, 코멘트에서 비밀번호를 보여 주거나 공유하지 마세요.
 
-### 4. Agent, 세 모델 작업만
+### 4. Gemini Agent, 세 모델 작업만
 
-- `Monothread`는 Gemini 사이드바의 **Agent**입니다. Task를 켠 Neon, Flash, Carbon, Hydrogen, Auto, 목록의 다른 모델은 Agent가 아닙니다.
+- **Gemini Agent**는 Gemini 사이드바의 **Agent**입니다. 작업에서는 `Monothread`라고 합니다. Task를 켠 Neon, Flash, Carbon, Hydrogen, Auto, 목록의 다른 모델은 Gemini Agent가 아닙니다. [여는 방법, 단계별로](gemini-agent)
 - 첫 프롬프트 전에 선택된 Agent를, 대화 뒤에 대화 화면을 스크린샷으로 찍으세요. NEW 표시는 없어도 됩니다. 별 모양이나 “Working on it”은 증거가 되지 않습니다.
 - 화면이 다르게 보이나요? 실제로 보이는 버튼을 보여 주세요. 가이드라인의 휴대폰 그림은 예시일 뿐입니다.
 - `Dots`와 `Muse`는 작업에 적힌 대로 따로 설정하세요. Shopping Research 규칙은 GPT에만 해당하고 Dots에는 해당하지 않습니다.
@@ -113,7 +113,7 @@
 
 - 이 순서로 비교하세요. 그 나라에 맞는 정확한 사실로 목표를 이루었는지, 도구와 속도와 파일은 어땠는지, 말이 자연스러운지. 점수를 합산하지 마세요.
 - **두 모델:** 다섯 가지 중 정확히 하나를 고르세요. **세 모델:** 모두 실패해도 모델마다 순위를 하나씩 정하세요.
-- **Outcome:** `Goal met well`, `Partially met`, `Failed`. `Task`나 `Monothread`에만 해당하고, 졌더라도 평가합니다.
+- **Outcome:** `Goal met well`, `Partially met`, `Failed`. `Task`나 Gemini Agent에만 해당하고, 졌더라도 평가합니다.
 - **Primary Driver:** 가장 중요했던 문제. `None`은 이겼거나 1위이고, **그리고** Outcome이 `Goal met well`이고, **그리고** 중요한 결점이 없을 때만 고릅니다. 무승부는 승리가 아닙니다.
 - **Secondary Driver:** 다른 문제도 중요했을 때만 고르세요. 아니면 비워 두세요.
 - **코멘트:** 두 문장에서 네 문장, 50~1,500자. 이긴 모델이 무엇을 더 잘했는지 또는 왜 무승부인지, 그리고 정확한 오류, 빠진 내용, 기다린 시간, 깨진 파일을 쓰세요.

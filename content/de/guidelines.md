@@ -8,7 +8,7 @@ Nimm die Sprache und das Land aus deiner Aufgabe. Beurteile die Antworten, die d
 
 ## Zwei Prüfungen vor jedem Durchlauf {#checks}
 
-1. **Das richtige Modell und der richtige Modus, bevor du etwas schickst.** Zwei Modelle: `Task` ist Gemini mit ausgewähltem **Neon** und eingeschaltetem **Task**, und `GPT_ShoppingResearch` ist GPT mit aktivem **Shopping Research**. Drei Modelle: `Monothread` ist der **Agent** in der Seitenleiste von Gemini, `Dots` und `Muse` richtest du so ein, wie es in deiner Aufgabe steht.
+1. **Das richtige Modell und der richtige Modus, bevor du etwas schickst.** Zwei Modelle: `Task` ist Gemini mit ausgewähltem **Neon** und eingeschaltetem **Task**, und `GPT_ShoppingResearch` ist GPT mit aktivem **Shopping Research**. Drei Modelle: **Gemini Agent** (in deiner Aufgabe `Monothread`) ist der Agent in der Seitenleiste von Gemini, `Dots` und `Muse` richtest du so ein, wie es in deiner Aufgabe steht.
 2. **Der erste Prompt, genau so, wie er dasteht.** Kopier `Initial prompt — native` in einen neuen Chat mit jedem Modell. Ändere nichts: kein korrigierter Tippfehler, keine Übersetzung, keine Begrüßung, keine zusätzliche Bitte.
 
 Ein Logo, ein getippter Modellname oder eine Option, die nur in der Liste steht, beweist nicht, was ausgewählt war.
@@ -23,17 +23,17 @@ Ein Logo, ein getippter Modellname oder eine Option, die nur in der Liste steht,
 - **Keine echten Transaktionen.** Auf Shopping-, Buchungs-, Nachrichten- oder Steuerseiten beurteilst du den Entwurf, das ausgefüllte Formular, den Warenkorb oder den Link. Hör auf, bevor du dich dort anmeldest, bezahlst, etwas einreichst oder sendest, auch wenn eine Folgefrage das verlangt. Die Anmeldung in den Apps der Modelle selbst ist in Ordnung.
 - **Schütz private Daten.** Lade nie echte persönliche, vertrauliche, Zahlungs- oder Steuerdaten hoch. Nimm realistische erfundene Dateien, wo die Aufgabe welche braucht.
 - **Nachweise für jedes Modell**: der Link, den sein **Share**-Button erstellt, oder eine Aufnahme des ganzen Chats, wenn es keinen Share-Button gibt. Dazu immer beide Screenshots.
-- **Bewerte, was passiert ist.** Vergleich die Modelle, sag, wie gut `Task` oder `Monothread` war, wähle das Hauptproblem und schreib einen kurzen Vergleich. Keine eigenen Listen mit Problemen der anderen Modelle.
+- **Bewerte, was passiert ist.** Vergleich die Modelle, sag, wie gut `Task` oder Gemini Agent war, wähle das Hauptproblem und schreib einen kurzen Vergleich. Keine eigenen Listen mit Problemen der anderen Modelle.
 - **Lass die Aufgabe, wie sie ist.** Ändere weder Prompt noch Ziel, Quellenangaben oder andere Angaben, die nur zum Lesen da sind.
 
 ## Zwei oder drei Modelle? {#type}
 
 | Was sich ändert | Zwei Modelle | Drei Modelle |
 |---|---|---|
-| Modelle | `Task` und `GPT_ShoppingResearch` | `Monothread`, `Dots` und `Muse` |
-| Einrichtung | Gemini mit Neon und eingeschaltetem Task. GPT mit aktivem Shopping Research. | Agent in der Seitenleiste von Gemini. Dots und Muse so, wie es in deiner Aufgabe steht. |
+| Modelle | `Task` und `GPT_ShoppingResearch` | Gemini Agent (`Monothread`), `Dots` und `Muse` |
+| Einrichtung | Gemini mit Neon und eingeschaltetem Task. GPT mit aktivem Shopping Research. | Gemini Agent, aus der Seitenleiste von Gemini. Dots und Muse so, wie es in deiner Aufgabe steht. |
 | Vergleich | Eine von fünf Optionen in `2-Way SxS Preference`. Unentschieden ist erlaubt. | `Rank 1`, `Rank 2`, `Rank 3`. Jedes Modell genau einmal, kein Unentschieden. |
-| Outcome und Driver | Für `Task`, egal ob Sieg, Niederlage oder unentschieden | Für `Monothread`, egal auf welchem Rang |
+| Outcome und Driver | Für `Task`, egal ob Sieg, Niederlage oder unentschieden | Für Gemini Agent, egal auf welchem Rang |
 | Nachweise | Getrennt für beide Modelle | Getrennt für alle drei Modelle |
 
 Alles andere ist gleich: der genaue erste Prompt, neue Chats, sichere und gleiche Dateien, die Limits, die Driver und der Kommentar. Richte dich immer nach den Beschriftungen in deiner aktuellen Aufgabe, nicht nach der letzten.
@@ -48,7 +48,7 @@ Alles andere ist gleich: der genaue erste Prompt, neue Chats, sichere und gleich
 
 ### 1. Einrichtung, nur bei zwei Modellen
 
-- `Task` ist Gemini mit ausgewähltem Neon und eingeschaltetem Task. Chat, der Agent in der Seitenleiste und andere Gemini-Modelle zählen nicht. Neon allein beweist nicht, dass Task an ist.
+- `Task` ist Gemini mit ausgewähltem Neon und eingeschaltetem Task. Chat, Gemini Agent und andere Gemini-Modelle zählen nicht. Neon allein beweist nicht, dass Task an ist.
 - `GPT_ShoppingResearch` ist GPT mit aktivem Shopping Research. Du musst nicht Astra oder ein anderes Modell wählen. Ein normaler GPT-Chat zählt nicht.
 - Mach den Screenshot der Auswahl vor dem ersten Prompt. Mach nach dem Chat einen zweiten, mit einer Nachricht, einer Antwort und demselben Modell und Modus. Schneide die Bedienelemente nicht ab.
 - Lass Modell und Modus für den ganzen Chat gleich.
@@ -70,9 +70,9 @@ Alles andere ist gleich: der genaue erste Prompt, neue Chats, sichere und gleich
 - Diese Zugangsdaten sind nur für die Apps der Modelle, nie für Shops, Buchungs-, Zahlungs-, Nachrichten- oder Steuerseiten.
 - Zeig oder teile nie Passwörter in Screenshots, Aufnahmen, Links oder Kommentaren.
 
-### 4. Der Agent, nur bei drei Modellen
+### 4. Gemini Agent, nur bei drei Modellen
 
-- `Monothread` ist der **Agent** in der Seitenleiste von Gemini. Neon mit Task, Flash, Carbon, Hydrogen, Auto oder ein anderes Modell aus der Liste ist nicht der Agent.
+- **Gemini Agent** ist der **Agent** in der Seitenleiste von Gemini. In deiner Aufgabe heißt er `Monothread`. Neon mit Task, Flash, Carbon, Hydrogen, Auto oder ein anderes Modell aus der Liste ist nicht Gemini Agent. [So öffnest du ihn, Schritt für Schritt](gemini-agent)
 - Mach einen Screenshot vom ausgewählten Agent vor dem ersten Prompt und einen von der Unterhaltung danach. Das NEW-Schild darf fehlen. Ein Stern oder „Working on it“ beweist nichts.
 - Dein Bildschirm sieht anders aus? Zeig die echten Bedienelemente, die du siehst. Die Handybilder in den Richtlinien sind nur Beispiele.
 - Richte `Dots` und `Muse` einzeln so ein, wie es in deiner Aufgabe steht. Die Regel mit Shopping Research gilt nur für GPT, nicht für Dots.
@@ -113,7 +113,7 @@ Alles andere ist gleich: der genaue erste Prompt, neue Chats, sichere und gleich
 
 - Vergleich in dieser Reihenfolge: Ziel erreicht mit richtigen Fakten für das Land, dann Tools, Tempo und Dateien, dann natürliche Sprache. Zähl keine Punkte zusammen.
 - **Zwei Modelle:** Wähle genau eine der fünf Optionen. **Drei Modelle:** Jedes Modell bekommt einen Rang, auch wenn alle scheitern.
-- **Outcome:** `Goal met well`, `Partially met` oder `Failed`, nur für `Task` oder `Monothread`, auch bei einer Niederlage.
+- **Outcome:** `Goal met well`, `Partially met` oder `Failed`, nur für `Task` oder Gemini Agent, auch bei einer Niederlage.
 - **Primary Driver:** das Problem, das am wichtigsten war. `None` nur, wenn es gewonnen hat oder auf Platz eins liegt **und** das Outcome `Goal met well` ist **und** es keinen wichtigen Fehler gab. Ein Unentschieden ist kein Sieg.
 - **Secondary Driver:** nur ein anderes Problem, das auch wichtig war. Sonst leer lassen.
 - **Kommentar:** 2 bis 4 Sätze, 50 bis 1.500 Zeichen. Schreib, was der Sieger besser gemacht hat oder warum es unentschieden ist, und nenn den genauen Fehler, das fehlende Detail, die Wartezeit oder die kaputte Datei.

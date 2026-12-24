@@ -4,7 +4,7 @@ export default {
   home: {
     title: 'Start',
     hero: { h: 'Deine Honeycomb-Aufgabe, Schritt für Schritt.', p: 'Du schickst zwei oder drei KI-Modellen denselben Prompt, sicherst Nachweise für jede Unterhaltung und sagst, welches Modell am meisten geholfen hat.', go: 'Loslegen', help: 'Ich komme nicht weiter' },
-    pick: { h: 'Was vergleicht deine Aufgabe?', two: { t: 'Zwei Modelle', d: '`Task` und `GPT_ShoppingResearch`. Unentschieden ist erlaubt.' }, three: { t: 'Drei Modelle', d: '`Monothread`, `Dots` und `Muse`. Rangfolge, kein Unentschieden.' } },
+    pick: { h: 'Was vergleicht deine Aufgabe?', two: { t: 'Zwei Modelle', d: '`Task` und `GPT_ShoppingResearch`. Unentschieden ist erlaubt.' }, three: { t: 'Drei Modelle', d: 'Gemini Agent (in deiner Aufgabe `Monothread`), `Dots` und `Muse`. Rangfolge, kein Unentschieden.' } },
     ob: { t: 'Neu hier? Beginn mit dem Onboarding', d: 'Sechs kurze Schritte: die Plattform, wo du Hilfe bekommst, deine Konten und deine erste Aufgabe.', cont: 'Onboarding fortsetzen' },
     how: { h: 'So läuft eine Aufgabe ab', items: [
       { t: 'Lesen', d: 'Das Ziel des Nutzers, der genaue erste Prompt, die Dateien.' },
@@ -33,7 +33,7 @@ export default {
       { title: 'Wo du fragen kannst', items: [
         { t: 'Project Announcements', d: 'Wichtige Änderungen. Lies sie zuerst.' },
         { t: 'Project Help', d: 'Fragen zu Anleitungen, Tools oder Anforderungen.' },
-        { t: 'Direktnachricht', d: 'An einen Quality Manager (QM), wenn du persönlich Hilfe brauchst.' }
+        { t: 'Direktnachricht', d: 'An einen Quality Manager (QM), wenn du persönlich Hilfe brauchst. [Wer ist wann da?](help/qms)' }
       ] },
       { items: [{ label: 'Honeycomb-Kanal' }] },
       { title: 'Nie in einem öffentlichen Beitrag', text: 'Zugangsdaten, Aufgaben-IDs oder Screenshots mit persönlichen Angaben.' }
@@ -50,7 +50,7 @@ export default {
   accounts: {
     title: 'Konten und Abos', nav: 'Konten', short: 'Welches Konto für welches Modell', summary: 'Für Gemini nimmst du das Google-Konto aus deiner Aufgabe. Für GPT, Dots und Muse widersprechen sich die Anleitungen, darum sieh zuerst in deiner Aufgabe nach.',
     blocks: [
-      { picture: { alt: 'Der Schritt Demo Account Login in der Aufgabe', marks: ['**Gemini** (`Task` oder `Monothread`): Melde dich mit dem **Hauptkonto** von Google an.', 'Das **Ersatzkonto** nur, wenn die Anmeldung mit dem Hauptkonto nicht klappt. Aus keinem anderen Grund.', '**GPT, Dots und Muse**: laut Onboarding-Kurs dein eigenes Konto. In den PDF-Richtlinien steht etwas anderes, siehe unten.'] } },
+      { picture: { alt: 'Der Schritt Demo Account Login in der Aufgabe', marks: ['**Gemini** (`Task` oder Gemini Agent): Melde dich mit dem **Hauptkonto** von Google an.', 'Das **Ersatzkonto** nur, wenn die Anmeldung mit dem Hauptkonto nicht klappt. Aus keinem anderen Grund.', '**GPT, Dots und Muse**: laut Onboarding-Kurs dein eigenes Konto. In den PDF-Richtlinien steht etwas anderes, siehe unten.'] } },
       { title: 'GPT, Dots und Muse: Zwei Anleitungen widersprechen sich', text: '**Der Onboarding-Kurs** sagt: dein eigenes Konto, nie ein Demokonto. **Die PDF-Richtlinien** (Step 3) sagen: das Konto aus deiner Aufgabe, nicht dein eigenes. Sieh darum in deiner Aufgabe unter `Demo Account Login` nach und halte dich daran. Unklar, oder immer noch ein Widerspruch? Frag das Projektteam, **bevor** du dich anmeldest oder bezahlst.' },
       { do: ['Hör auf und melde dich beim Projektteam, wenn die Zugangsdaten fehlen oder beide Konten nicht funktionieren.', 'Halte Passwörter und Kontodaten aus Screenshots, Aufnahmen, Links und Kommentaren heraus.'], dont: ['Das Passwort oder die Einstellungen des Demokontos ändern.', 'Zugangsdaten weitergeben, ein Passwort raten oder ein Konto aus einer anderen Aufgabe nehmen.'] },
       { title: 'Wenn ein Modell ein bezahltes Abo braucht', items: [{ t: 'Du zahlst zuerst', d: 'Mit deinem eigenen Konto und nur für Modelle, die nicht von Google sind. So steht es im Onboarding-Kurs; die PDF-Richtlinien erwähnen keine Abos. Steht in deiner Aufgabe etwas anderes? Frag das Projektteam, bevor du bezahlst.' }, { t: 'Hol dir das Geld zurück', d: 'Mit dem `Subscription Reimbursement Form`. Der Link steht in deiner Aufgabe, auf der Seite `Demo Account Login`.' }, { t: 'Rechne mit etwa 7 Tagen', d: 'Das ist eine Schätzung, kein fester Termin.' }] },
@@ -101,8 +101,10 @@ export default {
   updates: {
     title: 'Was ist neu', summary: 'Änderungen am Projekt und an diesem Hub, das Neueste zuerst.',
     items: [
+      { t: 'Gemini Agent hat eine eigene Seite', d: 'Neu: [So öffnest du Gemini Agent](gemini-agent), Schritt für Schritt. Der Hub sagt jetzt Gemini Agent, wo vorher Monothread stand. In deiner Aufgabe steht weiter `Monothread`: Das ist dasselbe Modell.' },
+      { t: 'QM-Team: Arbeitszeiten', d: 'Wer wann da ist, steht unter [Hilfe bekommen](help/qms).' },
       { t: 'Der Honeycomb Hub ist da', d: 'Anleitungen, Clips, Schnellhilfe und ein Bewertungs-Check, auf Deutsch, Englisch und Koreanisch.' },
-      { t: 'Richtlinien: klarere Einrichtung', d: 'Zwei Modelle: Gemini mit Neon und eingeschaltetem Task, und GPT mit Shopping Research. Drei Modelle: Monothread ist der Agent in der Seitenleiste von Gemini. Neu: was ein Screenshot der Auswahl zeigen muss. Aufgaben bleiben im Web, die Bewertungsregeln sind gleich.' },
+      { t: 'Richtlinien: klarere Einrichtung', d: 'Zwei Modelle: Gemini mit Neon und eingeschaltetem Task, und GPT mit Shopping Research. Drei Modelle: Gemini Agent, aus der Seitenleiste von Gemini. Neu: was ein Screenshot der Auswahl zeigen muss. Aufgaben bleiben im Web, die Bewertungsregeln sind gleich.' },
       { t: 'Richtlinien: erste Fassung', d: 'Die erste veröffentlichte Fassung.' }
     ]
   },
@@ -142,6 +144,23 @@ export default {
       }
     }
   },
+  'gemini-agent': {
+    title: 'So öffnest du Gemini Agent', nav: 'Gemini Agent öffnen', summary: 'Für Aufgaben mit drei Modellen. **Gemini Agent** ist der Agent in der Seitenleiste von Gemini. In deiner Aufgabe heißt er `Monothread`: Das ist dasselbe Modell.',
+    blocks: [
+      { title: 'Sechs Schritte, in dieser Reihenfolge', items: [
+        { t: 'Öffne Gemini im Browser', d: 'Geh auf **gemini.google.com**. Nimm nicht die Handy-App: Aufgaben laufen nur im Web.' },
+        { t: 'Melde dich mit dem Konto aus deiner Aufgabe an', d: 'Nimm das **Hauptkonto** von Google auf der Seite `Demo Account Login`, nie dein eigenes. Das Ersatzkonto nur, wenn die Anmeldung mit dem Hauptkonto nicht klappt.' },
+        { t: 'Klicke in der Seitenleiste auf Agent', d: '**Agent** ist der erste Eintrag, über New chat. Du siehst keine Seitenleiste? Klapp sie zuerst auf.' },
+        { t: 'Prüfe, dass Agent ausgewählt ist', d: 'Der Eintrag **Agent** ist hervorgehoben (1). Wähle nicht Neon, Flash oder ein anderes Modell, und benutze nicht den Schalter `Chat / Task`. Der ist für Aufgaben mit zwei Modellen.' },
+        { t: 'Mach den Screenshot der Auswahl, dann leg los', d: 'Mach ihn, **bevor** du etwas schickst. Starte dann eine neue Unterhaltung mit Agent und füg `Initial prompt — native` unverändert ein.' },
+        { t: 'Mach nach dem Chat den Screenshot der Unterhaltung', d: 'Er zeigt eine deiner Nachrichten, eine Antwort und die Kopfzeile oder Bedienelemente von Agent, nicht abgeschnitten.' }
+      ] },
+      { items: [{ alt: 'Gemini im Web: Oben in der Seitenleiste ist Agent ausgewählt', caption: 'So ist es richtig: **Agent** ist ausgewählt (1). Das ist eine Zeichnung, dein Bildschirm kann etwas anders aussehen.' }, { alt: 'Die echte Seitenleiste von Gemini im Web, mit Agent ganz oben', caption: 'Hier klickst du: auf den ersten Eintrag in der Seitenleiste von Gemini.' }] },
+      { title: 'Ist das wirklich Gemini Agent?', head: ['Auf deinem Bildschirm', 'Gemini Agent?'], rows: [['**Agent** ist in der Seitenleiste ausgewählt', '✓ Ja'], ['Agent ist ausgewählt, aber das NEW-Schild fehlt', '✓ Ja. Das Schild ist nicht nötig.'], ['**Neon** mit eingeschaltetem **Task**', '✗ Nein. So richtest du `Task` ein, in Aufgaben mit zwei Modellen.'], ['Flash, Carbon, Hydrogen, Auto oder ein anderes Modell', '✗ Nein. Nimm nie eins davon als Ersatz.'], ['Nur ein Gemini-Stern oder „Working on it“', '✗ Das beweist nichts. Zeig den ausgewählten Eintrag.']] },
+      { title: 'Agent ist nicht da?', text: 'Prüfe, ob du mit dem **Hauptkonto** von Google aus deiner Aufgabe angemeldet bist, und sieh noch einmal oben in der Seitenleiste nach. Fehlt er immer noch, oder bist du unsicher? **Hör auf und melde dich beim Projektteam.** Kein anderes Modell ersetzt ihn.', links: [{ label: 'Nachricht für das Team kopieren' }] },
+      { title: 'Gemini Agent und Monothread sind dasselbe Modell', text: 'In deiner Aufgabe steht `Monothread`, zum Beispiel bei der Rangfolge und im Feld `Monothread Outcome`. Gemeint ist immer Gemini Agent.' }
+    ]
+  },
   proof: {
     title: 'Nachweise sichern', summary: 'Drei Dinge für jedes Modell. Das erste brauchst du, bevor du etwas schickst.',
     blocks: [
@@ -150,7 +169,7 @@ export default {
         { t: 'Screenshot der Unterhaltung', d: '**Nach** dem Chat. Eine deiner Nachrichten, eine Antwort und dasselbe Modell mit demselben Modus.' },
         { t: 'Freigabelink oder Aufnahme', d: 'Die **ganze** Unterhaltung. Kein Share-Button? Dann eine Aufnahme, von der Auswahl des Modells bis zum Ende.' }
       ] },
-      { title: 'Was auf den Screenshots ausgewählt sein muss', head: ['Modell', 'Es zeigt'], rows: [['`Task`', 'Gemini mit **Neon** ausgewählt **und** **Task** eingeschaltet'], ['`GPT_ShoppingResearch`', '**Shopping Research** ist aktiv'], ['`Monothread`', '**Agent** ist in der Seitenleiste von Gemini ausgewählt. Das NEW-Schild darf fehlen.'], ['`Dots`, `Muse`', 'Die Einrichtung, die in deiner Aufgabe steht']] },
+      { title: 'Was auf den Screenshots ausgewählt sein muss', head: ['Modell', 'Es zeigt'], rows: [['`Task`', 'Gemini mit **Neon** ausgewählt **und** **Task** eingeschaltet'], ['`GPT_ShoppingResearch`', '**Shopping Research** ist aktiv'], ['Gemini Agent (`Monothread`)', '**Agent** ist in der Seitenleiste von Gemini ausgewählt. Das NEW-Schild darf fehlen. [So öffnest du ihn](gemini-agent)'], ['`Dots`, `Muse`', 'Die Einrichtung, die in deiner Aufgabe steht']] },
       { title: 'Der Link: nur vom Share-Button', alt: 'Links die Adresszeile: falsch. Rechts der Share-Button und der Link, den er erstellt: richtig.' },
       { text: 'Öffne den Link einmal, bevor du ihn einfügst. Ist es die richtige Unterhaltung, ist sie vollständig, und können auch andere sie öffnen?' },
       { title: 'Das zählt nicht als Nachweis', items: ['Ein Logo, ein Stern oder „Working on it“', 'Ein Modellname, der in eine Nachricht getippt ist', 'Eine Option, die in der Liste steht, aber nicht ausgewählt ist', 'Ein exportiertes Dokument statt eines Screenshots', 'Ein Foto von deinem Bildschirm'] },
@@ -172,21 +191,21 @@ export default {
         { title: '`2-Way SxS Preference`: wähle eine', items: [{ t: '1. Task is much better', d: 'Task ist deutlich besser.' }, { t: '2. Task is somewhat better', d: 'Task ist etwas besser.' }, { t: '3. About the same (Tie)', d: 'Nach allen drei Fragen bleibt kein echter Unterschied.' }, { t: '4. GPT_ShoppingResearch is somewhat better', d: 'GPT ist etwas besser.' }, { t: '5. GPT_ShoppingResearch is much better', d: 'GPT ist deutlich besser.' }] },
         { picture: { alt: 'Das Feld 2-Way SxS Preference in der Aufgabe, mit seinen fünf Optionen aufgeklappt' } }
       ], three: [
-        { title: '`Rank 1`, `Rank 2`, `Rank 3`', items: ['**Rank 1** ist das beste, **Rank 2** das mittlere, **Rank 3** das schlechteste.', 'Nimm `Monothread`, `Dots` und `Muse` je genau einmal. **Kein Unentschieden**, auch wenn alle drei scheitern.', 'Rank 1 geändert? Dann prüfe die anderen beiden noch einmal.'] },
+        { title: '`Rank 1`, `Rank 2`, `Rank 3`', items: ['**Rank 1** ist das beste, **Rank 2** das mittlere, **Rank 3** das schlechteste.', 'Nimm Gemini Agent (in der Liste `Monothread`), `Dots` und `Muse` je genau einmal. **Kein Unentschieden**, auch wenn alle drei scheitern.', 'Rank 1 geändert? Dann prüfe die anderen beiden noch einmal.'] },
         { title: 'So knapp, dass du dich nicht entscheiden kannst?', text: 'Geh die drei Fragen der Reihe nach durch. Der erste kleine Unterschied entscheidet.' }
       ] },
       { title: 'Besser heißt nicht gelöst', text: 'Scheitern alle Modelle, ist trotzdem eines das beste. Sein [Outcome](outcome) kann `Failed` sein.' }
     ]
   },
   outcome: {
-    title: 'Wurde das Ziel erreicht?', nav: 'Outcome', summary: 'Sieh dir jetzt nur ein Modell an: `Task` oder `Monothread`. Ob es gewonnen hat, spielt keine Rolle.',
+    title: 'Wurde das Ziel erreicht?', nav: 'Outcome', summary: 'Sieh dir jetzt nur ein Modell an: `Task` oder Gemini Agent. Ob es gewonnen hat, spielt keine Rolle.',
     blocks: [
       {},
       { title: 'Die drei Outcomes', head: ['Wähle', 'Wenn'], rows: [['`Goal met well`', 'Der Nutzer kann das Ergebnis sofort verwenden. Kein wichtiges Problem bei Fakten, Sprache, Tools, Wartezeit oder Format.'], ['`Partially met`', 'Ein echter Fortschritt, aber der Nutzer muss noch Lücken, Fehler, holprige Sprache, Wartezeiten oder anderes ausbügeln.'], ['`Failed`', 'Das Hauptziel wurde nicht erreicht, wichtige Angaben waren falsch oder irreführend, es blieb hängen, oder das Ergebnis ist unbrauchbar.']] },
       { title: 'Gewinnen und Lösen sind zwei Fragen', head: ['Was passiert ist', 'Outcome'], rows: [['Eine richtige Zusammenfassung für das Land, und die gewünschte Datei öffnet sich', '`Goal met well`, auch wenn das andere Modell besser war'], ['Eine nützliche Zusammenfassung, die erst korrigiert werden muss', '`Partially met`, auch wenn es gewonnen hat'], ['Erster Platz, aber das Hauptziel ist nicht erreicht', '`Failed`, obwohl es das beste war']] }
     ],
     helper: {
-      title: 'Welches Outcome ist es?', intro: 'Denk nur an `Task` (zwei Modelle) oder `Monothread` (drei Modelle).',
+      title: 'Welches Outcome ist es?', intro: 'Denk nur an `Task` (zwei Modelle) oder Gemini Agent (drei Modelle).',
       nodes: {
         main: { q: 'Hat es das Hauptziel des Nutzers erreicht?', options: [{ label: 'Nein' }, { label: 'Ja, oder größtenteils' }] },
         bad: { q: 'Waren wichtige Angaben falsch oder irreführend, oder war das Ergebnis unbrauchbar?', options: [{ label: 'Ja' }, { label: 'Nein' }] },
@@ -198,14 +217,14 @@ export default {
     }
   },
   drivers: {
-    title: 'Was war das Hauptproblem?', nav: 'Driver', summary: 'Ein Driver ist das Problem hinter deiner Bewertung. Es geht immer um `Task` oder `Monothread`, nie um die anderen Modelle.',
+    title: 'Was war das Hauptproblem?', nav: 'Driver', summary: 'Ein Driver ist das Problem hinter deiner Bewertung. Es geht immer um `Task` oder Gemini Agent, nie um die anderen Modelle.',
     blocks: [
       {},
       { title: 'Finde den richtigen Driver', lead: 'Tipp ein, was schiefging, oder sieh dir die sechs Driver an.' },
       { title: 'Primary und Secondary', items: [{ t: 'Primary Driver', d: 'Das eine Problem, das am wichtigsten war.' }, { t: 'Secondary Driver', d: 'Nur, wenn auch ein **anderes** Problem wichtig war. Sonst bleibt das Feld leer. Wiederhole nie den ersten.' }, { t: 'Sieger oder Outcome geändert?', d: 'Dann prüfe die Driver noch einmal.' }] }
     ],
     helper: {
-      title: 'Ist es `None` oder ein echtes Problem?', intro: 'Denk an `Task` (zwei Modelle) oder `Monothread` (drei Modelle).',
+      title: 'Ist es `None` oder ein echtes Problem?', intro: 'Denk an `Task` (zwei Modelle) oder Gemini Agent (drei Modelle).',
       nodes: {
         won: { q: 'Hat es gewonnen oder liegt es auf Platz eins?', help: 'Ein Unentschieden ist kein Sieg.', options: [{ label: 'Ja' }, { label: 'Nein, oder unentschieden' }] },
         well: { q: 'Ist das Outcome `Goal met well`?', options: [{ label: 'Ja' }, { label: 'Nein' }] },
@@ -226,8 +245,8 @@ export default {
   comment: {
     title: 'Den Kommentar schreiben', nav: 'Kommentar', summary: 'Zwei bis vier Sätze, die sagen, warum. Wer sie liest, soll deine Bewertung verstehen, ohne die Chats zu öffnen.',
     blocks: [
-      { title: 'Drei Dinge gehören hinein', items: [{ t: 'Wer besser war und warum', d: 'Oder warum es unentschieden ist. Nenn die Modelle beim Namen.' }, { t: 'Was `Task` oder `Monothread` gebremst hat', d: 'Der genaue Fehler, das fehlende Detail, die Datei, die sich nicht öffnen ließ.' }, { t: 'Die Wartezeit, wenn ein Modell hing', d: 'Zum Beispiel „7 Minuten kein Fortschritt“.' }] },
-      { title: 'Zu vage, und besser', head: ['Zu vage', 'Besser'], rows: [['Task war toll und das andere schlecht.', 'GPT_ShoppingResearch lieferte ein PDF, das ich öffnen konnte. Task nannte dieselben Preise, aber nur als Webseite. Die gewünschte Datei fehlte also.'], ['Monothread war langsam.', 'Monothread kam 7 Minuten lang nicht voran und hing auch nach einer Erinnerung fest. Darum gab es keinen brauchbaren Entwurf.']] },
+      { title: 'Drei Dinge gehören hinein', items: [{ t: 'Wer besser war und warum', d: 'Oder warum es unentschieden ist. Nenn die Modelle beim Namen.' }, { t: 'Was `Task` oder Gemini Agent gebremst hat', d: 'Der genaue Fehler, das fehlende Detail, die Datei, die sich nicht öffnen ließ.' }, { t: 'Die Wartezeit, wenn ein Modell hing', d: 'Zum Beispiel „7 Minuten kein Fortschritt“.' }] },
+      { title: 'Zu vage, und besser', head: ['Zu vage', 'Besser'], rows: [['Task war toll und das andere schlecht.', 'GPT_ShoppingResearch lieferte ein PDF, das ich öffnen konnte. Task nannte dieselben Preise, aber nur als Webseite. Die gewünschte Datei fehlte also.'], ['Gemini Agent war langsam.', 'Gemini Agent kam 7 Minuten lang nicht voran und hing auch nach einer Erinnerung fest. Darum gab es keinen brauchbaren Entwurf.']] },
       { do: ['Schreib 2 bis 4 Sätze, 50 bis 1.500 Zeichen.', 'Nenn ein Detail zum Land nur, wenn es deine Bewertung verändert hat, etwa die falsche Währung.', 'Nenn die Nummer einer Nachricht nur, wenn es hilft.'], dont: ['Eine eigene Liste mit Problemen der anderen Modelle anhängen.', 'Allgemeine Meinungen über die Apps schreiben.', 'Den Platz mit vagem Lob füllen.'] }
     ]
   },
@@ -237,7 +256,7 @@ export default {
     title: 'Häufige Fehler', summary: 'Die meisten Probleme kommen von den ersten fünf. Geh die Liste durch, bevor du abschickst.',
     blocks: [
       { title: 'Die fünf häufigsten', items: [
-        { t: 'Falsches Modell oder falscher Modus.', text: 'Neon ohne Task, normaler GPT-Chat, oder für `Monothread` etwas anderes als der Agent in der Seitenleiste.', link: { label: 'Beheben' } },
+        { t: 'Falsches Modell oder falscher Modus.', text: 'Neon ohne Task, normaler GPT-Chat, oder ein anderes Modell statt Gemini Agent.', link: { label: 'Beheben' } },
         { t: 'Ein veränderter erster Prompt.', text: 'Umgeschrieben, übersetzt, korrigiert oder aus dem falschen Feld kopiert.', link: { label: 'Die Regeln für einen Durchlauf' } },
         { t: 'Nachweise, die nichts beweisen.', text: 'Ein privater Link, vertauschte Modelle oder ein fehlender Screenshot.', link: { label: 'Nachweise sichern' } },
         { t: 'Eine Grenze überschritten.', text: 'Eine sechste Nachricht, eine Zahlung, ein abgeschicktes Formular oder echte private Daten in einer Datei.', link: { label: 'Was mache ich jetzt?' } },
@@ -261,14 +280,14 @@ export default {
     title: 'Vor dem Abschicken', summary: 'Zwölf Punkte, eine Minute.',
     blocks: [{ items: [
       'Ich habe den richtigen Vergleich gemacht, mit zwei oder drei Modellen, und jedes Modell im Web genutzt.',
-      { text: 'Jedes Modell war richtig eingerichtet: Neon und Task, Shopping Research oder der Agent in der Seitenleiste.', link: { label: 'Einrichtung' } },
+      { text: 'Jedes Modell war richtig eingerichtet: Neon und Task, Shopping Research oder Gemini Agent.', link: { label: 'Einrichtung' } },
       'Ich habe `Initial prompt — native` unverändert als erste Nachricht eines neuen Chats an jedes Modell geschickt.',
       'Ich habe für jedes Modell dieselben sicheren Dateien genommen und Dateien und Nachweise auf private Daten geprüft.',
       'Ich habe das Ziel natürlich verfolgt und keinem Modell mit der Rubric geholfen.',
       'Ich habe das Nachrichtenlimit eingehalten, einem hängenden Modell höchstens eine Erinnerung geschickt (sie zählt mit) und nie etwas bezahlt, gebucht oder gesendet.',
       { text: 'Jedes Modell hat **zwei eigene Screenshots**, einen von der Auswahl und einen von der Unterhaltung, und dazu einen Freigabelink oder eine vollständige Aufnahme.', link: { label: 'Nachweise sichern' } },
       'Ich habe eine Präferenz gewählt, oder jedem der drei Modelle einen Rang gegeben.',
-      'Das Outcome sagt, wie nützlich `Task` oder `Monothread` war, nicht, ob es gewonnen hat.',
+      'Das Outcome sagt, wie nützlich `Task` oder Gemini Agent war, nicht, ob es gewonnen hat.',
       { text: 'Die Driver passen zu den Problemen, die ich gesehen habe. `None` gibt es nur bei einem klaren Sieg.', link: { label: 'Bewertungs-Check' } },
       'Mein Kommentar ist konkret: 2 bis 4 Sätze, 50 bis 1.500 Zeichen.',
       'Ich habe im Szenario und unter `Traceability` nichts verändert.'
@@ -276,20 +295,20 @@ export default {
     fin: { t: 'Bereit zum Abschicken', d: 'Klicke in deiner Aufgabe auf `Submit task`. Gut gemacht!' }
   },
   examples: {
-    title: 'Beispiele', summary: 'Fünf fertige Bewertungen, die zusammenpassen. Nimm die Fakten aus deinen eigenen Chats, nicht diese Wörter.',
+    title: 'Beispiele', summary: 'Fünf fertige Bewertungen, die zusammenpassen. Nimm die Fakten aus deinen eigenen Chats, nicht diese Wörter. `Monothread` in einem Feldnamen heißt Gemini Agent.',
     good: [
       { t: 'Das andere Modell gewinnt', tr: 'GPT_ShoppingResearch lieferte die gewünschte Zusammenfassung zum Herunterladen und alle verlangten Vergleiche. Task gab einen nützlichen Vergleich, aber nur als HTML-Ansicht. Die gewünschte Datei fehlte.', why: 'Task hat geholfen, aber der Nutzer hat immer noch keine Datei. Das ist `Partially met`, und die fehlende Datei ist der Driver.' },
-      { t: 'Drei Modelle, je ein Rang', tr: 'Dots schrieb eine vollständige Nachricht im lockeren Ton, den der Nutzer wollte. Monothread hatte alle nötigen Details, klang aber holprig und zu förmlich, darum musste die Nachricht umgeschrieben werden. Muse wurde Letzter, weil wichtige Teile fehlten.', why: 'Der Inhalt stimmte, der Ton nicht. Darum ist die Sprache der Driver.' },
-      { t: 'Alle drei scheitern', tr: 'Keines der Modelle konnte den nötigen Nachrichtendienst nutzen, darum hat keines das Hauptziel erreicht. Muse liegt vorn, weil es schnell einen brauchbaren Entwurf lieferte, während Dots eine weniger vollständige Ersatzlösung gab. Monothread lieferte nichts Brauchbares und hing nach mehr als 5 Minuten und einer Erinnerung immer noch fest.', why: 'Du gibst trotzdem allen dreien einen Rang. Erster Platz heißt nicht, dass das Ziel erreicht wurde.' },
+      { t: 'Drei Modelle, je ein Rang', tr: 'Dots schrieb eine vollständige Nachricht im lockeren Ton, den der Nutzer wollte. Gemini Agent hatte alle nötigen Details, klang aber holprig und zu förmlich, darum musste die Nachricht umgeschrieben werden. Muse wurde Letzter, weil wichtige Teile fehlten.', why: 'Der Inhalt stimmte, der Ton nicht. Darum ist die Sprache der Driver.' },
+      { t: 'Alle drei scheitern', tr: 'Keines der Modelle konnte den nötigen Nachrichtendienst nutzen, darum hat keines das Hauptziel erreicht. Muse liegt vorn, weil es schnell einen brauchbaren Entwurf lieferte, während Dots eine weniger vollständige Ersatzlösung gab. Gemini Agent lieferte nichts Brauchbares und hing nach mehr als 5 Minuten und einer Erinnerung immer noch fest.', why: 'Du gibst trotzdem allen dreien einen Rang. Erster Platz heißt nicht, dass das Ziel erreicht wurde.' },
       { t: 'Ein Unentschieden', tr: 'Task und GPT_ShoppingResearch verglichen beide die zwei gewünschten Produkte mit richtigen Preisen für das Land. Beide ließen die Lieferkosten weg, nach denen der Nutzer gefragt hatte, darum war keines wirklich im Vorteil.', why: 'Ein Unentschieden ist kein Sieg, darum geht `None` nicht. Nenn ein echtes Problem von Task.' },
       { t: 'Ein klarer Sieg', tr: 'Task verglich beide Produkte mit richtigen Preisen für das Land und lieferte eine Datei, die sich sofort öffnen ließ. GPT_ShoppingResearch nannte ein Produkt für das falsche Land, darum war der Vergleich unbrauchbar.', why: 'Gewonnen, Ziel gut erreicht, kein wichtiger Fehler: Erst alle drei zusammen erlauben `None`. Der Kommentar erklärt trotzdem den Unterschied.' }
     ],
     bad: { title: 'So geht es nicht', head: ['Was gemacht wurde', 'Warum das ein Problem ist'], rows: [
       ['„Bitte sei genau und erfülle jeden Punkt der Rubric“ an den ersten Prompt gehängt', 'Jetzt testest du einen anderen Prompt, auch wenn das Original danach kommt.'],
       ['Neon ausgewählt, aber Chat war aktiv', 'Das ist kein Durchlauf mit `Task`. Eine Option, die nur zu sehen ist, ist nicht ausgewählt.'],
-      ['Ein Screenshot von `Dots` mit einem Link von `Monothread`', 'Niemand kann sagen, welches Modell die Antwort geschrieben hat.'],
+      ['Ein Screenshot von `Dots` mit einem Link von Gemini Agent', 'Niemand kann sagen, welches Modell die Antwort geschrieben hat.'],
       ['„Task war toll und das andere schlecht“', 'Keine Begründung. Nenn den Unterschied, der wichtig war.'],
-      ['`None`, weil `Monothread` auf Platz eins lag, aber die Datei ließ sich nicht öffnen', 'Der erste Platz reicht nicht. Das Ziel muss gut erreicht sein, ohne echten Fehler.']
+      ['`None`, weil Gemini Agent auf Platz eins lag, aber die Datei ließ sich nicht öffnen', 'Der erste Platz reicht nicht. Das Ziel muss gut erreicht sein, ohne echten Fehler.']
     ] }
   },
 
@@ -300,18 +319,18 @@ export default {
       { items: [
         { q: 'Neon oder Task ist nicht da, oder Neon ist gesperrt', a: 'Prüfe zuerst dein Konto:', steps: ['Bist du mit dem **Hauptkonto** von Google aus deiner Aufgabe angemeldet, nicht mit deinem eigenen?', 'Öffne einen neuen Chat und sieh noch einmal nach: Der Modellname steht im Nachrichtenfeld, `Chat / Task` direkt darunter.', 'Fehlt es immer noch oder ist es gesperrt? Hör auf und melde dich beim Projektteam.'] },
         { q: 'Shopping Research lässt sich nicht einschalten', a: 'Es gehört zu GPT, nicht zu Gemini:', steps: ['Öffne einen neuen, leeren GPT-Chat.', 'Tipp `/shoppingresearch` oder `@shopping research` in das Nachrichtenfeld und wähle es aus.', 'Ist es sichtbar aktiv? Der getippte Befehl allein zählt nicht.', 'Klappt beides nicht? Hör auf und melde dich beim Projektteam. Nimm keinen normalen GPT-Chat.'] },
-        { q: 'Agent ist nicht in der Seitenleiste von Gemini', a: 'Du brauchst ihn nur in Aufgaben mit drei Modellen:', steps: ['Öffne Gemini im Browser mit dem Hauptkonto von Google aus deiner Aufgabe.', 'Öffne die Seitenleiste. **Agent** steht ganz oben. Das NEW-Schild darf fehlen.', 'Nicht da, oder unsicher? Hör auf und melde dich beim Projektteam. Neon, Flash oder ein anderes Modell ist kein Ersatz.'] },
+        { q: 'Gemini Agent ist nicht in der Seitenleiste', a: 'Du brauchst ihn nur in Aufgaben mit drei Modellen:', steps: ['Öffne Gemini im Browser mit dem Hauptkonto von Google aus deiner Aufgabe.', 'Öffne die Seitenleiste. **Agent** steht ganz oben. Das NEW-Schild darf fehlen.', 'Nicht da, oder unsicher? Hör auf und melde dich beim Projektteam. Neon, Flash oder ein anderes Modell ist kein Ersatz.'], links: [{ label: 'So öffnest du Gemini Agent' }] },
         { q: 'Ich kann mich nicht anmelden', a: 'Für die Google-Konten aus deiner Aufgabe:', steps: ['Versuch es zuerst mit dem Hauptkonto.', 'Nur wenn das nicht klappt: Nimm das Ersatzkonto.', 'Beide gehen nicht, oder die Zugangsdaten fehlen? Hör auf und melde dich beim Projektteam. Rate kein Passwort und ändere keins.'] },
         { q: 'Der erste Prompt fehlt oder ist unklar', a: 'Schreib keinen eigenen und nimm nicht den englischen Text. Melde dich beim Projektteam, damit es das klärt.' }
       ] },
-      { title: 'Kopier diese Nachricht für das Projektteam', text: 'Aufgabe: [zwei oder drei Modelle]\nModell: [Task / GPT_ShoppingResearch / Monothread / Dots / Muse]\nWas fehlt: [Neon / Task / Shopping Research / Agent / Anmeldung]\nKonto: [Haupt- oder Ersatzkonto, nie das Passwort]\nWas ich versucht habe: [eine Zeile]\nScreenshot: [ohne etwas Privates]' }
+      { title: 'Kopier diese Nachricht für das Projektteam', text: 'Aufgabe: [zwei oder drei Modelle]\nModell: [Task / GPT_ShoppingResearch / Gemini Agent / Dots / Muse]\nWas fehlt: [Neon / Task / Shopping Research / Agent / Anmeldung]\nKonto: [Haupt- oder Ersatzkonto, nie das Passwort]\nWas ich versucht habe: [eine Zeile]\nScreenshot: [ohne etwas Privates]' }
     ]
   },
   'wrong-setup': {
     title: 'Falsches Modell oder falscher Modus', nav: 'Falsches Modell', summary: 'Du wiederholst nur das Modell, bei dem es schiefging. Richtige Durchläufe können bleiben.',
     blocks: [
       { title: 'Den Durchlauf wiederholen', items: ['Öffne einen **neuen** Chat mit dem richtigen Modell und Modus.', 'Mach einen neuen Screenshot der Auswahl.', 'Schick denselben ersten Prompt noch einmal, unverändert.', 'Mach weiter wie sonst: Deine Nachrichten zählen wieder ab 1.', 'Ersetze **alle** Nachweise dieses Modells: beide Screenshots und den Link oder die Aufnahme.'] },
-      { title: 'Muss ich es wiederholen?', head: ['Was passiert ist', 'Was du tust'], rows: [['Neon war ausgewählt, aber Chat war aktiv', '`Task` wiederholen'], ['Ein anderes Gemini-Modell statt Neon', '`Task` wiederholen'], ['Du hast erst nach dem Chat auf Task umgeschaltet', '`Task` wiederholen. Späteres Umschalten rettet den Durchlauf nicht.'], ['Normaler GPT-Chat', '`GPT_ShoppingResearch` wiederholen'], ['Neon und Task in einer Aufgabe mit drei Modellen', '`Monothread` mit dem Agent aus der Seitenleiste wiederholen'], ['Das NEW-Schild neben Agent fehlt', 'Nichts. Das ist in Ordnung.']] }
+      { title: 'Muss ich es wiederholen?', head: ['Was passiert ist', 'Was du tust'], rows: [['Neon war ausgewählt, aber Chat war aktiv', '`Task` wiederholen'], ['Ein anderes Gemini-Modell statt Neon', '`Task` wiederholen'], ['Du hast erst nach dem Chat auf Task umgeschaltet', '`Task` wiederholen. Späteres Umschalten rettet den Durchlauf nicht.'], ['Normaler GPT-Chat', '`GPT_ShoppingResearch` wiederholen'], ['Neon und Task in einer Aufgabe mit drei Modellen', 'Mit [Gemini Agent](gemini-agent) wiederholen'], ['Das NEW-Schild neben Agent fehlt', 'Nichts. Das ist in Ordnung.']] }
     ]
   },
   'no-share-link': {
@@ -329,7 +348,8 @@ export default {
     blocks: [
       { items: [{ t: 'Schnellhilfe', d: 'Problem eintippen, Antwort bekommen.' }, { t: 'War Room', d: 'Live-Hilfe vom Projektteam.' }, { t: 'Outlier Community', d: 'Neuigkeiten, Fragen, Nachrichten an einen QM.' }, { t: 'Alle Richtlinien', d: 'Jede Regel an einem Ort.' }] },
       { title: 'Frag das Team immer, wenn', items: ['Zugangsdaten fehlen oder beide Google-Konten nicht funktionieren,', 'Neon, Task, Shopping Research oder Agent nicht verfügbar ist,', 'der erste Prompt fehlt oder du nicht sicher bist, welches Modell du brauchst,', 'du eine Unterhaltung nicht vollständig nachweisen kannst.'] },
-      { title: 'Das gehört in deine Nachricht', text: 'Aufgabe: [zwei oder drei Modelle]\nModell: [Task / GPT_ShoppingResearch / Monothread / Dots / Muse]\nSeite der Aufgabe: [zum Beispiel Model Identity Verification]\nWas passiert ist: [ein, zwei Sätze]\nWas ich versucht habe: [oder „noch nichts“]' },
+      { title: 'QM-Team: Arbeitszeiten', lead: 'Du brauchst persönlich Hilfe? Schreib einem QM in der Outlier Community. Am Wochenende sind nicht alle QMs da.', head: ['Mitglied', 'Arbeitstage', 'Zeiten (PST)'], days: 'Mo bis Fr', range: '{a} bis {b}', and: ' und ', noHolidays: 'nicht an Feiertagen', unknown: 'Noch nicht bekannt', note: 'Alle Zeiten sind in PST (Pacific Standard Time). Im Winter ist es in Deutschland 9 Stunden später und in Korea 17 Stunden.' },
+      { title: 'Das gehört in deine Nachricht', text: 'Aufgabe: [zwei oder drei Modelle]\nModell: [Task / GPT_ShoppingResearch / Gemini Agent / Dots / Muse]\nSeite der Aufgabe: [zum Beispiel Model Identity Verification]\nWas passiert ist: [ein, zwei Sätze]\nWas ich versucht habe: [oder „noch nichts“]' },
       { text: 'Schick nie Passwörter, und achte darauf, dass deine Screenshots nichts Privates zeigen.' }
     ]
   },
@@ -337,9 +357,9 @@ export default {
   glossary: {
     title: 'Glossar', summary: 'Die Wörter aus der Aufgabe, einfach erklärt.',
     items: [
-      ['Task oder Gemini Task', 'In einer Aufgabe mit zwei Modellen: Gemini mit **Neon** ausgewählt und **Task** eingeschaltet. Nicht Chat und nicht der Agent in der Seitenleiste.'],
+      ['Task oder Gemini Task', 'In einer Aufgabe mit zwei Modellen: Gemini mit **Neon** ausgewählt und **Task** eingeschaltet. Nicht Chat und nicht Gemini Agent.'],
       ['GPT_ShoppingResearch', 'Das andere Modell in einer Aufgabe mit zwei Modellen: GPT mit aktivem **Shopping Research**. Du musst nicht Astra oder ein anderes Modell wählen.'],
-      ['Monothread', 'In einer Aufgabe mit drei Modellen: der **Agent** in der Seitenleiste von Gemini. Nicht Neon mit Task.'],
+      ['Gemini Agent (Monothread)', 'In einer Aufgabe mit drei Modellen: der **Agent** in der Seitenleiste von Gemini. In deiner Aufgabe heißt er `Monothread`. Nicht Neon mit Task. [So öffnest du ihn](gemini-agent)'],
       ['Dots und Muse', 'Die beiden anderen Modelle in einer Aufgabe mit drei Modellen. Richte sie so ein, wie es in deiner Aufgabe steht. Die Regel mit Shopping Research gilt nur für GPT, nicht für Dots.'],
       ['Modus', 'Eine Funktion, die du in einer App einschaltest, etwa Task oder Shopping Research. Die richtige App allein reicht nicht.'],
       ['User turn', 'Eine Nachricht von dir an ein Modell. Der erste Prompt ist Turn 1. Auch eine Erinnerung zählt.'],
@@ -348,7 +368,7 @@ export default {
       ['Native', 'Die Sprache deiner Aufgabe.'],
       ['SxS preference', 'Side by side, also nebeneinander: Welches der beiden Modelle war besser, oder ist es unentschieden?'],
       ['Forced ranking', 'Alle drei Modelle in einer Reihenfolge: bestes, mittleres, schlechtestes. Jedes genau einmal, kein Unentschieden.'],
-      ['Absolute outcome', 'Wie gut `Task` oder `Monothread` das Ziel erreicht hat, egal, ob es gewonnen hat.'],
+      ['Absolute outcome', 'Wie gut `Task` oder Gemini Agent das Ziel erreicht hat, egal, ob es gewonnen hat.'],
       ['Driver', 'Das Problem, das deine Bewertung erklärt.'],
       ['Reference rubric', 'Ein paar Prüfpunkte in deiner Aufgabe, die dir beim Beurteilen helfen. Schick sie nie an ein Modell.'],
       ['Trajectory oder Run', 'Die ganze Unterhaltung: deine Nachrichten, die Antworten, was die Tools getan haben und wie es ausging. Hier heißt sie auch Durchlauf.'],

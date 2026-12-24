@@ -4,7 +4,7 @@ export default {
     setup: {
       short: '설정', title: '두 모델 설정하기',
       do: ['**Gemini**: 작업에 나오는 Google 계정으로 로그인하고, **Neon**을 선택한 뒤(1) **Task**를 켜세요(2).', '**GPT**: 로그인하고([어느 계정으로?](accounts/which)) 비어 있는 새 대화를 여세요. `/shoppingresearch` 또는 `@shopping research`를 입력하고, 활성화되었는지 확인하세요(1).', '메시지를 보내기 전에, 지금 두 모델의 **선택 화면 스크린샷**을 찍으세요.'],
-      note: { text: 'Chat이 켜진 Neon은 인정되지 않습니다. 사이드바 Agent, 다른 Gemini 모델, 일반 GPT 대화도 안 됩니다.' },
+      note: { text: 'Chat이 켜진 Neon은 인정되지 않습니다. Gemini Agent, 다른 Gemini 모델, 일반 GPT 대화도 안 됩니다.' },
       picture: [{ alt: '웹의 Gemini: 메시지 입력칸에 Neon이 선택되어 있고, 그 아래 Task가 켜져 있음', caption: '`Task` 준비가 끝난 Gemini. 그림이라서 실제 화면과 조금 다를 수 있습니다.' }, { alt: '메시지 입력칸 아래에 Shopping Research가 켜진 GPT', caption: '`GPT_ShoppingResearch` 준비가 끝난 GPT. Astra나 다른 모델을 고를 필요는 없습니다.' }],
       more: ['대화가 끝날 때까지 모델과 모드를 그대로 두고, 스크린샷에는 버튼들이 잘리지 않고 읽을 수 있게 나오도록 하세요.', 'Neon, Task, Shopping Research를 쓸 수 없나요? 멈추고 프로젝트 팀에 연락하세요. 다른 설정으로 대신하지 마세요.', '잘못된 것을 썼나요? 그 모델만 새 대화에서, 바꾸지 않은 첫 프롬프트로 다시 하고 증빙을 교체하세요.'],
       links: [{ label: '모델이나 모드가 없어요' }]
@@ -25,12 +25,12 @@ export default {
       links: [{ label: '계정과 구독' }]
     },
     agent: {
-      short: 'Agent', title: 'Monothread에 쓸 Agent 선택하기',
-      do: ['브라우저에서 Gemini를 열고 사이드바의 **Agent**를 누르세요(1). Agent와 새 대화를 시작하세요.', '**선택 화면 스크린샷**을 찍으세요. Agent가 선택된 상태로 보여야 합니다.', '**Dots**와 **Muse**는 작업에 적힌 대로 따로 설정하고, 각각 선택 화면 스크린샷을 찍으세요.'],
-      note: { text: 'Task를 켠 Neon, Flash, Carbon, Hydrogen, Auto는 Agent가 아닙니다. NEW 표시가 없어도 괜찮습니다.' },
+      short: 'Gemini Agent', title: 'Gemini Agent 열기',
+      do: ['브라우저에서 **gemini.google.com**을 열고 작업에 나오는 기본(main) Google 계정으로 로그인하세요.', '사이드바의 첫 번째 항목인 **Agent**를 누르세요(1). 이것이 Gemini Agent이고, 작업에서는 `Monothread`라고 합니다.', '**선택 화면 스크린샷**을 찍으세요. Agent가 선택된 상태로 보여야 합니다. 그다음 새 대화를 시작하세요.', '**Dots**와 **Muse**는 작업에 적힌 대로 따로 설정하고, 각각 선택 화면 스크린샷을 찍으세요.'],
+      note: { text: 'Task를 켠 Neon, Flash, Carbon, Hydrogen, Auto는 Gemini Agent가 아닙니다. NEW 표시가 없어도 괜찮습니다.' },
       picture: [{ alt: '웹의 Gemini: 사이드바 맨 위의 Agent가 선택되어 있음', caption: '그림이라서 실제 화면과 조금 다를 수 있습니다.' }, { alt: '웹에 있는 실제 Gemini 사이드바. 맨 위에 Agent가 있음', caption: '찾는 위치: Agent는 사이드바의 첫 번째 항목입니다.' }],
       more: ['Gemini 별 모양이나 “Working on it”만으로는 Agent였다는 증거가 되지 않습니다. 선택된 항목을 보여 주세요.', '가이드라인의 휴대폰 그림은 예시일 뿐입니다. 작업은 웹에서 합니다. 실제로 보이는 버튼을 보여 주세요.', 'Shopping Research 규칙은 GPT에만 해당하고 Dots에는 해당하지 않습니다.', 'Agent가 없거나 맞는 것인지 확실하지 않나요? 프로젝트 팀에 연락하세요.'],
-      links: [{ label: '모델이나 모드가 없어요' }]
+      links: [{ label: 'Gemini Agent 여는 방법' }, { label: '모델이나 모드가 없어요' }]
     },
     plan: {
       short: '증빙 계획', title: '시작하기 전에 증빙 계획하기',
@@ -72,7 +72,7 @@ export default {
     },
     rating: {
       short: '평가', title: '평가하기',
-      do: ['**비교**: 어느 모델이 더 나았나요? 또는 어떤 순서인가요?', '**Outcome**: `Task`나 `Monothread`가 목표를 이루었나요?', '**Driver**: 가장 큰 문제는 무엇이었나요?', '**코멘트**: 이유를 두 문장에서 네 문장으로.'],
+      do: ['**비교**: 어느 모델이 더 나았나요? 또는 어떤 순서인가요?', '**Outcome**: `Task`나 Gemini Agent가 목표를 이루었나요?', '**Driver**: 가장 큰 문제는 무엇이었나요?', '**코멘트**: 이유를 두 문장에서 네 문장으로.'],
       note: { text: '먼저 [평가 점검](rating-check)에 모두 입력해 보세요. 서로 잘 맞는지 알려 줍니다.' },
       picture: { alt: '모든 항목이 있는 Comparative Ratings 페이지', caption: '이 그림에서 선택된 값은 예시일 뿐입니다.' },
       more: ['실제로 일어난 일을 평가하세요. 이기는 것과 목표를 이루는 것은 서로 다른 질문입니다.', '코멘트는 50~1,500자까지 쓸 수 있습니다.', '채점 기준에 따로 점수를 매기지 않습니다.'],

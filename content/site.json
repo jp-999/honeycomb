@@ -13,7 +13,7 @@
     { "id": "home", "icon": "home", "pages": ["home"] },
     { "id": "onboarding", "icon": "flag", "pages": ["onboarding", "dashboard", "community", "war-room", "accounts", "questions", "first-task"] },
     { "id": "start", "icon": "rocket", "pages": ["start", "videos", "updates"] },
-    { "id": "task", "icon": "task", "pages": ["task", "run", "proof", "splitter"] },
+    { "id": "task", "icon": "task", "pages": ["task", "gemini-agent", "run", "proof", "splitter"] },
     { "id": "rate", "icon": "star", "pages": ["compare", "outcome", "drivers", "comment"] },
     { "id": "quality", "icon": "check", "pages": ["rating-check", "mistakes", "checklist", "examples"] },
     { "id": "troubleshooting", "icon": "tool", "pages": ["troubleshooting", "not-available", "wrong-setup", "no-share-link"] },
@@ -22,6 +22,20 @@
   "wide": ["home", "onboarding", "videos", "task", "rating-check"],
   "clips": ["overview", "accounts", "evidence", "scenario", "files", "setup", "selection", "conversation", "link", "ratings"],
   "shots": {},
+  "qms": {
+    "about": "The QM team's working hours as the team gave them, in PST and on a 24-hour clock. hours: [] means not posted yet. holidays: false means not on holidays. Shown in Get help.",
+    "profiles": "https://community.outlier.ai/u/",
+    "team": [
+      { "name": "Andy.D-QM", "hours": [["07:00", "15:00"]], "holidays": false },
+      { "name": "Davide_QMO_IT", "hours": [["19:00", "02:00"]] },
+      { "name": "gabriel.fonseca", "hours": [["12:00", "18:00"]] },
+      { "name": "Huan_QM", "hours": [["05:00", "13:00"]] },
+      { "name": "jake.ruiz", "hours": [["08:00", "11:00"], ["20:00", "23:00"]] },
+      { "name": "Jayanth_Peddi_QM", "hours": [] },
+      { "name": "Jesus_O_QMO_AR_Coding", "hours": [["09:00", "17:00"]] },
+      { "name": "Yash_Attri_QM", "hours": [["01:00", "09:00"]], "holidays": false }
+    ]
+  },
   "feedback": {
     "about": "Honeycomb feedback only. Use this project’s dedicated Google Form submission URL and the entry key for its single paragraph question. Keep the form editor and response sheet private. See support/README.md.",
     "form": "https://docs.google.com/forms/d/e/1FAIpQLSfUbMU8SYXglLn_ekhsbQwqfz4QgC4sYOmYkBDgCyuiG6MKRQ/formResponse",
