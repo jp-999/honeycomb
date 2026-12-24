@@ -18,7 +18,7 @@
   function gemini(o) {
     const agent = o.mode === 'agent', m = o.marks !== false;
     return win('gem' + (agent ? ' is-agent' : ''), bar('gemini.google.com'), `
-      <aside class="gm-side"><strong>Gemini</strong>${it('sparkle', 'Agent', agent ? 'on' : '', `<em>NEW</em>${agent && m ? mk(1) : ''}`)}${it('pen', 'New chat', agent ? '' : 'on')}${it('list', 'Library')}${it('eye', 'Images')}${it('clock', 'Scheduled')}</aside>
+      <aside class="gm-side"><strong>Gemini</strong>${it('sparkle', 'Agent', agent ? 'on' : '', agent ? (m ? mk(1) : '') : '<em>NEW</em>') /* selected: the word stays readable, and the badge isn't needed */}${it('pen', 'New chat', agent ? '' : 'on')}${it('list', 'Library')}${it('eye', 'Images')}${it('clock', 'Scheduled')}</aside>
       <div class="gm-stage"><p class="gm-hi">${agent ? 'Agent' : 'Hello, Demo!'}</p>
         <div class="gm-box"><i class="gm-plus">+</i><span>${agent ? 'Ask Gemini' : 'Describe a task'}</span>${agent ? '' : `<b class="gm-model">Neon <i></i>${m ? mk(1) : ''}</b>`}</div>
         ${agent ? '' : taskOn(m ? 2 : 0)}</div>`, o.shot);

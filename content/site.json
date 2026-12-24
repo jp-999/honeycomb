@@ -13,7 +13,7 @@
     { "id": "home", "icon": "home", "pages": ["home"] },
     { "id": "onboarding", "icon": "flag", "pages": ["onboarding", "dashboard", "community", "war-room", "accounts", "questions", "first-task"] },
     { "id": "start", "icon": "rocket", "pages": ["start", "videos", "updates"] },
-    { "id": "task", "icon": "task", "pages": ["task", "run", "proof", "splitter"] },
+    { "id": "task", "icon": "task", "pages": ["task", "gemini-agent", "run", "proof", "splitter"] },
     { "id": "rate", "icon": "star", "pages": ["compare", "outcome", "drivers", "comment"] },
     { "id": "quality", "icon": "check", "pages": ["rating-check", "mistakes", "checklist", "examples"] },
     { "id": "troubleshooting", "icon": "tool", "pages": ["troubleshooting", "not-available", "wrong-setup", "no-share-link"] },

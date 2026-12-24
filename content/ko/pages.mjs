@@ -4,7 +4,7 @@ export default {
   home: {
     title: '홈',
     hero: { h: 'Honeycomb 작업, 한 단계씩 쉽게.', p: '같은 프롬프트를 AI 모델 두세 개에 보내고, 대화마다 증빙 자료를 저장한 뒤, 어느 모델이 사용자에게 가장 도움이 되었는지 알려 주세요.', go: '시작하기', help: '막혔어요' },
-    pick: { h: '작업에서 무엇을 비교하나요?', two: { t: '두 모델', d: '`Task`와 `GPT_ShoppingResearch`. 무승부도 됩니다.' }, three: { t: '세 모델', d: '`Monothread`, `Dots`, `Muse`. 순위를 정하고, 무승부는 없습니다.' } },
+    pick: { h: '작업에서 무엇을 비교하나요?', two: { t: '두 모델', d: '`Task`와 `GPT_ShoppingResearch`. 무승부도 됩니다.' }, three: { t: '세 모델', d: 'Gemini Agent(작업에서는 `Monothread`), `Dots`, `Muse`. 순위를 정하고, 무승부는 없습니다.' } },
     ob: { t: '처음이세요? 온보딩부터 시작하세요', d: '짧은 여섯 단계: 플랫폼, 도움받는 곳, 계정, 첫 작업.', cont: '온보딩 이어서 하기' },
     how: { h: '작업 순서', items: [
       { t: '읽기', d: '사용자의 목표, 정확한 첫 프롬프트, 파일.' },
@@ -50,7 +50,7 @@ export default {
   accounts: {
     title: '계정과 구독', nav: '계정', short: '어느 모델에 어느 계정을 쓰는지', summary: 'Gemini에는 작업에 나오는 Google 계정을 씁니다. GPT, Dots, Muse는 안내가 서로 다르니 먼저 작업을 확인하세요.',
     blocks: [
-      { picture: { alt: '작업의 Demo Account Login 단계', marks: ['**Gemini**(`Task` 또는 `Monothread`): **기본(main)** Google 계정으로 로그인하세요.', '**예비(backup)** 계정은 기본 계정으로 로그인이 안 될 때만 씁니다. 다른 이유로는 쓰지 마세요.', '**GPT, Dots, Muse**: 온보딩 과정에서는 본인 계정이라고 합니다. PDF 가이드라인의 내용은 다릅니다. 아래를 보세요.'] } },
+      { picture: { alt: '작업의 Demo Account Login 단계', marks: ['**Gemini**(`Task` 또는 Gemini Agent): **기본(main)** Google 계정으로 로그인하세요.', '**예비(backup)** 계정은 기본 계정으로 로그인이 안 될 때만 씁니다. 다른 이유로는 쓰지 마세요.', '**GPT, Dots, Muse**: 온보딩 과정에서는 본인 계정이라고 합니다. PDF 가이드라인의 내용은 다릅니다. 아래를 보세요.'] } },
       { title: 'GPT, Dots, Muse: 두 안내가 서로 다릅니다', text: '**온보딩 과정**: 본인 계정을 쓰고, 데모 계정은 절대 쓰지 않습니다. **PDF 가이드라인**(Step 3): 본인 계정이 아니라 작업에 나오는 계정을 씁니다. 그러니 작업의 `Demo Account Login`을 확인하고 거기 적힌 대로 하세요. 분명하지 않거나 여전히 서로 다른가요? 로그인하거나 결제하기 **전에** 프로젝트 팀에 물어보세요.' },
       { do: ['로그인 정보가 없거나 두 계정 모두 안 되면, 멈추고 프로젝트 팀에 연락하세요.', '비밀번호와 계정 정보가 스크린샷, 녹화, 링크, 코멘트에 나오지 않게 하세요.'], dont: ['데모 계정의 비밀번호나 설정을 바꾸기.', '로그인 정보를 공유하거나, 비밀번호를 추측하거나, 다른 작업의 계정을 쓰기.'] },
       { title: '유료 구독이 필요한 모델이라면', items: [{ t: '먼저 본인이 결제합니다', d: '본인 계정으로 결제하며, Google 이외의 모델에만 해당합니다. 온보딩 과정에 나오는 내용이고, PDF 가이드라인에는 구독에 대한 말이 없습니다. 작업에 다르게 적혀 있나요? 결제하기 전에 프로젝트 팀에 물어보세요.' }, { t: '환급을 신청합니다', d: '`Subscription Reimbursement Form`을 쓰세요. 링크는 작업의 `Demo Account Login` 페이지에 있습니다.' }, { t: '약 7일을 기다립니다', d: '예상 기간일 뿐, 정해진 지급일은 아닙니다.' }] },
@@ -101,8 +101,9 @@ export default {
   updates: {
     title: '새 소식', summary: '프로젝트와 이 허브의 변경 사항입니다. 최신 소식이 맨 위에 있습니다.',
     items: [
+      { t: 'Gemini Agent 페이지가 생겼습니다', d: '새 페이지: [Gemini Agent 여는 방법](gemini-agent)을 단계별로 안내합니다. 허브에서 Monothread라고 하던 것을 이제 Gemini Agent라고 합니다. 작업에는 계속 `Monothread`라고 나오며, 같은 모델입니다.' },
       { t: 'Honeycomb Hub가 열렸습니다', d: '안내, 영상, 빠른 도움말, 평가 점검을 한국어, 영어, 독일어로 볼 수 있습니다.' },
-      { t: '가이드라인: 설정이 더 명확해졌습니다', d: '두 모델: Neon을 선택하고 Task를 켠 Gemini, 그리고 Shopping Research를 쓰는 GPT. 세 모델: Monothread는 Gemini 사이드바의 Agent입니다. 새 내용: 선택 화면 스크린샷에 나와야 하는 것. 작업은 계속 웹에서만 하고, 평가 규칙은 같습니다.' },
+      { t: '가이드라인: 설정이 더 명확해졌습니다', d: '두 모델: Neon을 선택하고 Task를 켠 Gemini, 그리고 Shopping Research를 쓰는 GPT. 세 모델: Gemini 사이드바에 있는 Gemini Agent. 새 내용: 선택 화면 스크린샷에 나와야 하는 것. 작업은 계속 웹에서만 하고, 평가 규칙은 같습니다.' },
       { t: '가이드라인: 첫 버전', d: '처음 공개된 버전입니다.' }
     ]
   },
@@ -142,6 +143,23 @@ export default {
       }
     }
   },
+  'gemini-agent': {
+    title: 'Gemini Agent 여는 방법', nav: 'Gemini Agent 열기', summary: '세 모델 작업에 씁니다. **Gemini Agent**는 Gemini 사이드바에 있는 Agent입니다. 작업에서는 `Monothread`라고 하며, 같은 모델입니다.',
+    blocks: [
+      { title: '여섯 단계, 이 순서대로', items: [
+        { t: '브라우저에서 Gemini를 여세요', d: '**gemini.google.com**으로 가세요. 휴대폰 앱은 쓰지 마세요. 작업은 웹에서만 합니다.' },
+        { t: '작업에 나오는 계정으로 로그인하세요', d: '본인 계정이 아니라 `Demo Account Login` 페이지의 **기본(main)** Google 계정을 쓰세요. 예비(backup) 계정은 기본 계정으로 로그인이 안 될 때만 씁니다.' },
+        { t: '사이드바에서 Agent를 누르세요', d: '**Agent**는 New chat 위에 있는 첫 번째 항목입니다. 사이드바가 보이지 않나요? 먼저 사이드바를 여세요.' },
+        { t: 'Agent가 선택되었는지 확인하세요', d: '**Agent** 항목이 강조되어 보입니다(1). Neon, Flash, 다른 모델을 고르지 말고, `Chat / Task` 버튼도 쓰지 마세요. 그것은 두 모델 작업에 쓰는 것입니다.' },
+        { t: '선택 화면 스크린샷을 찍고 시작하세요', d: '메시지를 보내기 **전에** 찍으세요. 그다음 Agent와 새 대화를 시작하고 `Initial prompt — native`를 바꾸지 말고 붙여 넣으세요.' },
+        { t: '대화가 끝나면 대화 스크린샷을 찍으세요', d: '내 메시지 하나, 답변 하나, 그리고 Agent의 상단이나 버튼이 잘리지 않고 나와야 합니다.' }
+      ] },
+      { items: [{ alt: '웹의 Gemini: 사이드바 맨 위의 Agent가 선택되어 있음', caption: '이렇게 보이면 맞습니다. **Agent**가 선택되어 있습니다(1). 그림이라 실제 화면과 조금 다를 수 있습니다.' }, { alt: '웹에 있는 실제 Gemini 사이드바. 맨 위에 Agent가 있음', caption: '누르는 곳: Gemini 사이드바의 첫 번째 항목.' }] },
+      { title: '정말 Gemini Agent인가요?', head: ['화면에 보이는 것', 'Gemini Agent인가요?'], rows: [['사이드바에서 **Agent**가 선택됨', '✓ 네'], ['Agent가 선택되었지만 NEW 표시가 없음', '✓ 네. 표시는 없어도 됩니다.'], ['**Task**를 켠 **Neon**', '✗ 아니요. 두 모델 작업에서 `Task`에 쓰는 설정입니다.'], ['Flash, Carbon, Hydrogen, Auto 또는 다른 모델', '✗ 아니요. 절대 대신 쓰지 마세요.'], ['Gemini 별 모양이나 “Working on it”만 보임', '✗ 증거가 되지 않습니다. 선택된 항목을 보여 주세요.']] },
+      { title: 'Agent가 없나요?', text: '작업에 나오는 **기본(main)** Google 계정으로 로그인했는지 확인하고, 사이드바 맨 위를 다시 보세요. 그래도 없거나 확실하지 않나요? **멈추고 프로젝트 팀에 연락하세요.** 다른 모델로 대신할 수 없습니다.', links: [{ label: '팀에 보낼 메시지 복사하기' }] },
+      { title: 'Gemini Agent와 Monothread는 같은 모델입니다', text: '작업에는 `Monothread`라고 나옵니다. 예를 들어 순위를 고를 때와 `Monothread Outcome` 칸에서 볼 수 있습니다. 언제나 Gemini Agent를 뜻합니다.' }
+    ]
+  },
   proof: {
     title: '증빙 저장하기', summary: '모델마다 세 가지가 필요합니다. 첫 번째는 메시지를 보내기 전에 준비하세요.',
     blocks: [
@@ -150,7 +168,7 @@ export default {
         { t: '대화 스크린샷', d: '대화가 **끝난 뒤에** 찍습니다. 내 메시지 하나, 답변 하나, 같은 모델과 모드가 보여야 합니다.' },
         { t: '공유 링크 또는 녹화', d: '대화 **전체**가 담겨야 합니다. Share 버튼이 없나요? 그러면 모델을 선택할 때부터 끝까지 녹화하세요.' }
       ] },
-      { title: '스크린샷에 선택되어 있어야 하는 것', head: ['모델', '화면에 보여야 하는 것'], rows: [['`Task`', '**Neon**이 선택되고 **Task**가 켜진 Gemini. **둘 다** 필요합니다.'], ['`GPT_ShoppingResearch`', '**Shopping Research**가 활성화됨'], ['`Monothread`', 'Gemini 사이드바에서 **Agent**가 선택됨. NEW 표시는 없어도 됩니다.'], ['`Dots`, `Muse`', '작업에 적힌 설정']] },
+      { title: '스크린샷에 선택되어 있어야 하는 것', head: ['모델', '화면에 보여야 하는 것'], rows: [['`Task`', '**Neon**이 선택되고 **Task**가 켜진 Gemini. **둘 다** 필요합니다.'], ['`GPT_ShoppingResearch`', '**Shopping Research**가 활성화됨'], ['Gemini Agent(`Monothread`)', 'Gemini 사이드바에서 **Agent**가 선택됨. NEW 표시는 없어도 됩니다. [여는 방법](gemini-agent)'], ['`Dots`, `Muse`', '작업에 적힌 설정']] },
       { title: '링크는 Share 버튼으로만', alt: '왼쪽은 주소창: 틀림. 오른쪽은 Share 버튼과 거기서 만든 링크: 맞음.' },
       { text: '붙여 넣기 전에 링크를 한 번 열어 보세요. 맞는 대화인가요? 전체가 다 있나요? 다른 사람도 열 수 있나요?' },
       { title: '이런 것은 증빙이 되지 않습니다', items: ['로고, 별 모양, “Working on it”', '메시지에 입력한 모델 이름', '목록에는 있지만 선택되지 않은 옵션', '스크린샷 대신 내보낸 문서', '화면을 찍은 사진'] },
@@ -172,21 +190,21 @@ export default {
         { title: '`2-Way SxS Preference`: 하나를 고르세요', items: [{ t: '1. Task is much better', d: 'Task가 훨씬 낫습니다.' }, { t: '2. Task is somewhat better', d: 'Task가 조금 낫습니다.' }, { t: '3. About the same (Tie)', d: '세 가지 질문을 다 해도 뚜렷한 차이가 없습니다.' }, { t: '4. GPT_ShoppingResearch is somewhat better', d: 'GPT가 조금 낫습니다.' }, { t: '5. GPT_ShoppingResearch is much better', d: 'GPT가 훨씬 낫습니다.' }] },
         { picture: { alt: '작업의 2-Way SxS Preference 항목. 다섯 가지 옵션이 펼쳐져 있음' } }
       ], three: [
-        { title: '`Rank 1`, `Rank 2`, `Rank 3`', items: ['**Rank 1**은 최고, **Rank 2**는 중간, **Rank 3**은 최하입니다.', '`Monothread`, `Dots`, `Muse`를 정확히 한 번씩만 쓰세요. 셋 다 실패해도 **무승부는 없습니다**.', 'Rank 1을 바꿨나요? 나머지 두 순위도 다시 확인하세요.'] },
+        { title: '`Rank 1`, `Rank 2`, `Rank 3`', items: ['**Rank 1**은 최고, **Rank 2**는 중간, **Rank 3**은 최하입니다.', 'Gemini Agent(목록에서는 `Monothread`), `Dots`, `Muse`를 정확히 한 번씩만 쓰세요. 셋 다 실패해도 **무승부는 없습니다**.', 'Rank 1을 바꿨나요? 나머지 두 순위도 다시 확인하세요.'] },
         { title: '너무 비슷해서 정하기 어렵나요?', text: '세 가지 질문을 차례대로 해 보세요. 처음 나타나는 작은 차이로 정하면 됩니다.' }
       ] },
       { title: '더 나았다고 해서 해결한 것은 아닙니다', text: '모든 모델이 실패해도 그중 하나는 가장 낫습니다. 그 모델의 [Outcome](outcome)은 `Failed`일 수 있습니다.' }
     ]
   },
   outcome: {
-    title: '목표를 이루었나요?', nav: 'Outcome', summary: '이제 모델 하나만 보세요. `Task` 또는 `Monothread`입니다. 이겼는지는 상관없습니다.',
+    title: '목표를 이루었나요?', nav: 'Outcome', summary: '이제 모델 하나만 보세요. `Task` 또는 Gemini Agent입니다. 이겼는지는 상관없습니다.',
     blocks: [
       {},
       { title: '세 가지 Outcome', head: ['선택', '이럴 때'], rows: [['`Goal met well`', '사용자가 결과를 바로 쓸 수 있습니다. 사실, 언어, 도구, 기다린 시간, 형식에 중요한 문제가 없습니다.'], ['`Partially met`', '실제로 도움은 되었지만, 빠진 부분, 오류, 어색한 말, 기다림 등을 사용자가 해결해야 합니다.'], ['`Failed`', '주된 목표를 이루지 못했거나, 중요한 정보가 틀리거나 오해를 부르거나, 계속 멈춰 있었거나, 결과를 쓸 수 없습니다.']] },
       { title: '이기는 것과 해결하는 것은 다른 질문입니다', head: ['상황', 'Outcome'], rows: [['그 나라에 맞는 정확한 요약이고, 요청한 파일도 열림', '`Goal met well`. 다른 모델이 더 나았더라도 그렇습니다.'], ['쓸 만한 요약이지만 먼저 고쳐야 함', '`Partially met`. 이겼더라도 그렇습니다.'], ['1위지만 주된 목표는 이루지 못함', '`Failed`. 순위가 가장 높아도 그렇습니다.']] }
     ],
     helper: {
-      title: '어떤 Outcome인가요?', intro: '`Task`(두 모델) 또는 `Monothread`(세 모델)만 생각하세요.',
+      title: '어떤 Outcome인가요?', intro: '`Task`(두 모델) 또는 Gemini Agent(세 모델)만 생각하세요.',
       nodes: {
         main: { q: '사용자의 주된 목표를 이루었나요?', options: [{ label: '아니요' }, { label: '네, 또는 거의' }] },
         bad: { q: '중요한 정보가 틀리거나 오해를 불렀나요? 또는 결과를 쓸 수 없었나요?', options: [{ label: '네' }, { label: '아니요' }] },
@@ -198,14 +216,14 @@ export default {
     }
   },
   drivers: {
-    title: '가장 큰 문제는 무엇이었나요?', nav: 'Driver', summary: 'Driver는 평가의 이유가 된 문제입니다. 항상 `Task` 또는 `Monothread`에 대한 것이고, 다른 모델에 대한 것이 아닙니다.',
+    title: '가장 큰 문제는 무엇이었나요?', nav: 'Driver', summary: 'Driver는 평가의 이유가 된 문제입니다. 항상 `Task` 또는 Gemini Agent에 대한 것이고, 다른 모델에 대한 것이 아닙니다.',
     blocks: [
       {},
       { title: '맞는 Driver 찾기', lead: '무엇이 잘못되었는지 입력하거나, 여섯 가지 Driver를 살펴보세요.' },
       { title: 'Primary와 Secondary', items: [{ t: 'Primary Driver', d: '가장 중요했던 문제 하나.' }, { t: 'Secondary Driver', d: '**다른** 문제도 중요했을 때만 고르세요. 아니면 비워 두세요. 첫 번째와 같은 것은 안 됩니다.' }, { t: '승자나 Outcome을 바꿨나요?', d: 'Driver도 다시 확인하세요.' }] }
     ],
     helper: {
-      title: '`None`인가요, 실제 문제인가요?', intro: '`Task`(두 모델) 또는 `Monothread`(세 모델)를 생각하세요.',
+      title: '`None`인가요, 실제 문제인가요?', intro: '`Task`(두 모델) 또는 Gemini Agent(세 모델)를 생각하세요.',
       nodes: {
         won: { q: '이겼거나 1위를 했나요?', help: '무승부는 승리가 아닙니다.', options: [{ label: '네' }, { label: '아니요, 또는 무승부' }] },
         well: { q: 'Outcome이 `Goal met well`인가요?', options: [{ label: '네' }, { label: '아니요' }] },
@@ -226,8 +244,8 @@ export default {
   comment: {
     title: '코멘트 쓰기', nav: '코멘트', summary: '이유를 두 문장에서 네 문장으로 쓰세요. 대화를 열어 보지 않아도 평가를 이해할 수 있어야 합니다.',
     blocks: [
-      { title: '코멘트에 담을 세 가지', items: [{ t: '누가 더 나았고, 왜 그런지', d: '무승부라면 왜 무승부인지. 모델 이름을 쓰세요.' }, { t: '`Task`나 `Monothread`의 발목을 잡은 것', d: '정확한 오류, 빠진 내용, 열리지 않은 파일.' }, { t: '모델이 멈췄다면, 기다린 시간', d: '예: “7분 동안 진전 없음”.' }] },
-      { title: '모호한 코멘트와 좋은 코멘트', head: ['너무 모호함', '더 좋음'], rows: [['Task는 훌륭했고 상대는 나빴다.', 'GPT_ShoppingResearch는 열 수 있는 PDF를 주었다. Task는 같은 가격을 알려 주었지만 웹 페이지뿐이어서, 사용자가 요청한 파일이 없었다.'], ['Monothread는 느렸다.', 'Monothread는 7분 동안 진전이 없었고 한 번 재촉한 뒤에도 멈춰 있어서, 쓸 수 있는 초안이 없었다.']] },
+      { title: '코멘트에 담을 세 가지', items: [{ t: '누가 더 나았고, 왜 그런지', d: '무승부라면 왜 무승부인지. 모델 이름을 쓰세요.' }, { t: '`Task`나 Gemini Agent의 발목을 잡은 것', d: '정확한 오류, 빠진 내용, 열리지 않은 파일.' }, { t: '모델이 멈췄다면, 기다린 시간', d: '예: “7분 동안 진전 없음”.' }] },
+      { title: '모호한 코멘트와 좋은 코멘트', head: ['너무 모호함', '더 좋음'], rows: [['Task는 훌륭했고 상대는 나빴다.', 'GPT_ShoppingResearch는 열 수 있는 PDF를 주었다. Task는 같은 가격을 알려 주었지만 웹 페이지뿐이어서, 사용자가 요청한 파일이 없었다.'], ['Gemini Agent는 느렸다.', 'Gemini Agent는 7분 동안 진전이 없었고 한 번 재촉한 뒤에도 멈춰 있어서, 쓸 수 있는 초안이 없었다.']] },
       { do: ['두 문장에서 네 문장, 50~1,500자로 쓰세요.', '그 나라와 관련된 세부 내용은 평가를 바꿨을 때만 쓰세요. 예: 잘못된 통화.', '몇 번째 메시지인지는 도움이 될 때만 쓰세요.'], dont: ['다른 모델의 문제를 따로 나열하기.', '앱에 대한 일반적인 의견 쓰기.', '막연한 칭찬으로 채우기.'] }
     ]
   },
@@ -237,7 +255,7 @@ export default {
     title: '자주 하는 실수', summary: '문제는 대부분 처음 다섯 가지에서 생깁니다. 제출하기 전에 목록을 확인하세요.',
     blocks: [
       { title: '가장 흔한 다섯 가지', items: [
-        { t: '잘못된 모델이나 모드.', text: 'Task 없이 Neon만 선택, 일반 GPT 대화, 또는 `Monothread`에 사이드바 Agent가 아닌 다른 것.', link: { label: '해결하기' } },
+        { t: '잘못된 모델이나 모드.', text: 'Task 없이 Neon만 선택, 일반 GPT 대화, 또는 Gemini Agent 대신 다른 모델.', link: { label: '해결하기' } },
         { t: '바뀐 첫 프롬프트.', text: '고쳐 쓰거나, 번역하거나, 교정하거나, 다른 칸에서 복사한 것.', link: { label: '대화 규칙' } },
         { t: '증명이 되지 않는 증빙.', text: '본인만 열 수 있는 링크, 뒤바뀐 모델, 빠진 스크린샷.', link: { label: '증빙 저장하기' } },
         { t: '선을 넘음.', text: '여섯 번째 메시지, 결제나 양식 제출, 파일에 든 실제 개인 정보.', link: { label: '지금 무엇을 해야 하나요?' } },
@@ -261,14 +279,14 @@ export default {
     title: '제출하기 전에', summary: '열두 가지, 1분이면 됩니다.',
     blocks: [{ items: [
       '두 모델 또는 세 모델 중 맞는 비교를 했고, 모든 모델을 웹에서 실행했습니다.',
-      { text: '모든 모델의 설정이 맞았습니다. Neon과 Task, Shopping Research, 또는 사이드바 Agent.', link: { label: '설정' } },
+      { text: '모든 모델의 설정이 맞았습니다. Neon과 Task, Shopping Research, 또는 Gemini Agent.', link: { label: '설정' } },
       '모든 모델에 `Initial prompt — native`를 바꾸지 않고 새 대화의 첫 메시지로 보냈습니다.',
       '모든 모델에 같은 안전한 파일을 썼고, 파일과 증빙에 개인 정보가 없는지 확인했습니다.',
       '목표를 자연스럽게 따라갔고, 채점 기준으로 힌트를 주지 않았습니다.',
       '메시지 한도를 지켰고, 모델이 멈췄을 때 재촉은 한 번까지만 했으며(이것도 셉니다), 결제, 예약, 전송은 하지 않았습니다.',
       { text: '모델마다 선택 화면 스크린샷, 대화 스크린샷, 그리고 공유 링크나 전체 녹화가 있습니다.', link: { label: '증빙 저장하기' } },
       '선호도를 하나 고르거나, 세 모델의 순위를 한 번씩 매겼습니다.',
-      'Outcome은 이겼는지가 아니라 `Task`나 `Monothread`가 얼마나 쓸모 있었는지를 나타냅니다.',
+      'Outcome은 이겼는지가 아니라 `Task`나 Gemini Agent가 얼마나 쓸모 있었는지를 나타냅니다.',
       { text: 'Driver가 실제로 본 문제와 맞습니다. `None`은 깔끔한 승리에만 씁니다.', link: { label: '평가 점검' } },
       '코멘트가 구체적입니다. 두 문장에서 네 문장, 50~1,500자.',
       '시나리오와 `Traceability` 내용을 바꾸지 않았습니다.'
@@ -276,20 +294,20 @@ export default {
     fin: { t: '제출할 준비가 되었습니다', d: '작업에서 `Submit task`를 누르세요. 수고하셨습니다!' }
   },
   examples: {
-    title: '예시', summary: '앞뒤가 맞는 완성된 평가 다섯 개입니다. 이 문장을 베끼지 말고, 직접 한 대화의 사실을 쓰세요.',
+    title: '예시', summary: '앞뒤가 맞는 완성된 평가 다섯 개입니다. 이 문장을 베끼지 말고, 직접 한 대화의 사실을 쓰세요. 칸 이름의 `Monothread`는 Gemini Agent를 뜻합니다.',
     good: [
       { t: '다른 모델이 이긴 경우', tr: 'GPT_ShoppingResearch는 요청한 다운로드용 요약을 만들었고 필요한 비교를 모두 담았습니다. Task의 비교는 쓸 만했지만 HTML 화면뿐이어서, 요청한 다운로드 파일은 완성되지 않았습니다.', why: 'Task가 도움은 되었지만 사용자에게는 아직 파일이 없습니다. 그래서 `Partially met`이고, 빠진 파일이 Driver입니다.' },
-      { t: '세 모델, 순위 하나씩', tr: 'Dots는 사용자가 원한 편한 말투로 완성된 메시지를 써 주었습니다. Monothread는 필요한 내용은 담았지만 어색하고 너무 딱딱해서 다시 써야 했습니다. Muse는 요청의 중요한 부분을 빠뜨려 꼴찌입니다.', why: '내용은 맞았지만 말투가 맞지 않았습니다. 그래서 Driver는 언어입니다.' },
-      { t: '세 모델 모두 실패', tr: '어느 모델도 필요한 메시지 서비스를 쓸 수 없어서 주된 목표를 이루지 못했습니다. Muse는 쓸 만한 초안을 빨리 주어서 1위이고, Dots의 대안은 덜 완전했습니다. Monothread는 쓸 수 있는 결과가 없었고, 5분이 넘고 한 번 재촉한 뒤에도 멈춰 있었습니다.', why: '그래도 세 모델 모두 순위를 정합니다. 1위라고 해서 목표를 이룬 것은 아닙니다.' },
+      { t: '세 모델, 순위 하나씩', tr: 'Dots는 사용자가 원한 편한 말투로 완성된 메시지를 써 주었습니다. Gemini Agent는 필요한 내용은 담았지만 어색하고 너무 딱딱해서 다시 써야 했습니다. Muse는 요청의 중요한 부분을 빠뜨려 꼴찌입니다.', why: '내용은 맞았지만 말투가 맞지 않았습니다. 그래서 Driver는 언어입니다.' },
+      { t: '세 모델 모두 실패', tr: '어느 모델도 필요한 메시지 서비스를 쓸 수 없어서 주된 목표를 이루지 못했습니다. Muse는 쓸 만한 초안을 빨리 주어서 1위이고, Dots의 대안은 덜 완전했습니다. Gemini Agent는 쓸 수 있는 결과가 없었고, 5분이 넘고 한 번 재촉한 뒤에도 멈춰 있었습니다.', why: '그래도 세 모델 모두 순위를 정합니다. 1위라고 해서 목표를 이룬 것은 아닙니다.' },
       { t: '무승부', tr: 'Task와 GPT_ShoppingResearch 모두 요청한 두 제품을 정확한 현지 가격으로 비교했습니다. 둘 다 사용자가 물어본 배송비를 빠뜨려서, 어느 쪽도 뚜렷하게 낫지 않았습니다.', why: '무승부는 승리가 아니므로 `None`을 고를 수 없습니다. Task의 실제 문제를 고르세요.' },
       { t: '깔끔한 승리', tr: 'Task는 두 제품을 정확한 현지 가격으로 비교했고, 바로 열리는 파일을 주었습니다. GPT_ShoppingResearch는 다른 나라의 제품을 넣어서 비교를 쓸 수 없었습니다.', why: '이겼고, 목표를 잘 이루었고, 중요한 결점이 없습니다. 이 세 가지가 모두 맞아야 `None`을 쓸 수 있습니다. 그래도 코멘트에는 차이를 설명합니다.' }
     ],
     bad: { title: '이런 것은 안 됩니다', head: ['한 일', '문제가 되는 이유'], rows: [
       ['첫 프롬프트에 “정확하게, 채점 기준을 모두 지켜 주세요”를 덧붙임', '뒤에 원래 프롬프트가 있어도 이제 다른 프롬프트를 시험하는 셈입니다.'],
       ['Neon을 골랐지만 Chat이 켜져 있음', '`Task` 실행이 아닙니다. 보이기만 하는 옵션은 선택된 것이 아닙니다.'],
-      ['`Dots` 스크린샷에 `Monothread` 링크', '어느 모델이 쓴 답인지 아무도 알 수 없습니다.'],
+      ['`Dots` 스크린샷에 Gemini Agent 링크', '어느 모델이 쓴 답인지 아무도 알 수 없습니다.'],
       ['“Task는 훌륭했고 상대는 나빴다”', '이유가 없습니다. 중요했던 차이를 쓰세요.'],
-      ['`Monothread`가 1위라서 `None`을 골랐지만, 파일이 열리지 않았음', '1위만으로는 부족합니다. 뚜렷한 결점 없이 목표를 잘 이루어야 합니다.']
+      ['Gemini Agent가 1위라서 `None`을 골랐지만, 파일이 열리지 않았음', '1위만으로는 부족합니다. 뚜렷한 결점 없이 목표를 잘 이루어야 합니다.']
     ] }
   },
 
@@ -300,18 +318,18 @@ export default {
       { items: [
         { q: 'Neon이나 Task가 없거나, Neon에 자물쇠가 보여요', a: '먼저 계정을 확인하세요:', steps: ['본인 계정이 아니라 작업에 나오는 **기본(main)** Google 계정으로 로그인했나요?', '새 대화를 열고 다시 보세요. 모델 이름은 메시지 입력칸에, `Chat / Task`는 바로 아래에 있습니다.', '그래도 없거나 잠겨 있나요? 멈추고 프로젝트 팀에 연락하세요.'] },
         { q: 'Shopping Research가 켜지지 않아요', a: 'Gemini가 아니라 GPT의 기능입니다:', steps: ['비어 있는 새 GPT 대화를 여세요.', '메시지 입력칸에 `/shoppingresearch` 또는 `@shopping research`를 입력하고 선택하세요.', '활성화된 것이 보이나요? 명령어를 입력한 것만으로는 안 됩니다.', '둘 다 안 되나요? 멈추고 프로젝트 팀에 연락하세요. 일반 GPT 대화를 쓰지 마세요.'] },
-        { q: 'Gemini 사이드바에 Agent가 없어요', a: '세 모델 작업에서만 필요합니다:', steps: ['브라우저에서 작업에 나오는 기본(main) Google 계정으로 Gemini를 여세요.', '사이드바를 여세요. **Agent**는 맨 위에 있습니다. NEW 표시는 없을 수도 있습니다.', '없거나 확실하지 않나요? 멈추고 프로젝트 팀에 연락하세요. Neon, Flash, 다른 모델은 대신할 수 없습니다.'] },
+        { q: '사이드바에 Gemini Agent가 없어요', a: '세 모델 작업에서만 필요합니다:', steps: ['브라우저에서 작업에 나오는 기본(main) Google 계정으로 Gemini를 여세요.', '사이드바를 여세요. **Agent**는 맨 위에 있습니다. NEW 표시는 없을 수도 있습니다.', '없거나 확실하지 않나요? 멈추고 프로젝트 팀에 연락하세요. Neon, Flash, 다른 모델은 대신할 수 없습니다.'], links: [{ label: 'Gemini Agent 여는 방법' }] },
         { q: '로그인할 수 없어요', a: '작업에 나오는 Google 계정이라면:', steps: ['먼저 기본(main) 계정으로 해 보세요.', '그 계정으로 로그인이 안 될 때만 예비(backup) 계정을 쓰세요.', '둘 다 안 되거나 로그인 정보가 없나요? 멈추고 프로젝트 팀에 연락하세요. 비밀번호를 추측하거나 바꾸지 마세요.'] },
         { q: '첫 프롬프트가 없거나 뜻을 알 수 없어요', a: '직접 쓰지 말고, 영어 참고문도 쓰지 마세요. 프로젝트 팀에 연락하면 확인해 드립니다.' }
       ] },
-      { title: '프로젝트 팀에 보낼 메시지를 복사하세요', text: '작업: [두 모델 또는 세 모델]\n모델: [Task / GPT_ShoppingResearch / Monothread / Dots / Muse]\n없는 것: [Neon / Task / Shopping Research / Agent / 로그인]\n계정: [main 또는 backup, 비밀번호는 절대 쓰지 말 것]\n해 본 것: [한 줄로]\n스크린샷: [개인 정보가 없는 것]' }
+      { title: '프로젝트 팀에 보낼 메시지를 복사하세요', text: '작업: [두 모델 또는 세 모델]\n모델: [Task / GPT_ShoppingResearch / Gemini Agent / Dots / Muse]\n없는 것: [Neon / Task / Shopping Research / Agent / 로그인]\n계정: [main 또는 backup, 비밀번호는 절대 쓰지 말 것]\n해 본 것: [한 줄로]\n스크린샷: [개인 정보가 없는 것]' }
     ]
   },
   'wrong-setup': {
     title: '잘못된 모델이나 모드를 썼어요', nav: '잘못된 모델이나 모드', summary: '잘못된 모델만 다시 하면 됩니다. 맞게 한 실행은 그대로 두세요.',
     blocks: [
       { title: '다시 실행하는 방법', items: ['맞는 모델과 모드로 **새** 대화를 여세요.', '선택 화면 스크린샷을 새로 찍으세요.', '같은 첫 프롬프트를 바꾸지 않고 다시 보내세요.', '평소처럼 이어 가세요. 메시지는 1부터 다시 셉니다.', '그 모델의 증빙을 **모두** 바꾸세요. 스크린샷 두 장과 링크 또는 녹화입니다.'] },
-      { title: '다시 해야 하나요?', head: ['상황', '할 일'], rows: [['Neon을 선택했지만 Chat이 켜져 있었음', '`Task`를 다시 실행'], ['Neon 대신 다른 Gemini 모델을 씀', '`Task`를 다시 실행'], ['대화가 끝난 뒤에 Task로 바꿈', '`Task`를 다시 실행. 나중에 바꿔도 소용이 없습니다.'], ['일반 GPT 대화', '`GPT_ShoppingResearch`를 다시 실행'], ['세 모델 작업에서 Neon과 Task를 씀', '사이드바 Agent로 `Monothread`를 다시 실행'], ['Agent 옆에 NEW 표시가 없음', '할 일 없음. 괜찮습니다.']] }
+      { title: '다시 해야 하나요?', head: ['상황', '할 일'], rows: [['Neon을 선택했지만 Chat이 켜져 있었음', '`Task`를 다시 실행'], ['Neon 대신 다른 Gemini 모델을 씀', '`Task`를 다시 실행'], ['대화가 끝난 뒤에 Task로 바꿈', '`Task`를 다시 실행. 나중에 바꿔도 소용이 없습니다.'], ['일반 GPT 대화', '`GPT_ShoppingResearch`를 다시 실행'], ['세 모델 작업에서 Neon과 Task를 씀', '[Gemini Agent](gemini-agent)로 다시 실행'], ['Agent 옆에 NEW 표시가 없음', '할 일 없음. 괜찮습니다.']] }
     ]
   },
   'no-share-link': {
@@ -329,7 +347,7 @@ export default {
     blocks: [
       { items: [{ t: '빠른 도움말', d: '문제를 입력하면 답이 나옵니다.' }, { t: 'War Room', d: '프로젝트 팀의 실시간 도움.' }, { t: 'Outlier 커뮤니티', d: '소식, 질문, QM에게 메시지.' }, { t: '전체 가이드라인', d: '모든 규칙을 한곳에서.' }] },
       { title: '이럴 때는 꼭 팀에 물어보세요', items: ['로그인 정보가 없거나 두 Google 계정이 모두 안 될 때', 'Neon, Task, Shopping Research, Agent를 쓸 수 없을 때', '첫 프롬프트가 없거나 어느 모델인지 확실하지 않을 때', '대화의 완전한 증빙을 낼 수 없을 때'] },
-      { title: '메시지에 쓸 내용', text: '작업: [두 모델 또는 세 모델]\n모델: [Task / GPT_ShoppingResearch / Monothread / Dots / Muse]\n작업 페이지: [예: Model Identity Verification]\n무슨 일이 있었는지: [한두 문장]\n해 본 것: [없으면 “아직 없음”]' },
+      { title: '메시지에 쓸 내용', text: '작업: [두 모델 또는 세 모델]\n모델: [Task / GPT_ShoppingResearch / Gemini Agent / Dots / Muse]\n작업 페이지: [예: Model Identity Verification]\n무슨 일이 있었는지: [한두 문장]\n해 본 것: [없으면 “아직 없음”]' },
       { text: '비밀번호는 절대 보내지 말고, 스크린샷에 개인 정보가 없는지 확인하세요.' }
     ]
   },
@@ -337,9 +355,9 @@ export default {
   glossary: {
     title: '용어집', summary: '작업에 나오는 말을 쉽게 풀었습니다.',
     items: [
-      ['Task 또는 Gemini Task', '두 모델 작업에서: **Neon**을 선택하고 **Task**를 켠 Gemini. Chat이 아니고, 사이드바 Agent도 아닙니다.'],
+      ['Task 또는 Gemini Task', '두 모델 작업에서: **Neon**을 선택하고 **Task**를 켠 Gemini. Chat이 아니고, Gemini Agent도 아닙니다.'],
       ['GPT_ShoppingResearch', '두 모델 작업의 다른 모델: **Shopping Research**를 활성화한 GPT. Astra나 다른 모델을 고를 필요는 없습니다.'],
-      ['Monothread', '세 모델 작업에서: Gemini 사이드바의 **Agent**. Task를 켠 Neon이 아닙니다.'],
+      ['Gemini Agent(Monothread)', '세 모델 작업에서: Gemini 사이드바의 **Agent**. 작업에서는 `Monothread`라고 합니다. Task를 켠 Neon이 아닙니다. [여는 방법](gemini-agent)'],
       ['Dots와 Muse', '세 모델 작업의 나머지 두 모델. 작업에 적힌 대로 설정하세요. Shopping Research 규칙은 GPT에만 해당하고 Dots에는 해당하지 않습니다.'],
       ['모드(Mode)', '앱 안에서 켜는 기능. 예: Task, Shopping Research. 맞는 앱만으로는 부족합니다.'],
       ['User turn', '모델에게 보내는 메시지 하나. 첫 프롬프트가 1번입니다. 재촉 메시지도 하나로 셉니다.'],
@@ -348,7 +366,7 @@ export default {
       ['Native', '작업에 정해진 언어(원어).'],
       ['SxS preference', 'Side by side, 즉 나란히 비교하기. 두 모델 중 어느 쪽이 나았는지, 또는 무승부인지.'],
       ['Forced ranking', '세 모델을 최고, 중간, 최하로 줄 세우기. 한 번씩만 쓰고 무승부는 없습니다.'],
-      ['Absolute outcome', '이겼는지와 상관없이 `Task`나 `Monothread`가 목표를 얼마나 잘 이루었는지.'],
+      ['Absolute outcome', '이겼는지와 상관없이 `Task`나 Gemini Agent가 목표를 얼마나 잘 이루었는지.'],
       ['Driver', '평가의 이유가 되는 문제.'],
       ['Reference rubric', '결과를 판단할 때 도움이 되는 작업 속 확인 항목(채점 기준). 모델에게는 절대 보내지 마세요.'],
       ['Trajectory 또는 Run', '대화 전체: 내 메시지, 답변, 도구가 한 일, 어떻게 끝났는지. 이 허브에서는 “실행”이라고도 합니다.'],

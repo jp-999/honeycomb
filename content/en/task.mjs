@@ -8,7 +8,7 @@ export default {
     setup: {
       name: 'Gemini Neon + TASK / GPT Shopping Research', short: 'Set up', title: 'Set up both models',
       do: ['**Gemini**: sign in with the Google account from your task, select **Neon** (1), then switch **Task** on (2).', '**GPT**: sign in ([with which account?](accounts/which)) and open a new, empty chat. Type `/shoppingresearch` or `@shopping research`, and check that it’s active (1).', 'Take the **selection screenshot** of each one now, before you send anything.'],
-      note: { tone: 'warn', text: 'Neon with Chat on doesn’t count. Neither does the sidebar Agent, another Gemini model or ordinary GPT chat.' },
+      note: { tone: 'warn', text: 'Neon with Chat on doesn’t count. Neither does Gemini Agent, another Gemini model or ordinary GPT chat.' },
       picture: [{ mock: 'gemini', mode: 'task', alt: 'Gemini on the Web: Neon is selected in the message box, and Task is on under it', caption: 'Gemini, ready for `Task`. A drawing: your screen may look a little different.' }, { mock: 'gpt', alt: 'GPT with Shopping Research active under the message box', caption: 'GPT, ready for `GPT_ShoppingResearch`. You don’t need to choose Astra or another model.' }],
       clip: 'setup',
       more: ['Keep the right model and mode for the whole chat, and keep the controls readable and uncropped on your screenshots.', 'If Neon, Task or Shopping Research isn’t available: stop and contact the project team. Don’t use a different setup.', 'You used the wrong one? Repeat that model in a new chat, from the unchanged first prompt, and replace its proof.'],
@@ -32,13 +32,13 @@ export default {
       links: [{ label: 'Accounts and subscriptions', route: 'accounts' }]
     },
     agent: {
-      name: 'Select Gemini Agent for Monothread', short: 'Agent', title: 'Select the Agent for Monothread',
-      do: ['Open Gemini in your browser and click **Agent** in the sidebar (1). Start a new Agent conversation.', 'Take the **selection screenshot**: it shows Agent, selected.', 'Set up **Dots** and **Muse** separately, the way your task describes, with a selection screenshot each.'],
-      note: { tone: 'warn', text: 'Neon with Task, Flash, Carbon, Hydrogen or Auto is not the Agent. If the NEW badge is missing, that’s fine.' },
+      name: 'Select Gemini Agent for Monothread', short: 'Gemini Agent', title: 'Open Gemini Agent',
+      do: ['Open **gemini.google.com** in your browser and sign in with the main Google account from your task.', 'Click **Agent**, the first entry in the sidebar (1). That’s Gemini Agent, called `Monothread` in your task.', 'Take the **selection screenshot**: it shows Agent, selected. Then start a new conversation with it.', 'Set up **Dots** and **Muse** separately, the way your task describes, with a selection screenshot each.'],
+      note: { tone: 'warn', text: 'Neon with Task, Flash, Carbon, Hydrogen or Auto is not Gemini Agent. If the NEW badge is missing, that’s fine.' },
       picture: [{ mock: 'gemini', mode: 'agent', alt: 'Gemini on the Web: Agent is selected at the top of the sidebar', caption: 'A drawing: your screen may look a little different.' }, { shot: 'sidebar', alt: 'The real sidebar of Gemini on the Web, with Agent at the top', caption: 'Where to find it: Agent is the first entry in the sidebar.' }],
       clip: 'setup',
       more: ['A Gemini star or “Working on it” alone doesn’t prove that it was the Agent. Show the selected entry.', 'The phone pictures in the guidelines are only examples. Your task stays on the Web: show the real controls you see.', 'GPT’s Shopping Research rule is not for Dots.', 'Agent isn’t there, or you’re not sure it’s the right one? Contact the project team.'],
-      links: [{ label: 'A model or mode is missing', route: 'not-available' }]
+      links: [{ label: 'How to open Gemini Agent', route: 'gemini-agent' }, { label: 'A model or mode is missing', route: 'not-available' }]
     },
     plan: {
       name: 'Conversation Links and Screen Recordings', short: 'Plan proof', title: 'Plan your proof before you start',
@@ -85,7 +85,7 @@ export default {
     },
     rating: {
       name: 'Comparative Ratings', short: 'Rate', title: 'Rate',
-      do: ['**Compare**: which model was better, or in which order?', '**Outcome**: did `Task` or `Monothread` reach the goal?', '**Drivers**: what was its main problem?', '**Comment**: why, in 2 to 4 sentences.'],
+      do: ['**Compare**: which model was better, or in which order?', '**Outcome**: did `Task` or Gemini Agent reach the goal?', '**Drivers**: what was its main problem?', '**Comment**: why, in 2 to 4 sentences.'],
       note: { tone: 'tip', text: 'Enter it all in the [Rating check](rating-check) first. It tells you whether everything fits together.' },
       picture: { shot: 'rating', alt: 'The page Comparative Ratings with all its fields', caption: 'The selections in this picture are only placeholders.' },
       clip: 'ratings',

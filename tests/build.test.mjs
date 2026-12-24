@@ -27,7 +27,7 @@ test('no text was left in English by mistake', () => {
   const ok = /\.(name|kind|id|to|icon|tone|mock|shot|mode|clip2?|route|link|key|type|date|start|n|c)$|\.good\.\d+\.f\.|^task\.(two|three)|^clips\.|glossary\.items\.\d+\.0$/;
   for (const l of ['de', 'ko']) for (const n of WORDS) for (const [p, s] of texts(lang[l][n], n)) if (!ok.test(p) && en.get(p) === s && (plain(s).replace(/\*\*/g, '').match(/[A-Za-z]{2,}/g) || []).length > 2) same.push(`${l} ${p}: ${s}`);
   /* These are names, so they're the same in every language. */
-  assert.deepEqual(same.filter((x) => !/About the same|is (much|somewhat) better|Outlier|War Room|Monothread|Honeycomb Hub/.test(x)), []);
+  assert.deepEqual(same.filter((x) => !/About the same|is (much|somewhat) better|Outlier|War Room|Gemini Agent|Honeycomb Hub/.test(x)), []);
 });
 test('plain writing: long dashes only in the task’s own labels', () => {
   const found = LANGS.flatMap((l) => [...WORDS.flatMap((n) => texts(lang[l][n], `${l} ${n}`)), ...texts(lang[l].faq.entries.map((e) => [e.q, e.html]), `${l} faq`), [`${l} guidelines`, lang[l].guidelines.html]]).filter(([p, s]) => !/\.(name)$/.test(p) && /[—–]/.test(plain(s)));
@@ -58,6 +58,25 @@ test('accounts: where the course and the PDF disagree, both are named, and the t
     const own = { en: /(?<!not |not with )your own (personal )?account/, de: /(?<!nicht (mit )?)(dein|mit deinem) eigene[sm] Konto/, ko: /본인 계정(?!이 아니라)/ }[l];
     const loose = [...WORDS.flatMap((n) => texts(lang[l][n], `${l} ${n}`)), ...lang[l].faq.entries.map((e) => [`${l} faq ${e.id}`, e.html])].filter(([, t]) => own.test(t) && !COURSE[l].test(t) && !/\.alt$/.test(t)).filter(([p]) => !/\.alt$/.test(p));
     assert.deepEqual(loose, [], l);
+  }
+});
+test('Gemini Agent: Monothread appears only as the task’s own label, or next to the name Gemini Agent', () => {
+  const LABEL = /`None \(Monothread won cleanly\)`|`Monothread Outcome`|Select Gemini Agent for Monothread/g, html = (s) => s.replace(/<[^>]+>/g, ' ');
+  for (const l of LANGS) {
+    const terms = lang[l].pages.glossary.items; /* a glossary entry is its term and its text together */
+    const seen = [...WORDS.flatMap((n) => texts(lang[l][n], `${l} ${n}`)).map(([p, s]) => { const m = /pages\.glossary\.items\.(\d+)\.1$/.exec(p); return [p, m ? `${terms[m[1]][0]}: ${s}` : s]; }), ...lang[l].faq.entries.flatMap((e) => [[`${l} faq ${e.id} answer`, e.html]]), ...lang[l].guidelines.html.split(/(?<=<\/(?:li|tr|p|h3)>)/).map((x, i) => [`${l} guidelines ${i}`, x])];
+    const loose = seen.filter(([p, s]) => { const t = s.replace(LABEL, '').replace(/None \(Monothread won cleanly\)/g, ''); return /Monothread/.test(t) && !/Gemini Agent/.test(html(t)); });
+    assert.deepEqual(loose, [], l); assert.ok(seen.filter(([, s]) => /Gemini Agent/.test(s)).length > 30, l);
+    for (const [a, b, s] of Object.values(lang[l].captions).flat()) if (/Monothread/.test(s)) assert.match(s, /Gemini Agent/, `${l} subtitles at ${a}`);
+  }
+});
+test('Gemini Agent: how to open it, in six explicit steps and in the self-help', () => {
+  const page = (l) => lang[l].pages['gemini-agent'], STEP = { en: [/gemini\.google\.com/, /main.*Demo Account Login.*never your own/, /first entry.*New chat/, /highlighted.*Neon, Flash/, /before.*Initial prompt — native/, /not cut off/], de: [/gemini\.google\.com/, /Hauptkonto.*Demo Account Login.*nie dein eigenes/, /erste Eintrag.*New chat/, /hervorgehoben.*Neon, Flash/, /bevor.*Initial prompt — native/, /nicht abgeschnitten/], ko: [/gemini\.google\.com/, /본인 계정이 아니라.*Demo Account Login.*기본\(main\)/, /New chat 위에 있는 첫 번째 항목/, /강조.*Neon, Flash/, /전에.*Initial prompt — native/, /잘리지 않고/] };
+  assert.deepEqual(site.sections.find((s) => s.id === 'task').pages, ['task', 'gemini-agent', 'run', 'proof', 'splitter']);
+  for (const l of LANGS) {
+    const steps = page(l).blocks[0].items; assert.equal(steps.length, 6); STEP[l].forEach((r, i) => assert.match(steps[i].d, r, `${l} step ${i + 1}`));
+    const missing = page(l).blocks.find((b) => b.id === 'missing'); assert.match(missing.text, TEAM[l], l); assert.equal(missing.links[0].route, 'not-available/message');
+    assert.match(answer(l, 'agent-where'), /gemini\.google\.com/, l); assert.match(answer(l, 'monothread'), /Gemini Agent/, l);
   }
 });
 test('a reminder needs a message that is left, counts, and is sent once', () => {

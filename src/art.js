@@ -22,11 +22,13 @@
   A.hero = () => {
     const R = 74, H = R * 2, W = R * Math.sqrt(3);
     const path = (r) => { const p = []; for (let k = 0; k < 6; k++) { const a = Math.PI / 180 * (60 * k - 90); p.push((r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1)); } return 'M' + p.join('L') + 'Z'; };
+    /* A name of two words stands on two lines, so it fits in its cell. */
+    const name = (t) => { const w = t.split(' '); return w.length < 2 ? esc(t) : `<tspan x="0" dy="-.55em">${esc(w[0])}</tspan><tspan x="0" dy="1.15em">${esc(w.slice(1).join(' '))}</tspan>`; };
     const cell = (k, a, b, tone) => `<g class="hv-cell c${k}"><g class="hv-pop">
         <path class="hv-back" d="${path(R - 3)}"/>
         <g clip-path="url(#hv-clip)"><g class="hv-honey"><path class="hv-wave" d="M${-W} 6q${W / 8} -12 ${W / 4} 0t${W / 4} 0 ${W / 4} 0 ${W / 4} 0 ${W / 4} 0 ${W / 4} 0 ${W / 4} 0 ${W / 4} 0V${H + 20}H${-W}z"/></g></g>
         <path class="hv-rim" d="${path(R - 3)}"/>
-        <text class="hv-name n2 t-${tone[0]}" y="6">${esc(a)}</text><text class="hv-name n3 t-${tone[1]}" y="6">${esc(b)}</text>
+        <text class="hv-name n2 t-${tone[0]}" y="6">${name(a)}</text><text class="hv-name n3 t-${tone[1]}" y="6">${name(b)}</text>
         <g class="hv-badge" transform="translate(0 ${-R + 2})"><path d="${path(21)}"/><text class="b2" y="6.5">✓</text><text class="b3" y="6.5">${[2, 1, 3][k - 1]}</text></g>
       </g></g>`;
     const bg = [[62, 330, 34], [504, 96, 30], [548, 172, 30], [40, 118, 24], [516, 372, 22]].map(([x, y, r]) => `<path transform="translate(${x} ${y})" d="${path(r)}"/>`).join('');
@@ -36,7 +38,7 @@
       <g class="hv-bg">${bg}</g>
       <g class="hv-prompt" transform="translate(290 70)"><rect x="-128" y="-38" width="256" height="76" rx="20"/><circle cx="-98" cy="0" r="13"/><path class="hv-arrow" d="M-98 6v-12m-5 5 5-5 5 5"/><rect class="hv-line" x="-72" y="-14" width="172" height="9" rx="4.5"/><rect class="hv-line l2" x="-72" y="6" width="116" height="9" rx="4.5"/></g>
       ${[1, 2, 3].map((k) => `<path class="hv-drop d${k}" d="M0-9c4.5 6 7 9.5 7 13a7 7 0 0 1-14 0c0-3.5 2.5-7 7-13z"/>`).join('')}
-      ${cell(1, 'Task', 'Monothread', ['blue', 'blue'])}${cell(2, 'GPT', 'Dots', ['green', 'green'])}${cell(3, '', 'Muse', ['gold', 'gold'])}
+      ${cell(1, 'Task', 'Gemini Agent', ['blue', 'blue'])}${cell(2, 'GPT', 'Dots', ['green', 'green'])}${cell(3, '', 'Muse', ['gold', 'gold'])}
       <g class="hv-bee"><animateMotion dur="15s" repeatCount="indefinite" path="M60 250C40 120 150 26 290 20S560 110 545 250 430 412 290 414 76 380 60 250Z"/><g><animateTransform attributeName="transform" type="scale" dur="15s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.535" values="1 1;-1 1"/><g transform="translate(-20 -17) scale(.62)">${A.beeG()}</g></g></g>
     </svg>`;
   };

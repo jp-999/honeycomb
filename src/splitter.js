@@ -13,7 +13,7 @@
   const limitTo = (mb) => { upTo = cfg.limits.indexOf(mb) >= 0 ? mb : cfg.usual; cfg.limit = upTo * 0.99e6; };
   const label = (mb) => (mb < 1000 ? `${mb} MB` : `${mb / 1000} GB`), under = () => T('under', { n: label(upTo) });
   limitTo(HC.state.pref.upTo);
-  const MODELS = () => (HC.type() === 'three' ? [['monothread', 'Monothread'], ['dots', 'Dots'], ['muse', 'Muse']] : [['task', 'Task'], ['gpt', 'GPT_ShoppingResearch']]);
+  const MODELS = () => (HC.type() === 'three' ? [['gemini-agent', 'Gemini Agent'], ['dots', 'Dots'], ['muse', 'Muse']] : [['task', 'Task'], ['gpt', 'GPT_ShoppingResearch']]);
   const PREVIEW = HC.variant === 'artifact', COPY = 'splitter-copy-', DAY = 864e5;
   /* The recording at hand. It lives here, not in the page: the rest of the hub can be used meanwhile. */
   const fresh = (model) => ({ file: null, url: '', movie: null, err: '', opening: false, model: model || '', go: false, mode: 'same', same: null, small: null, can: null, why: '', job: null, film: null, cheered: false });

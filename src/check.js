@@ -6,7 +6,10 @@
   const DRIVERS = ['Local factuality & sources', 'Language, register & locale fit', 'Tools & connectors', 'Latency / slow response', 'Deliverable & mobile UX', 'General response quality'];
   const PREF = ['1. Task is much better', '2. Task is somewhat better', '3. About the same (Tie)', '4. GPT_ShoppingResearch is somewhat better', '5. GPT_ShoppingResearch is much better'];
   const OUTCOME = ['Goal met well', 'Partially met', 'Failed'], MODELS = ['Monothread', 'Dots', 'Muse'];
-  HC.rating = { DRIVERS, PREF, OUTCOME, MODELS };
+  /* The task's form says Monothread, the hub says Gemini Agent. The values here stay the form's own, so ratings that someone
+     entered before still count. A comment may use either name. */
+  const SHOWN = { Monothread: 'Gemini Agent' }, SAID = { Monothread: /monothread|agent/i }, shown = (m) => SHOWN[m] || m;
+  HC.rating = { DRIVERS, PREF, OUTCOME, MODELS, shown };
 
   /* Sentences: ended by . ! ? or 。. A dot that ends nothing is taken away first: in e.g., z. B., d. h. or u. a. (with or
      without the space; at the very end one dot stays), in 3.5 or report.pdf, after "beim 2. Versuch" or a list number, and
@@ -48,12 +51,12 @@
      err: against a rule. warn: worth another look (a problem named after a clean win, a model that isn't named, no waiting
      time with the driver for it). The guidelines ask for these only where they matter, so they are questions, not rules. */
   HC.checkRating = (x) => {
-    const out = [], add = (k, s, v) => out.push({ k, s, v: v || {} }), three = x.type === 'three', m = three ? 'Monothread' : 'Task';
+    const out = [], add = (k, s, v) => out.push({ k, s, v: v || {} }), three = x.type === 'three', m = three ? shown('Monothread') : 'Task';
     const ranks = (x.ranks || []).filter(Boolean), dup = ranks.filter((r, i) => ranks.indexOf(r) !== i)[0];
     let done, won, tie = false;
     if (three) {
       done = ranks.length === 3 && !dup; won = x.ranks && x.ranks[0] === 'Monothread';
-      if (dup) add('ranks.dup', 'err', { m: dup }); else add(done ? 'ranks.ok' : 'ranks.todo', done ? 'ok' : 'todo');
+      if (dup) add('ranks.dup', 'err', { m: shown(dup) }); else add(done ? 'ranks.ok' : 'ranks.todo', done ? 'ok' : 'todo');
     } else { done = x.pref >= 1 && x.pref <= 5; won = x.pref === 1 || x.pref === 2; tie = x.pref === 3; add(done ? 'pref.ok' : 'pref.todo', done ? 'ok' : 'todo'); }
     const known = done || (three && !!(x.ranks && x.ranks[0]));
     if (!x.outcome) add('outcome.todo', 'todo', { m }); else if (x.outcome === 'Failed' && known && won) add('outcome.failedWin', 'ok', { m }); else add('outcome.ok', 'ok');
@@ -68,7 +71,7 @@
     else {
       const bad = n < 50 ? 'short' : n > 1500 ? 'long' : s < 2 ? 'few' : s > 4 ? 'many' : '';
       add('comment.' + (bad || 'ok'), bad ? 'err' : 'ok');
-      const names = three ? MODELS : ['Task', 'GPT'], miss = names.filter((w) => !new RegExp(w, 'i').test(c));
+      const names = three ? MODELS : ['Task', 'GPT'], miss = names.filter((w) => !(SAID[w] || new RegExp(w, 'i')).test(c)).map(shown);
       if (n >= 50 && miss.length) add('comment.names', 'warn', { m: miss.join(', ') });
       const lat = 'Latency / slow response';
       if (n >= 50 && (x.primary === lat || x.secondary === lat) && !HC.waitTime(c)) add('comment.wait', 'warn');
@@ -87,8 +90,8 @@
     const draw = () => {
       const type = HC.type(), x = d[type], three = type === 'three', opt = (list, v, first) => `<option value="">${esc(first)}</option>${list.map(([val, t]) => `<option value="${esc(val)}"${String(v || '') === String(val) ? ' selected' : ''}>${esc(t)}</option>`).join('')}`;
       const sel = (k, label, list, v, first) => `<div><label for="rc-${k}"><span class="ui">${esc(label)}</span></label><select id="rc-${k}" data-rc="${k}">${opt(list, v, first || T.choose)}</select></div>`, m = three ? 'Monothread' : 'Task', dr = DRIVERS.map((y) => [y, y]);
-      host.innerHTML = `${HC.typeSeg()}<div class="rc"><form class="rc-f" autocomplete="off">
-        ${three ? ['Rank 1 (Best)', 'Rank 2 (Middle)', 'Rank 3 (Worst)'].map((l, i) => sel('r' + i, l, MODELS.map((y) => [y, y]), (x.ranks || [])[i])).join('') : sel('pref', '2-Way SxS Preference', PREF.map((y, i) => [i + 1, y]), x.pref)}
+      host.innerHTML = `${HC.typeSeg()}${three ? `<p class="rc-n">${HC.rich(T.agent)}</p>` : ''}<div class="rc"><form class="rc-f" autocomplete="off">
+        ${three ? ['Rank 1 (Best)', 'Rank 2 (Middle)', 'Rank 3 (Worst)'].map((l, i) => sel('r' + i, l, MODELS.map((y) => [y, shown(y) === y ? y : `${shown(y)} (${y})`]), (x.ranks || [])[i])).join('') : sel('pref', '2-Way SxS Preference', PREF.map((y, i) => [i + 1, y]), x.pref)}
         ${sel('outcome', m + ' Outcome', OUTCOME.map((y) => [y, y]), x.outcome)}${sel('primary', m + ' Primary Driver', [...dr, ['none', `None (${m} won cleanly)`]], x.primary)}${sel('secondary', m + ' Secondary Driver', dr, x.secondary, T.blank)}
         <div><label for="rc-comment"><span class="ui">Comparative SxS Comment</span></label><textarea id="rc-comment" data-rc="comment" placeholder="${esc(T.ph)}">${esc(x.comment || '')}</textarea><p class="rc-c"><span></span><span></span></p></div>
         <button type="button" class="btn sm ghost" data-clear>${I('redo', 15)} ${esc(T.clear)}</button></form><aside class="rc-o" aria-live="polite"></aside></div>`;

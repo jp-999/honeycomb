@@ -10,16 +10,16 @@ e('neon-enough', 'Neon만 선택하면 되나요?', 'neon만 | neon과 chat | ne
 e('shopping-on', 'GPT에서 Shopping Research는 어떻게 켜나요?', 'shopping research 켜기 | /shoppingresearch | @shopping research | 챗지피티 쇼핑 모드 | 쇼핑 리서치 활성화', '1. 비어 있는 새 GPT 대화를 여세요.\n2. 메시지 입력칸에 `/shoppingresearch` 또는 `@shopping research`를 입력하고 선택하세요.\n3. **활성화된 것이 보이는지** 확인하세요.\n4. 선택 화면 스크린샷을 찍으세요. 그다음 명령어 없이 첫 프롬프트를 보내세요.');
 e('shopping-fails', 'Shopping Research가 켜지지 않아요. 이제 어떻게 하나요?', 'shopping research 작동 안 함 | 쇼핑 리서치 없음 | 명령어가 안 돼요 | 쇼핑 리서치가 안 켜져요', '비어 있는 새 대화에서 `/shoppingresearch`와 `@shopping research`를 둘 다 해 보세요. 활성화된 것이 보이지 않으면 **멈추고 프로젝트 팀에 연락하세요**.\n\n일반 GPT 대화에서 프롬프트를 보내지 마세요.');
 e('astra', 'Astra나 다른 GPT 모델을 골라야 하나요?', 'astra | gpt 모델 선택 | 어떤 gpt 모델 | gpt 버전', '아니요. **Shopping Research**만 활성화되어 있으면 됩니다.');
-e('agent-where', 'Gemini에서 Agent는 어디에 있나요?', 'gemini agent 찾기 | 에이전트 사이드바 | agent가 없어요 | 에이전트 안 보임 | monothread 설정', '브라우저에서 **Gemini 사이드바 맨 위**에 있습니다. 작업에 나오는 기본(main) Google 계정을 쓰세요.\n\n없나요? 멈추고 프로젝트 팀에 연락하세요. Task를 켠 Neon, Flash, 다른 모델은 대신할 수 없습니다.');
+e('agent-where', 'Gemini Agent는 어떻게 여나요?', 'gemini에서 agent는 어디에 있나요 | gemini agent 찾기 | gemini agent 열기 | gemini agent 접속 | 에이전트 사이드바 | agent가 없어요 | 에이전트 안 보임 | monothread 설정 | monothread 열기 | monothread 어떻게 열어요', '1. 브라우저에서 **gemini.google.com**으로 가서 작업에 나오는 **기본(main)** Google 계정으로 로그인하세요.\n2. Gemini 사이드바의 첫 번째 항목인 **Agent**를 누르세요.\n3. Agent가 선택되었는지 확인하고 선택 화면 스크린샷을 찍으세요.\n4. 새 대화를 시작하고 첫 프롬프트를 보내세요.\n\n없나요? 멈추고 프로젝트 팀에 연락하세요. Task를 켠 Neon, Flash, 다른 모델은 대신할 수 없습니다.');
 e('agent-new', 'Agent 옆에 NEW 표시가 없어요. 문제가 되나요?', 'new 배지 없음 | new 표시가 안 보여요 | new 라벨', '아니요. 표시는 없어도 됩니다. **Agent**가 선택되어 있는지가 중요합니다.');
-e('monothread', 'Monothread가 무엇인가요?', 'monothread 뜻 | 모노스레드 | monothread는 gemini인가요', '작업에서 **Gemini 사이드바의 Agent**를 부르는 이름입니다. 세 모델 작업에만 나옵니다. Task를 켠 Neon이 아닙니다.');
+e('monothread', 'Monothread가 무엇인가요?', 'monothread 뜻 | 모노스레드 | monothread는 gemini인가요', '**Gemini Agent**입니다. 작업에서는 Gemini 사이드바의 Agent를 `Monothread`라고 부릅니다. 세 모델 작업에만 나오며, Task를 켠 Neon이 아닙니다.');
 e('dots-muse', 'Dots와 Muse는 어떻게 설정하나요?', 'dots 설정 | muse 설정 | dots 모드 | muse 열기 | dots 열기', '작업에 적힌 대로, 모델마다 새 대화에서 설정하세요.\n\nShopping Research 규칙은 GPT에만 해당하고 Dots에는 **해당하지 않습니다**. 빠지거나 모르는 것이 있나요? 프로젝트 팀에 물어보세요.');
-e('two-three', '두 모델 작업인지 세 모델 작업인지 어떻게 아나요?', '두 모델 세 모델 | 2-way 3-way | 어떤 작업인지 | 모델이 몇 개', '작업 맨 위의 모델 이름을 보세요:\n\n- `Task`와 `GPT_ShoppingResearch`: 두 모델. 선호도를 고릅니다.\n- `Monothread`, `Dots`, `Muse`: 세 모델. 1, 2, 3위를 정합니다.');
+e('two-three', '두 모델 작업인지 세 모델 작업인지 어떻게 아나요?', '두 모델 세 모델 | 2-way 3-way | 어떤 작업인지 | 모델이 몇 개', '작업 맨 위의 모델 이름을 보세요:\n\n- `Task`와 `GPT_ShoppingResearch`: 두 모델. 선호도를 고릅니다.\n- `Monothread`(Gemini Agent입니다), `Dots`, `Muse`: 세 모델. 1, 2, 3위를 정합니다.');
 e('phone', '휴대폰 앱을 써도 되나요?', '모바일 앱 | 핸드폰 | 안드로이드 | 아이폰 | 휴대폰이 필요한가요 | 스마트폰', '아니요. Honeycomb 작업은 **웹에서만** 합니다. 모든 모델을 브라우저에서 쓰세요. 가이드라인의 휴대폰 그림은 예시일 뿐입니다.');
 e('looks-different', '제 화면이 그림과 달라요. 괜찮나요?', '화면이 달라요 | 버튼이 다르게 보여요 | 레이아웃이 다름', '네. 맞는 모델과 모드가 선택된 상태로, 실제로 보이는 버튼을 보여 주세요. 어느 것인지 알 수 없으면 추측하지 말고 프로젝트 팀에 물어보세요.');
 
 /* ---------- 계정과 돈 ---------- */
-e('which-account', '어느 모델에 어느 계정을 쓰나요?', '어떤 로그인 | 개인 계정 데모 계정 | 어떤 계정으로 로그인 | gpt 계정 | gemini 계정', '- **Gemini**(`Task` 또는 `Monothread`): 작업의 `Demo Account Login` 단계에 나오는 Google 계정.\n- **GPT, Dots, Muse**: 두 안내가 서로 다릅니다. 온보딩 과정에서는 본인 계정을 쓰고 데모 계정은 절대 쓰지 말라고 합니다. PDF 가이드라인에서는 본인 계정이 아니라 작업에 나오는 계정을 쓰라고 합니다.\n\n그러니 작업의 `Demo Account Login`에 적힌 대로 하세요. 분명하지 않나요? **로그인하거나 결제하기 전에 프로젝트 팀에 물어보세요.**');
+e('which-account', '어느 모델에 어느 계정을 쓰나요?', '어떤 로그인 | 개인 계정 데모 계정 | 어떤 계정으로 로그인 | gpt 계정 | gemini 계정', '- **Gemini**(`Task` 또는 Gemini Agent): 작업의 `Demo Account Login` 단계에 나오는 Google 계정.\n- **GPT, Dots, Muse**: 두 안내가 서로 다릅니다. 온보딩 과정에서는 본인 계정을 쓰고 데모 계정은 절대 쓰지 말라고 합니다. PDF 가이드라인에서는 본인 계정이 아니라 작업에 나오는 계정을 쓰라고 합니다.\n\n그러니 작업의 `Demo Account Login`에 적힌 대로 하세요. 분명하지 않나요? **로그인하거나 결제하기 전에 프로젝트 팀에 물어보세요.**');
 e('backup', '예비(backup) 계정은 언제 쓰나요?', '백업 계정 | 두 번째 구글 계정 | 메인 계정이 안 돼요 | 예비 계정으로 바꾸기', '**기본(main) 계정으로 로그인이 안 될 때만** 씁니다. 어떤 기능이 없다는 것은 바꿀 이유가 아닙니다.');
 e('own-google', 'Gemini에 제 Google 계정을 써도 되나요?', '개인 지메일 | 내 gemini 계정 | 본인 구글 계정', '아니요. Gemini에는 작업에 나오는 Google 계정만 쓰세요.');
 e('login-fails', '두 Google 계정 모두 로그인이 안 돼요.', '로그인 실패 | 비밀번호 틀림 | 로그인 정보가 없어요 | 계정이 안 열려요 | 두 계정 다 안 됨 | 계정 잠김', '**멈추고 프로젝트 팀에 연락하세요.** 비밀번호를 추측하거나 바꾸지 말고, 다른 작업의 계정도 쓰지 마세요.');
@@ -52,7 +52,7 @@ e('prompt-missing', '첫 프롬프트가 없거나 뜻을 알 수 없어요.', '
 
 /* ---------- 증빙과 파일 ---------- */
 e('what-proof', '모델마다 무엇을 저장해야 하나요?', '증빙 | 필요한 증거 | 무엇을 올리나요 | 필요한 스크린샷 | evidence', '세 가지입니다:\n\n1. 첫 프롬프트를 보내기 전의 **선택 화면 스크린샷**\n2. 대화가 끝난 뒤의 **대화 스크린샷**\n3. **공유 링크**. Share 버튼이 없으면 대화 전체의 녹화');
-e('selection', '선택 화면 스크린샷에는 무엇이 나와야 하나요?', '모델 선택 스크린샷 | 첫 턴 전 스크린샷 | selection screenshot', '맞는 모델**과** 모드가 정말 선택된 상태로 나와야 합니다. 가능하면 페이지 윗부분과 주소창도 나오게 하세요:\n\n- `Task`: Neon과 켜진 Task\n- `GPT_ShoppingResearch`: 활성화된 Shopping Research\n- `Monothread`: 사이드바에서 선택된 Agent\n- `Dots`와 `Muse`: 작업에 적힌 설정');
+e('selection', '선택 화면 스크린샷에는 무엇이 나와야 하나요?', '모델 선택 스크린샷 | 첫 턴 전 스크린샷 | selection screenshot', '맞는 모델**과** 모드가 정말 선택된 상태로 나와야 합니다. 가능하면 페이지 윗부분과 주소창도 나오게 하세요:\n\n- `Task`: Neon과 켜진 Task\n- `GPT_ShoppingResearch`: 활성화된 Shopping Research\n- Gemini Agent(`Monothread`): 사이드바에서 선택된 **Agent**\n- `Dots`와 `Muse`: 작업에 적힌 설정');
 e('selection-forgot', '선택 화면 스크린샷을 깜빡했어요.', '선택 스크린샷 없음 | 너무 늦게 찍었어요 | 프롬프트 전에 안 찍었어요', '첫 메시지를 보내기 **전에** 찍은 것이어야 해서 나중에 넣을 수 없습니다. 안전한 방법은 새 대화에서 그 모델을 다시 하면서 스크린샷부터 찍는 것입니다. 확실하지 않나요? 제출하기 전에 프로젝트 팀에 물어보세요.');
 e('conversation', '대화 스크린샷에는 무엇이 나와야 하나요?', '채팅 스크린샷 | 대화 후 스크린샷 | conversation screenshot', '내 메시지 하나, 답변 하나, 그리고 처음과 같은 모델과 모드가 잘리지 않고 나와야 합니다. 링크나 녹화와 같은 대화여야 합니다.');
 e('export', '스크린샷 대신 PDF나 내보낸 대화를 올려도 되나요?', '대화 내보내기 | pdf 대화 기록 | 모델에게 pdf 요청 | 대화록', '아니요. 칸마다 PNG, JPEG, WebP로 된 진짜 스크린샷이 하나씩 필요합니다. 내보낸 파일로는 모델과 모드를 증명할 수 없습니다. 게다가 모델에게 PDF를 부탁하면 그것도 메시지 하나로 셉니다.');
@@ -73,15 +73,15 @@ e('no-files', '“This scenario requires no input files”는 언제 고르나�
 e('which-better', '어느 모델이 더 나은지 어떻게 정하나요?', '모델 비교 | 선호도 | 승자 고르기 | 누가 이겼나요', '이 순서로 묻고, 처음으로 뚜렷한 차이가 나는 곳에서 멈추세요:\n\n1. 그 나라에 맞는 정확한 사실로 목표를 이루었나요?\n2. 도구, 속도, 파일이 제대로 되었나요?\n3. 자연스럽게 들리나요?');
 e('tie', '언제 무승부인가요?', '비슷해요 | 둘 다 똑같음 | 동점 | about the same', '두 모델일 때, 세 가지 질문을 다 해도 뚜렷한 차이가 없으면 무승부입니다. `3. About the same (Tie)`를 고르세요.\n\n세 모델일 때는 **무승부가 없습니다**.');
 e('rank-three', '세 모델의 순위는 어떻게 정하나요?', '1위 2위 3위 | 순위 매기기 | 랭킹 | 최고 중간 최하', '최고, 중간, 최하로 정하고 모델마다 정확히 한 번씩만 쓰세요. 셋 다 실패해도 무승부는 없습니다.');
-e('all-fail', '모든 모델이 실패했어요. 어떻게 평가하나요?', '모두 실패 | 전부 실패 | 다 실패했어요 | 다 안 됐어요 | 전부 나빠요 | 아무도 해결 못 함', '그래도 비교하세요. 두 모델이면 무승부가 될 수 있고, 세 모델이면 모두 순위를 정합니다. 그다음 `Task`나 `Monothread`는 따로 `Failed`로 평가하세요.');
+e('all-fail', '모든 모델이 실패했어요. 어떻게 평가하나요?', '모두 실패 | 전부 실패 | 다 실패했어요 | 다 안 됐어요 | 전부 나빠요 | 아무도 해결 못 함', '그래도 비교하세요. 두 모델이면 무승부가 될 수 있고, 세 모델이면 모두 순위를 정합니다. 그다음 `Task`나 Gemini Agent는 따로 `Failed`로 평가하세요.');
 e('partial-failed', 'Partially met인가요, Failed인가요?', 'partially met failed 차이 | outcome 고르기 | goal met well', '`Partially met`: 쓸 만하지만 고칠 것이 있음. `Failed`: 주된 목표를 이루지 못했거나, 중요한 정보가 틀렸거나, 계속 멈춰 있었거나, 결과를 쓸 수 없음.');
 e('winner-failed', '이긴 모델도 “Failed”가 될 수 있나요?', '이겼는데 실패 | 1위인데 failed | 졌는데 목표 달성', '네. 나쁜 결과 중에 가장 나은 것이지, 해결한 것은 아닙니다. 반대로 지고도 `Goal met well`을 받을 수 있습니다.');
-e('none', '“None”은 언제 고를 수 있나요?', 'none task won cleanly | 깔끔한 승리 | 문제 없음 | none monothread', '세 가지가 모두 맞을 때만 고르세요. **이겼거나 1위**이고, Outcome이 `Goal met well`이며, **중요한 결점이 없어야** 합니다. 무승부는 승리가 아닙니다.');
+e('none', '“None”은 언제 고를 수 있나요?', 'none task won cleanly | 깔끔한 승리 | 문제 없음 | none monothread | none gemini agent', '세 가지가 모두 맞을 때만 고르세요. **이겼거나 1위**이고, Outcome이 `Goal met well`이며, **중요한 결점이 없어야** 합니다. 무승부는 승리가 아닙니다.');
 e('driver', '어떤 Driver를 골라야 하나요?', 'primary driver | 가장 큰 문제 | 분류 | 어떤 이유 | 드라이버', '가장 중요했던 문제를 고르세요. 무엇이 잘못되었는지 입력하면 허브가 이름을 알려 줍니다.');
 e('secondary', 'Secondary Driver도 필요한가요?', '두 번째 driver | 선택 항목 driver | 비워 두기', '아니요. **다른** 문제도 중요했을 때만 고르세요. 첫 번째와 같은 것은 안 되고, `None`을 골랐다면 비워 두세요.');
 e('mobile-ux', '웹에서 작업하는데 왜 Driver에 “mobile”이 있나요?', 'deliverable & mobile ux | 깨진 파일 driver | 잘못된 형식', '`Deliverable & mobile UX`는 Driver의 이름일 뿐입니다. 잘못되거나 깨진 파일과 레이아웃에 쓰세요. 휴대폰에서 시험할 필요는 없습니다.');
-e('comment', '코멘트에는 무엇을, 얼마나 쓰나요?', '코멘트 길이 | 몇 문장 | 50자 | 1500자 | comparative comment', '두 문장에서 네 문장, 50~1,500자로 쓰세요. 누가 왜 더 나았는지, `Task`나 `Monothread`의 발목을 잡은 것, 모델이 멈췄다면 기다린 시간.');
-e('rival-problems', '다른 모델의 문제도 나열하나요?', '경쟁 모델 문제 | 다른 모델 평가 | gpt 문제', '아니요. 선택한 이유를 설명할 때만 비교 안에서 언급하세요. Outcome과 Driver는 `Task`나 `Monothread`에 대한 것뿐입니다.');
+e('comment', '코멘트에는 무엇을, 얼마나 쓰나요?', '코멘트 길이 | 몇 문장 | 50자 | 1500자 | comparative comment', '두 문장에서 네 문장, 50~1,500자로 쓰세요. 누가 왜 더 나았는지, `Task`나 Gemini Agent의 발목을 잡은 것, 모델이 멈췄다면 기다린 시간.');
+e('rival-problems', '다른 모델의 문제도 나열하나요?', '경쟁 모델 문제 | 다른 모델 평가 | gpt 문제', '아니요. 선택한 이유를 설명할 때만 비교 안에서 언급하세요. Outcome과 Driver는 `Task`나 Gemini Agent에 대한 것뿐입니다.');
 e('rubric-score', '채점 기준에 점수를 매기나요?', '루브릭 점수 | 기준 평가 | 예 아니요 루브릭', '아니요. 그 항목으로 결과를 판단하되, 따로 점수를 매기지는 않습니다.');
 
 /* ---------- 플랫폼과 도움 ---------- */

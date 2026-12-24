@@ -5,7 +5,7 @@ export default {
     setup: {
       short: 'Einrichten', title: 'Beide Modelle einrichten',
       do: ['**Gemini**: Melde dich mit dem Google-Konto aus deiner Aufgabe an, wähle **Neon** (1) und schalte dann **Task** ein (2).', '**GPT**: Melde dich an ([mit welchem Konto?](accounts/which)) und öffne einen neuen, leeren Chat. Tipp `/shoppingresearch` oder `@shopping research` ein und prüfe, dass es aktiv ist (1).', 'Mach jetzt von beiden den **Screenshot der Auswahl**, bevor du etwas schickst.'],
-      note: { text: 'Neon mit aktivem Chat zählt nicht. Auch nicht der Agent in der Seitenleiste, ein anderes Gemini-Modell oder ein normaler GPT-Chat.' },
+      note: { text: 'Neon mit aktivem Chat zählt nicht. Auch nicht Gemini Agent, ein anderes Gemini-Modell oder ein normaler GPT-Chat.' },
       picture: [{ alt: 'Gemini im Web: Neon ist im Nachrichtenfeld ausgewählt, darunter ist Task eingeschaltet', caption: 'Gemini, bereit für `Task`. Eine Zeichnung: Bei dir kann es etwas anders aussehen.' }, { alt: 'GPT mit aktivem Shopping Research unter dem Nachrichtenfeld', caption: 'GPT, bereit für `GPT_ShoppingResearch`. Du musst nicht Astra oder ein anderes Modell wählen.' }],
       more: ['Lass Modell und Modus für den ganzen Chat gleich, und lass die Bedienelemente auf deinen Screenshots lesbar und ganz im Bild.', 'Neon, Task oder Shopping Research ist nicht verfügbar? Hör auf und melde dich beim Projektteam. Nimm nichts anderes.', 'Du hast das Falsche genommen? Wiederhole dieses Modell in einem neuen Chat, mit dem unveränderten ersten Prompt, und ersetze seine Nachweise.'],
       links: [{ label: 'Ein Modell oder Modus fehlt' }]
@@ -26,12 +26,12 @@ export default {
       links: [{ label: 'Konten und Abos' }]
     },
     agent: {
-      short: 'Agent', title: 'Für Monothread den Agent auswählen',
-      do: ['Öffne Gemini im Browser und klicke in der Seitenleiste auf **Agent** (1). Starte eine neue Unterhaltung mit dem Agent.', 'Mach den **Screenshot der Auswahl**: Er zeigt Agent, ausgewählt.', 'Richte **Dots** und **Muse** einzeln so ein, wie es in deiner Aufgabe steht, je mit einem Screenshot der Auswahl.'],
-      note: { text: 'Neon mit Task, Flash, Carbon, Hydrogen oder Auto ist nicht der Agent. Fehlt das NEW-Schild, ist das in Ordnung.' },
+      short: 'Gemini Agent', title: 'Gemini Agent öffnen',
+      do: ['Öffne **gemini.google.com** im Browser und melde dich mit dem Hauptkonto von Google aus deiner Aufgabe an.', 'Klicke auf **Agent**, den ersten Eintrag in der Seitenleiste (1). Das ist Gemini Agent, in deiner Aufgabe `Monothread` genannt.', 'Mach den **Screenshot der Auswahl**: Er zeigt Agent, ausgewählt. Starte dann eine neue Unterhaltung mit ihm.', 'Richte **Dots** und **Muse** einzeln so ein, wie es in deiner Aufgabe steht, je mit einem Screenshot der Auswahl.'],
+      note: { text: 'Neon mit Task, Flash, Carbon, Hydrogen oder Auto ist nicht Gemini Agent. Fehlt das NEW-Schild, ist das in Ordnung.' },
       picture: [{ alt: 'Gemini im Web: Oben in der Seitenleiste ist Agent ausgewählt', caption: 'Eine Zeichnung: Bei dir kann es etwas anders aussehen.' }, { alt: 'Die echte Seitenleiste von Gemini im Web, mit Agent ganz oben', caption: 'Hier findest du ihn: Agent ist der erste Eintrag in der Seitenleiste.' }],
       more: ['Ein Gemini-Stern oder „Working on it“ allein beweist nicht, dass es der Agent war. Zeig den ausgewählten Eintrag.', 'Die Handybilder in den Richtlinien sind nur Beispiele. Deine Aufgabe bleibt im Web: Zeig die echten Bedienelemente, die du siehst.', 'Die Regel mit Shopping Research gilt nur für GPT, nicht für Dots.', 'Agent ist nicht da, oder du bist unsicher, ob es der richtige ist? Melde dich beim Projektteam.'],
-      links: [{ label: 'Ein Modell oder Modus fehlt' }]
+      links: [{ label: 'So öffnest du Gemini Agent' }, { label: 'Ein Modell oder Modus fehlt' }]
     },
     plan: {
       short: 'Nachweis planen', title: 'Plane deine Nachweise, bevor du startest',
@@ -73,7 +73,7 @@ export default {
     },
     rating: {
       short: 'Bewerten', title: 'Bewerten',
-      do: ['**Vergleichen**: Welches Modell war besser, oder in welcher Reihenfolge?', '**Outcome**: Hat `Task` oder `Monothread` das Ziel erreicht?', '**Driver**: Was war sein Hauptproblem?', '**Kommentar**: Warum, in 2 bis 4 Sätzen.'],
+      do: ['**Vergleichen**: Welches Modell war besser, oder in welcher Reihenfolge?', '**Outcome**: Hat `Task` oder Gemini Agent das Ziel erreicht?', '**Driver**: Was war sein Hauptproblem?', '**Kommentar**: Warum, in 2 bis 4 Sätzen.'],
       note: { text: 'Trag alles zuerst im [Bewertungs-Check](rating-check) ein. Er sagt dir, ob alles zusammenpasst.' },
       picture: { alt: 'Die Seite Comparative Ratings mit allen Feldern', caption: 'Was in diesem Bild ausgewählt ist, sind nur Platzhalter.' },
       more: ['Beurteile, was wirklich passiert ist. Gewinnen und das Ziel erreichen sind zwei verschiedene Fragen.', 'In den Kommentar passen 50 bis 1.500 Zeichen.', 'Für die Rubric vergibst du keine eigenen Punkte.'],

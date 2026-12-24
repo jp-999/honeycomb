@@ -8,7 +8,7 @@ Use the language and country of your task. Judge the answers you really got, not
 
 ## Two checks before every run {#checks}
 
-1. **The right model and mode, before you send anything.** Two models: `Task` is Gemini with **Neon** selected and **Task** on, and `GPT_ShoppingResearch` is GPT with **Shopping Research** active. Three models: `Monothread` is the **Agent** in Gemini’s sidebar, and `Dots` and `Muse` use the setup your task gives.
+1. **The right model and mode, before you send anything.** Two models: `Task` is Gemini with **Neon** selected and **Task** on, and `GPT_ShoppingResearch` is GPT with **Shopping Research** active. Three models: **Gemini Agent** (`Monothread` in your task) is the Agent in Gemini’s sidebar, and `Dots` and `Muse` use the setup your task gives.
 2. **The first prompt, exactly as written.** Copy `Initial prompt — native` into a new chat with each model. Change nothing: no corrected typo, no translation, no greeting, no extra request.
 
 A logo, a typed model name or an option that is only listed doesn’t prove what was selected.
@@ -23,17 +23,17 @@ A logo, a typed model name or an option that is only listed doesn’t prove what
 - **No real transactions.** On shopping, booking, messaging or tax sites, judge the draft, the filled-in form, the cart or the link. Stop before you sign in there, pay, file or send, even if a follow-up asks for it. Signing in to the model apps themselves is fine.
 - **Protect private information.** Never upload real personal, payment, tax or confidential data. Use realistic made-up files where the task needs them.
 - **Proof for every model**: the link its **Share** button makes, or a recording of the whole chat if there is no Share button. Plus both screenshots, always.
-- **Rate what happened.** Compare the models, say how well `Task` or `Monothread` did, choose the main problem, and write a short comparison. No separate lists of the other models’ problems.
+- **Rate what happened.** Compare the models, say how well `Task` or Gemini Agent did, choose the main problem, and write a short comparison. No separate lists of the other models’ problems.
 - **Leave the task as it is.** Don’t edit the prompt, the goal, the source details or anything else that is read only.
 
 ## Two models or three? {#type}
 
 | What changes | Two models | Three models |
 |---|---|---|
-| Models | `Task` and `GPT_ShoppingResearch` | `Monothread`, `Dots` and `Muse` |
-| Setup | Gemini with Neon and Task on. GPT with Shopping Research active. | Agent in Gemini’s sidebar. Dots and Muse as your task says. |
+| Models | `Task` and `GPT_ShoppingResearch` | Gemini Agent (`Monothread`), `Dots` and `Muse` |
+| Setup | Gemini with Neon and Task on. GPT with Shopping Research active. | Gemini Agent, from Gemini’s sidebar. Dots and Muse as your task says. |
 | Comparison | One of five options in `2-Way SxS Preference`. A tie is allowed. | `Rank 1`, `Rank 2`, `Rank 3`. Each model once, no ties. |
-| Outcome and drivers | For `Task`, whether it wins, loses or ties | For `Monothread`, whatever its rank |
+| Outcome and drivers | For `Task`, whether it wins, loses or ties | For Gemini Agent, whatever its rank |
 | Proof | Separate for both models | Separate for all three models |
 
 Everything else is the same: the exact first prompt, new chats, safe and matching files, the limits, the drivers and the comment. Always go by the labels in your current task, not by the last one you did.
@@ -48,7 +48,7 @@ Everything else is the same: the exact first prompt, new chats, safe and matchin
 
 ### 1. Setup, two models only
 
-- `Task` is Gemini with Neon selected and Task on. Chat, the sidebar Agent and other Gemini models don’t count. Neon alone doesn’t prove that Task is on.
+- `Task` is Gemini with Neon selected and Task on. Chat, Gemini Agent and other Gemini models don’t count. Neon alone doesn’t prove that Task is on.
 - `GPT_ShoppingResearch` is GPT with Shopping Research active. You don’t need to choose Astra or another model. Ordinary GPT chat doesn’t count.
 - Take the selection screenshot before the first prompt. After the chat, take a second one with a message, a reply, and the same model and mode. Don’t crop the controls away.
 - Keep the same model and mode for the whole chat.
@@ -70,9 +70,9 @@ Everything else is the same: the exact first prompt, new chats, safe and matchin
 - These logins are only for the model apps, never for shops, booking, payment, messaging or tax sites.
 - Never show or share passwords in screenshots, recordings, links or comments.
 
-### 4. The Agent, three models only
+### 4. Gemini Agent, three models only
 
-- `Monothread` means the **Agent** in Gemini’s sidebar. Neon with Task, Flash, Carbon, Hydrogen, Auto or another model from the list is not the Agent.
+- **Gemini Agent** is the **Agent** in Gemini’s sidebar. Your task calls it `Monothread`. Neon with Task, Flash, Carbon, Hydrogen, Auto or another model from the list is not Gemini Agent. [How to open it, step by step](gemini-agent)
 - Take a screenshot of the selected Agent before the first prompt, and one of the conversation after it. The NEW badge may be missing. A star or “Working on it” proves nothing.
 - Your screen looks different? Show the real controls you see. The phone pictures in the guidelines are only examples.
 - Set up `Dots` and `Muse` separately, as your task says. GPT’s Shopping Research rule is not for Dots.
@@ -113,7 +113,7 @@ Everything else is the same: the exact first prompt, new chats, safe and matchin
 
 - Compare in this order: goal solved with correct facts for that country, then tools, speed and files, then natural language. Don’t add up points.
 - **Two models:** choose exactly one of the five options. **Three models:** each model gets one rank, even if all of them fail.
-- **Outcome:** `Goal met well`, `Partially met` or `Failed`, for `Task` or `Monothread` only, even if it lost.
+- **Outcome:** `Goal met well`, `Partially met` or `Failed`, for `Task` or Gemini Agent only, even if it lost.
 - **Primary Driver:** the problem that mattered most. `None` only if it won or ranked first, **and** the outcome is `Goal met well`, **and** there was no flaw that mattered. A tie is not a win.
 - **Secondary Driver:** only a different problem that also mattered. Otherwise leave it blank.
 - **Comment:** 2 to 4 sentences, 50 to 1,500 characters. Say what the winner did better, or why it’s a tie, and name the exact error, missing detail, waiting time or broken file.

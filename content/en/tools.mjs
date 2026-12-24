@@ -1,6 +1,7 @@
 // The words of the two tools: the Rating check (src/check.js) and the Video splitter (src/splitter.js).
 export default {
   check: {
+    agent: 'Your task calls Gemini Agent `Monothread`. The fields here have the same names as there.',
     choose: 'Choose…', blank: '(leave blank)', chars: 'Characters: {n} (50 to 1,500)', sentences: 'Sentences: {n} (2 to 4)', clear: 'Clear all',
     ph: 'Paste or write your comment here.',
     verdict: { empty: ['Fill in your ratings', 'The check runs as you go.'], bad: ['Not yet', '{n} to fix'], open: ['So far, so good', '{n} still open'], review: ['Look at this again', 'To check: {n}'], good: ['No contradictions found', 'That’s no guarantee. Go through the checklist before you submit.'] },
