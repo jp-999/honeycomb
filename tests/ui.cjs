@@ -253,6 +253,27 @@ check('glow: "I’m stuck" and Onboarding catch the eye, and stand still for peo
   const q = await visit('home', { still: true }); assert.deepEqual(await run(q), []); assert.ok(await q.isVisible('.starry .sparks i')); await q.done();
 });
 
+/* ---------- from one page to the next ---------- */
+const dark = (p) => p.locator('.hop').count(), clear = (p) => p.waitForSelector('.hop', { state: 'detached' });
+/* Is the screen still dark at the moment something shows up? */
+const stillDark = (p, s) => p.evaluate((x) => new Promise((ok) => { const look = () => (document.querySelector(x) ? ok(!!document.querySelector('.hop:not(.off)')) : requestAnimationFrame(look)); look(); }), s);
+check('page change: the screen goes dark while a bee fills the comb, for a second and a half', async () => {
+  const p = await visit('home'); assert.equal(await dark(p), 0, 'not when the hub opens'); const t0 = Date.now(); await p.evaluate(() => document.querySelector('#view a[href="#task"]').click()); await on(p, 'task');
+  assert.equal(await dark(p), 1); assert.equal(await p.locator('.hop .bee').count(), 2, 'one on the bar, one at the comb'); assert.equal(await p.locator('.hop-h').count(), 3); assert.equal(await p.evaluate(() => !!document.elementFromPoint(innerWidth / 2, innerHeight / 2).closest('.hop')), true, 'it lies over the page');
+  await clear(p); const t = Date.now() - t0; assert.ok(t > 1300 && t < 2500, `${t} ms`);
+  /* Not from step to step, not for another language, not for Back, and not for people who ask for less motion. */
+  await p.click('.st-nav .pri'); assert.equal(await dark(p), 0, 'the next step'); await p.goBack(); await on(p, 'home'); assert.equal(await dark(p), 0, 'Back'); await talk(p, 'de'); assert.equal(await dark(p), 0, 'another language'); await p.done();
+  const q = await visit('home', { still: true }); await q.evaluate(() => HC.go2('proof')); await on(q, 'proof'); assert.equal(await dark(q), 0, 'less motion'); await q.waitForFunction(() => getComputedStyle(document.querySelector('#view .page')).opacity === '1'); await q.done();
+});
+check('page change: what the new page points out waits until the screen clears', async () => {
+  const p = await visit('home'); await p.evaluate(() => HC.go2('proof/show')); await on(p, 'proof'); assert.equal(await dark(p), 1); assert.equal(await stillDark(p, '#show.flash'), false, 'the part a link leads to lights up'); await clear(p);
+  await p.evaluate(() => HC.go2('dashboard')); await on(p, 'dashboard'); assert.equal(await dark(p), 1); assert.equal(await stillDark(p, '.trail.go'), false, 'the bee flies along the trail'); await clear(p); await p.waitForFunction(() => getComputedStyle(document.querySelector('#view .page')).opacity === '1'); await p.done();
+});
+check('page change: never under the tour', async () => {
+  const p = await visit('proof'); await p.evaluate(() => HC.tour.start()); await on(p, 'home'); assert.equal(await dark(p), 0); for (let k = 1; k < 5; k++) await nextStop(p, k); await on(p, 'task'); assert.equal(await dark(p), 0); await p.done();
+  const q = await visit('proof', { tour: true }); await q.evaluate(() => HC.go2('home')); await on(q, 'home'); assert.equal(await dark(q), 1); await q.waitForSelector('.tour[open]'); assert.equal(await dark(q), 0, 'a newcomer sees Home before the tour asks'); await q.done();
+});
+
 /* ---------- the tour ---------- */
 const lit = (p) => p.evaluate(() => { /* where the light and the card end up, once they have stopped moving */
   const d = document.querySelector('.tour'), R = (s) => { const r = d.querySelector(s).getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; }; d.classList.add('first'); d.querySelectorAll('.tour-l, .tour-c, .tour-b').forEach((e) => e.getAnimations().forEach((a) => a.finish()));
