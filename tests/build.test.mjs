@@ -108,7 +108,7 @@ test('drawn screens: the small grey text is dark enough to read', () => {
 });
 test('feedback: the four kinds the team’s sheet knows, and page names it accepts', () => {
   assert.deepEqual(lang.en.pages.feedback.f.kinds, ['Something is unclear', 'Something is wrong or out of date', 'Something is missing', 'An idea']);
-  for (const id of [...site.sections.map((s) => s.id), ...site.sections.flatMap((s) => s.pages)]) assert.match('honeycomb-' + id, /^[a-z0-9][a-z0-9-]{0,59}$/);
+  for (const id of [...site.sections.map((s) => s.id), ...site.sections.flatMap((s) => s.pages)]) assert.match(id, /^[a-z0-9][a-z0-9-]{0,59}$/);
   assert.equal(site.feedback.usage, false);
 });
 test('the website and the Claude preview load nothing from other sites', () => {

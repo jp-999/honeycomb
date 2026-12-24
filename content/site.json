@@ -23,9 +23,9 @@
   "clips": ["overview", "accounts", "evidence", "scenario", "files", "setup", "selection", "conversation", "link", "ratings"],
   "shots": {},
   "feedback": {
-    "about": "Send feedback posts to this Google Form, which only carries it to the team's private sheet. It is the form the Beekeeper hub already uses: Honeycomb's feedback arrives there with every page and section marked honeycomb-…, so the two never mix. For a form of its own, put its public …/formResponse address and its entry key here (support/README.md). Empty form or field: the page says that sending is off and keeps the words. usage: true also sends page counts, without account or ID (off for now). A Claude preview never sends anything.",
-    "form": "https://docs.google.com/forms/d/e/1FAIpQLScJ3wYBFK1YSHdL4Mo50mlEo2eXxlFKGmqTAqBiJvT-9btdMg/formResponse",
-    "field": "entry.1946183020",
+    "about": "Honeycomb feedback only. Use this project’s dedicated Google Form submission URL and the entry key for its single paragraph question. Keep the form editor and response sheet private. See support/README.md.",
+    "form": "https://docs.google.com/forms/d/e/1FAIpQLSfUbMU8SYXglLn_ekhsbQwqfz4QgC4sYOmYkBDgCyuiG6MKRQ/formResponse",
+    "field": "entry.37315877",
     "usage": false
   }
 }

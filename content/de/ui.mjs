@@ -14,7 +14,7 @@ export default {
   share: { no: 'Nie so: Die Adresse oben im Browser öffnet sich nur bei dir.', yes: 'So: der Link, den der Share-Button erstellt.' },
   turns: { first: 'Der erste Prompt', mid: 'Folgefrage', last: 'Die letzte', stop: 'Keine sechste Nachricht' },
   foot: 'Aktualisiert am {d}', footRule: 'Im Zweifel gelten die offiziellen Richtlinien.', footOpen: 'Richtlinien öffnen', footFb: 'Etwas unklar? Sag es uns',
-  helpful: { q: 'War diese Seite hilfreich?', where: 'Geht an das Google-Formular des Teams.', yes: 'Ja', no: 'Eher nicht', more: 'Was hat gefehlt? (keine Namen oder IDs)', send: 'Senden', thanks: 'Danke!', fail: 'Das hat nicht geklappt. Bitte versuch es noch einmal.' },
+  helpful: { q: 'War diese Seite hilfreich?', where: 'Geht über Google Forms an das Honeycomb-Team.', yes: 'Ja', no: 'Eher nicht', more: 'Was hat gefehlt? (keine Namen oder IDs)', send: 'Senden', thanks: 'Danke!', fail: 'Das hat nicht geklappt. Bitte versuch es noch einmal.' },
   faq: {
     ph: 'z. B. Freigabelink, Neon fehlt, Modell hängt', label: 'Beschreibe dein Problem', topics: 'Nach Thema suchen', clear: 'Leeren', tryOne: 'Zum Beispiel:',
     most: 'Am häufigsten gefragt', all: '{n} Antworten insgesamt', count: '{n} Antworten', one: '1 Antwort', closest: 'ähnlichste Treffer', fixed: 'Ergebnisse für „{q}“', more: 'Alle {n} zeigen', less: 'Weniger zeigen',

@@ -366,7 +366,7 @@ export default {
     f: {
       about: 'What is it about?', kinds: ['Something is unclear', 'Something is wrong or out of date', 'Something is missing', 'An idea'], page: 'Which page?', general: 'The hub in general',
       rate: 'How useful is this page?', optional: 'optional', rates: ['Not useful', 'A little', 'OK', 'Useful', 'Very useful'], text: 'Your feedback', ph: 'What did you expect to find, and what would help?',
-      privacy: 'Your words go to the team’s Google Form, which the Beekeeper Hub uses too. The hub adds no account or ID and masks emails and @names, but it can’t catch everything. Please leave out personal details and task IDs.', send: 'Send feedback', sending: 'Sending…', thanks: 'Thank you!', sent: 'Your feedback was handed to the team’s Google Form. The hub can’t check whether it arrived.', more: 'Send more',
+      privacy: 'Your feedback goes to the Honeycomb team through Google Forms. The Hub adds no account or ID. It masks email addresses and @names but may miss some. Leave out personal details and task IDs.', send: 'Send feedback', sending: 'Sending…', thanks: 'Thank you!', sent: 'Your feedback was handed to the team’s Google Form. The hub can’t check whether it arrived.', more: 'Send more',
       say: { offline: 'You’re offline, so nothing was sent. Your words are still here: try again once you’re back online.', failed: 'It couldn’t be sent this time. Your words are still here: please try again.', blocked: 'This preview never sends anything, so your feedback was not sent. Your words are still here. To send them, open the hub’s website or the one-file version.', off: 'Sending isn’t set up in this copy, so nothing was sent. Your words are still here.' }
     }
   }

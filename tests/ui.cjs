@@ -13,6 +13,7 @@ const srv = http.createServer((q, r) => {
   r.writeHead(m ? 206 : 200, Object.assign({ 'content-type': TYPES[path.extname(f)] || 'text/plain', 'accept-ranges': 'bytes', 'content-length': b - a + 1 }, m ? { 'content-range': `bytes ${a}-${b}/${n}` } : {}));
   fs.createReadStream(f, { start: a, end: b }).pipe(r);
 });
+const mock = { form: 'https://docs.google.com/forms/d/e/honeycomb_test_placeholder/formResponse', field: 'entry.123456789', usage: false };
 let browser, base; const fails = []; let passed = 0; const DEVICE = new AsyncLocalStorage();
 
 /* A fresh visitor. o: { lang (?lang=), locale (the browser's), phone, dark, still, url, form (what the feedback form answers) }
@@ -23,8 +24,18 @@ async function visit(hash, o = {}) {
   ctx.setDefaultTimeout(6000); const p = await ctx.newPage(), log = p.log = []; p.sent = []; p.out = []; p.phone = phone;
   p.on('request', (r) => { const u = r.url(); if (!u.startsWith(base) && !/^(data|blob|file):/.test(u)) p.out.push(u); });
   await ctx.route('**/*', (r) => {
-    const u = r.request().url(); if (u.startsWith(base) || /^(data|blob|file):/.test(u)) return r.continue();
-    if (o.form && /^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/formResponse$/.test(u)) { p.sent.push(r.request().postData()); return o.form === 'fail' ? r.abort() : r.fulfill({ status: 200, body: 'ok' }); }
+    const u = r.request().url();
+    if (o.form && u.startsWith(base) && r.request().resourceType() === 'document') {
+      // Supply test-only form settings inside the local fixture. No HTTP request leaves the test.
+      const source = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+      const body = source.replace(/(<script type="application\/json" id="hub-data">)(.*?)(<\/script>)/s, (_m, a, raw, b) => {
+        const data = JSON.parse(raw); data.site.feedback = mock;
+        return a + JSON.stringify(data).replace(/</g, '\\u003c') + b;
+      });
+      return r.fulfill({ contentType: 'text/html', body });
+    }
+    if (u.startsWith(base) || /^(data|blob|file):/.test(u)) return r.continue();
+    if (o.form && u === mock.form) { p.sent.push(r.request().postData()); return o.form === 'fail' ? r.abort() : r.fulfill({ status: 200, body: 'ok' }); }
     log.push('went to ' + u.slice(0, 90)); return r.abort();
   });
   p.on('pageerror', (e) => log.push('error: ' + e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) log.push('console: ' + m.text().slice(0, 160)); });
@@ -174,9 +185,17 @@ check('videos: one after another', async () => {
 });
 check('feedback: what is sent, and what happens when it can’t be', async () => {
   const p = await visit('proof', { lang: 'ko', form: 'ok' }); await p.evaluate(() => HC.go2('feedback')); await p.waitForSelector('.fb'); assert.equal(await p.inputValue('#fb-page'), 'proof'); await p.click('[data-kind="2"]'); await p.click('[data-rate="4"]'); await p.fill('#fb-text', '예시가 더 필요해요. me@example.org 로 연락 주세요'); assert.match(await p.textContent('.fb'), /팀의 Google 설문지/); await p.click('.fb [type="submit"]'); await p.waitForSelector('.fb-ok:not([hidden])'); assert.match(await p.textContent('.fb-ok'), /도착했는지는 허브에서 확인할 수 없습니다/);
-  assert.equal(p.sent.length, 1); const body = new URLSearchParams(p.sent[0]), d = JSON.parse(body.get(site.feedback.field)); assert.deepEqual([d.hub, d.v, d.events.length], ['beekeeper', 'web', 1]);
-  assert.deepEqual(d.events[0], { t: 'feedback', d: p.phone ? 'phone' : 'desktop', source: 'form', page: 'honeycomb-proof', section: 'honeycomb-task', kind: 'Something is missing', rating: '4', text: '[ko] 예시가 더 필요해요. [email] 로 연락 주세요' });
-  await p.evaluate(() => HC.go2('proof')); await p.click('[data-hf="helpful"]'); await p.waitForFunction(() => /고맙습니다/.test(document.querySelector('.hf').innerText)); assert.equal(JSON.parse(new URLSearchParams(p.sent[1]).get(site.feedback.field)).events[0].rating, 'helpful'); await p.done();
+  const payload = (data) => new URLSearchParams(data).get(mock.field).split('|');
+  const device = p.phone ? 'phone' : 'desktop';
+  assert.equal(p.sent.length, 1);
+  assert.deepEqual(payload(p.sent[0]), ['HC1', 'web', 'ko', 'form', 'task', 'proof', 'Something is missing', '4', device, '예시가 더 필요해요. [email] 로 연락 주세요']);
+  await p.evaluate(() => HC.go2('proof')); await p.click('[data-hf="helpful"]'); await p.waitForFunction(() => /고맙습니다/.test(document.querySelector('.hf').innerText));
+  assert.deepEqual(payload(p.sent[1]), ['HC1', 'web', 'ko', 'page', 'task', 'proof', '', 'helpful', device, '']);
+  await p.evaluate(() => HC.go2('run')); await p.click('[data-hf="not helpful"]'); await p.fill('#hf-t', 'Too short ｜ add more'); await p.click('.hf [type="submit"]');
+  await p.waitForFunction(() => /고맙습니다/.test(document.querySelector('.hf').innerText));
+  assert.deepEqual(payload(p.sent[2]), ['HC1', 'web', 'ko', 'page', 'task', 'run', '', 'not-helpful', device, '']);
+  assert.deepEqual(payload(p.sent[3]), ['HC1', 'web', 'ko', 'page', 'task', 'run', '', '', device, 'Too short ¦ add more']);
+  await p.done();
   const q = await visit('feedback', { form: 'fail' }); await q.click('.fb [type="submit"]'); assert.equal(q.sent.length, 0); await q.fill('#fb-text', 'Keep these words'); await q.click('.fb [type="submit"]'); await q.waitForSelector('.fb-s:not([hidden])'); assert.match(await q.textContent('.fb-s'), /still here/); assert.equal(await q.inputValue('#fb-text'), 'Keep these words'); await talk(q, 'de'); assert.equal(await q.inputValue('#fb-text'), 'Keep these words'); await q.done();
 });
 /* The parts, not the smaller copy. The recording used here is so small that a smaller copy isn't offered: then there is nothing to choose. */

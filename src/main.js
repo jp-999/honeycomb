@@ -106,7 +106,6 @@
     /* The new page's title gets the focus: screen readers say it, and Tab goes on from there. */
     if (!first && !still && !same) { const h = HC.$('h1', host); if (h && r.id !== 'troubleshooting') h.focus({ preventScroll: true }); }
     byLink = false;
-    if (!still) HC.countPage(r.id, sec.id);
   };
   root.addEventListener('hashchange', () => { if (HC.spot.isOpen()) HC.spot.close(true); show(); });
 

@@ -87,4 +87,4 @@ After the first publish, put the hub's address into `content/site.json` → `url
 
 ## Feedback
 
-"Send feedback" and "Was this page helpful?" go to the team's Google Form that the Beekeeper Hub already uses, marked `honeycomb-…`. The hub can't check whether they arrive, and it doesn't promise anonymity. The Claude preview sends nothing at all. See [support/README.md](support/README.md).
+Both “Send feedback” and “Was this page helpful?” use a dedicated Honeycomb Google Form linked to a separate private response sheet. Contributors use the controls in the Hub. The private preview sends nothing. Page views are never sent. See [the feedback setup and column guide](support/README.md).
