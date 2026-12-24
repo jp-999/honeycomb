@@ -22,6 +22,20 @@
   "wide": ["home", "onboarding", "videos", "task", "rating-check"],
   "clips": ["overview", "accounts", "evidence", "scenario", "files", "setup", "selection", "conversation", "link", "ratings"],
   "shots": {},
+  "qms": {
+    "about": "The QM team's working hours as the team gave them, in PST and on a 24-hour clock. hours: [] means not posted yet. holidays: false means not on holidays. Shown in Get help.",
+    "profiles": "https://community.outlier.ai/u/",
+    "team": [
+      { "name": "Andy.D-QM", "hours": [["07:00", "15:00"]], "holidays": false },
+      { "name": "Davide_QMO_IT", "hours": [["19:00", "02:00"]] },
+      { "name": "gabriel.fonseca", "hours": [["12:00", "18:00"]] },
+      { "name": "Huan_QM", "hours": [["05:00", "13:00"]] },
+      { "name": "jake.ruiz", "hours": [["08:00", "11:00"], ["20:00", "23:00"]] },
+      { "name": "Jayanth_Peddi_QM", "hours": [] },
+      { "name": "Jesus_O_QMO_AR_Coding", "hours": [["09:00", "17:00"]] },
+      { "name": "Yash_Attri_QM", "hours": [["01:00", "09:00"]], "holidays": false }
+    ]
+  },
   "feedback": {
     "about": "Send feedback posts to this Google Form, which only carries it to the team's private sheet. It is the form the Beekeeper hub already uses: Honeycomb's feedback arrives there with every page and section marked honeycomb-…, so the two never mix. For a form of its own, put its public …/formResponse address and its entry key here (support/README.md). Empty form or field: the page says that sending is off and keeps the words. usage: true also sends page counts, without account or ID (off for now). A Claude preview never sends anything.",
     "form": "https://docs.google.com/forms/d/e/1FAIpQLScJ3wYBFK1YSHdL4Mo50mlEo2eXxlFKGmqTAqBiJvT-9btdMg/formResponse",

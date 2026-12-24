@@ -88,7 +88,8 @@ e('rubric-score', 'rate', 'Do I score the rubric?', 'rubric points | rate rubric
 
 /* ---------- platform and help ---------- */
 e('traceability', 'help', 'Can I change anything under Traceability?', 'edit scenario | source row | cuj jtbd | read only', 'No. Leave the scenario and everything under `Traceability` as it is.', ['task/scenario']);
-e('who-to-ask', 'help', 'Who do I ask when I’m stuck?', 'contact | support | qm | project team | need help', 'The project team, best live in the War Room, or on the Outlier Community. Say which model, which page of the task, and what happened. Never send a password.', ['help']);
+e('who-to-ask', 'help', 'Who do I ask when I’m stuck?', 'contact | support | qm | project team | need help', 'The project team, best live in the War Room, or on the Outlier Community. Say which model, which page of the task, and what happened. Never send a password.', ['help', 'help/qms']);
+e('qm-hours', 'help', 'When are the QMs available?', 'qm hours | working hours | when is a qm online | qm on weekends | availability | who is online now', 'The QMs work **Monday to Friday**, each one at different times. Not all of them are available on weekends.\n\nThe table in **Get help** shows who is there and when, in Pacific time (PST).', ['help/qms']);
 e('no-tasks', 'help', 'I don’t see any tasks.', 'no tasks available | empty dashboard | eq | no projects', 'Check your Outlier Dashboard again later, and make sure you finished the onboarding course. If nothing changes, contact the project team.', ['questions/q-no-tasks']);
 e('official', 'help', 'Where are the official guidelines?', 'guidelines link | original rules | source', 'Behind the Guidelines link on your project page. This hub explains them, but the official ones are always right.', ['guidelines']);
 

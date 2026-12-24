@@ -33,7 +33,7 @@ export default {
       { title: '어디에 물어보나요?', items: [
         { t: 'Project Announcements', d: '중요한 변경 사항. 먼저 읽으세요.' },
         { t: 'Project Help', d: '지침, 도구, 요건에 대한 질문.' },
-        { t: '개인 메시지', d: '일대일 도움이 필요할 때 Quality Manager(QM)에게.' }
+        { t: '개인 메시지', d: '일대일 도움이 필요할 때 Quality Manager(QM)에게. [누가 언제 있나요?](help/qms)' }
       ] },
       { items: [{ label: 'Honeycomb 채널' }] },
       { title: '공개 글에는 절대 올리지 마세요', text: '로그인 정보, 작업 ID, 개인 정보가 보이는 스크린샷.' }
@@ -102,6 +102,7 @@ export default {
     title: '새 소식', summary: '프로젝트와 이 허브의 변경 사항입니다. 최신 소식이 맨 위에 있습니다.',
     items: [
       { t: 'Gemini Agent 페이지가 생겼습니다', d: '새 페이지: [Gemini Agent 여는 방법](gemini-agent)을 단계별로 안내합니다. 허브에서 Monothread라고 하던 것을 이제 Gemini Agent라고 합니다. 작업에는 계속 `Monothread`라고 나오며, 같은 모델입니다.' },
+      { t: 'QM 팀 근무 시간', d: '누가 언제 있는지 [도움 받기](help/qms)에서 볼 수 있습니다.' },
       { t: 'Honeycomb Hub가 열렸습니다', d: '안내, 영상, 빠른 도움말, 평가 점검을 한국어, 영어, 독일어로 볼 수 있습니다.' },
       { t: '가이드라인: 설정이 더 명확해졌습니다', d: '두 모델: Neon을 선택하고 Task를 켠 Gemini, 그리고 Shopping Research를 쓰는 GPT. 세 모델: Gemini 사이드바에 있는 Gemini Agent. 새 내용: 선택 화면 스크린샷에 나와야 하는 것. 작업은 계속 웹에서만 하고, 평가 규칙은 같습니다.' },
       { t: '가이드라인: 첫 버전', d: '처음 공개된 버전입니다.' }
@@ -347,6 +348,7 @@ export default {
     blocks: [
       { items: [{ t: '빠른 도움말', d: '문제를 입력하면 답이 나옵니다.' }, { t: 'War Room', d: '프로젝트 팀의 실시간 도움.' }, { t: 'Outlier 커뮤니티', d: '소식, 질문, QM에게 메시지.' }, { t: '전체 가이드라인', d: '모든 규칙을 한곳에서.' }] },
       { title: '이럴 때는 꼭 팀에 물어보세요', items: ['로그인 정보가 없거나 두 Google 계정이 모두 안 될 때', 'Neon, Task, Shopping Research, Agent를 쓸 수 없을 때', '첫 프롬프트가 없거나 어느 모델인지 확실하지 않을 때', '대화의 완전한 증빙을 낼 수 없을 때'] },
+      { title: 'QM 팀 근무 시간', lead: '개별 도움이 필요한가요? Outlier 커뮤니티에서 QM에게 메시지를 보내세요. 주말에는 모든 QM이 있는 것은 아닙니다.', head: ['이름', '근무일', '시간(PST)'], days: '월~금', range: '{a}~{b}', and: ', ', noHolidays: '공휴일 제외', unknown: '아직 공지되지 않음', note: '모든 시간은 PST(태평양 표준시)입니다. 겨울에는 한국이 17시간, 독일이 9시간 빠릅니다.' },
       { title: '메시지에 쓸 내용', text: '작업: [두 모델 또는 세 모델]\n모델: [Task / GPT_ShoppingResearch / Gemini Agent / Dots / Muse]\n작업 페이지: [예: Model Identity Verification]\n무슨 일이 있었는지: [한두 문장]\n해 본 것: [없으면 “아직 없음”]' },
       { text: '비밀번호는 절대 보내지 말고, 스크린샷에 개인 정보가 없는지 확인하세요.' }
     ]

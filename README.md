@@ -43,6 +43,7 @@ English holds the whole structure. German and Korean hold the same shape with on
 | Self-help answers | `content/<lang>/faq.mjs`. An answer's id is its link, so never rename it. |
 | Full guidelines | `content/<lang>/guidelines.md` |
 | Links, the order of pages, the feedback form | `content/site.json` |
+| The QM team's working hours | `qms` in `content/site.json`, once for all languages |
 | Words of buttons and menus | `content/<lang>/ui.mjs` |
 | Rating check and Video splitter | words in `content/<lang>/tools.mjs`, rules in `src/check.js`, splitter in `src/splitter.js` |
 | What's new | `updates.items` in `content/<lang>/pages.mjs`, and `updated` in `content/site.json` |

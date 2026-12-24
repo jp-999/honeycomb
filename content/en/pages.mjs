@@ -35,7 +35,7 @@ export default {
       { kind: 'cards', title: 'Where to ask', cols: 1, items: [
         { icon: 'news', t: 'Project Announcements', d: 'Important changes. Read these first.' },
         { icon: 'help', t: 'Project Help', d: 'Questions about instructions, tools or requirements.' },
-        { icon: 'chat', t: 'Direct message', d: 'A Quality Manager (QM), when you need help one to one.' }
+        { icon: 'chat', t: 'Direct message', d: 'A Quality Manager (QM), when you need help one to one. [Who is there when?](help/qms)' }
       ] },
       { kind: 'links', items: [{ label: 'Honeycomb channel', link: 'channel' }] },
       { kind: 'callout', tone: 'warn', title: 'Never in a public thread', text: 'Logins, task IDs, or screenshots with personal details.' }
@@ -104,6 +104,7 @@ export default {
     title: 'What’s new', icon: 'news', summary: 'Changes to the project and to this hub, newest first.',
     items: [
       { date: '2026-12-24', t: 'Gemini Agent has its own page', d: 'New: [How to open Gemini Agent](gemini-agent), step by step. The hub now says Gemini Agent wherever it said Monothread. Your task still says `Monothread`: it’s the same model.' },
+      { date: '2026-12-24', t: 'QM team: working hours', d: 'See who is there and when, in [Get help](help/qms).' },
       { date: '2026-12-24', t: 'The Honeycomb Hub is open', d: 'Guides, clips, self-help and a Rating check, in English, German and Korean.' },
       { date: '2026-12-23', t: 'Guidelines: clearer setup', d: 'Two models: Gemini with Neon and Task on, and GPT with Shopping Research. Three models: Gemini Agent, from Gemini’s sidebar. New: what a selection screenshot must show. Tasks stay on the Web, and the rating rules are the same.' },
       { date: '2026-12-22', t: 'Guidelines: first version', d: 'The first published version.' }
@@ -350,6 +351,7 @@ export default {
     blocks: [
       { kind: 'cards', cols: 2, items: [{ icon: 'sparkle', t: 'Quick self-help', d: 'Type your problem, get the answer.', route: 'troubleshooting' }, { icon: 'meet', t: 'War Room', d: 'Live help from the project team.', route: 'war-room' }, { icon: 'chat', t: 'Outlier Community', d: 'News, questions, messages to a QM.', route: 'community' }, { icon: 'book', t: 'Full guidelines', d: 'Every rule, in one place.', route: 'guidelines' }] },
       { kind: 'list', id: 'when', title: 'Always ask the team when', items: ['a login is missing, or neither Google account works,', 'Neon, Task, Shopping Research or Agent isn’t available,', 'the first prompt is missing or you’re not sure which model you need,', 'you can’t provide complete proof of a chat.'] },
+      { kind: 'qms', id: 'qms', title: 'QM team: working hours', lead: 'Need help one to one? Message a QM on the Outlier Community. Not all QMs are available on weekends.', head: ['Member', 'Working days', 'Hours (PST)'], days: 'Mon to Fri', range: '{a} to {b}', and: ' and ', noHolidays: 'not on holidays', unknown: 'Not posted yet', note: 'All times are in PST (Pacific Standard Time). In winter, Germany is 9 hours ahead and Korea 17 hours.' },
       { kind: 'copy', id: 'message', title: 'What to put in your message', text: 'Task: [two or three models]\nModel: [Task / GPT_ShoppingResearch / Gemini Agent / Dots / Muse]\nPage of the task: [for example Model Identity Verification]\nWhat happened: [one or two sentences]\nWhat I tried: [or "nothing yet"]' },
       { kind: 'callout', tone: 'warn', text: 'Never send passwords, and check that your screenshots show nothing private.' }
     ]

@@ -33,7 +33,7 @@ export default {
       { title: 'Wo du fragen kannst', items: [
         { t: 'Project Announcements', d: 'Wichtige Änderungen. Lies sie zuerst.' },
         { t: 'Project Help', d: 'Fragen zu Anleitungen, Tools oder Anforderungen.' },
-        { t: 'Direktnachricht', d: 'An einen Quality Manager (QM), wenn du persönlich Hilfe brauchst.' }
+        { t: 'Direktnachricht', d: 'An einen Quality Manager (QM), wenn du persönlich Hilfe brauchst. [Wer ist wann da?](help/qms)' }
       ] },
       { items: [{ label: 'Honeycomb-Kanal' }] },
       { title: 'Nie in einem öffentlichen Beitrag', text: 'Zugangsdaten, Aufgaben-IDs oder Screenshots mit persönlichen Angaben.' }
@@ -102,6 +102,7 @@ export default {
     title: 'Was ist neu', summary: 'Änderungen am Projekt und an diesem Hub, das Neueste zuerst.',
     items: [
       { t: 'Gemini Agent hat eine eigene Seite', d: 'Neu: [So öffnest du Gemini Agent](gemini-agent), Schritt für Schritt. Der Hub sagt jetzt Gemini Agent, wo vorher Monothread stand. In deiner Aufgabe steht weiter `Monothread`: Das ist dasselbe Modell.' },
+      { t: 'QM-Team: Arbeitszeiten', d: 'Wer wann da ist, steht unter [Hilfe bekommen](help/qms).' },
       { t: 'Der Honeycomb Hub ist da', d: 'Anleitungen, Clips, Schnellhilfe und ein Bewertungs-Check, auf Deutsch, Englisch und Koreanisch.' },
       { t: 'Richtlinien: klarere Einrichtung', d: 'Zwei Modelle: Gemini mit Neon und eingeschaltetem Task, und GPT mit Shopping Research. Drei Modelle: Gemini Agent, aus der Seitenleiste von Gemini. Neu: was ein Screenshot der Auswahl zeigen muss. Aufgaben bleiben im Web, die Bewertungsregeln sind gleich.' },
       { t: 'Richtlinien: erste Fassung', d: 'Die erste veröffentlichte Fassung.' }
@@ -347,6 +348,7 @@ export default {
     blocks: [
       { items: [{ t: 'Schnellhilfe', d: 'Problem eintippen, Antwort bekommen.' }, { t: 'War Room', d: 'Live-Hilfe vom Projektteam.' }, { t: 'Outlier Community', d: 'Neuigkeiten, Fragen, Nachrichten an einen QM.' }, { t: 'Alle Richtlinien', d: 'Jede Regel an einem Ort.' }] },
       { title: 'Frag das Team immer, wenn', items: ['Zugangsdaten fehlen oder beide Google-Konten nicht funktionieren,', 'Neon, Task, Shopping Research oder Agent nicht verfügbar ist,', 'der erste Prompt fehlt oder du nicht sicher bist, welches Modell du brauchst,', 'du eine Unterhaltung nicht vollständig nachweisen kannst.'] },
+      { title: 'QM-Team: Arbeitszeiten', lead: 'Du brauchst persönlich Hilfe? Schreib einem QM in der Outlier Community. Am Wochenende sind nicht alle QMs da.', head: ['Mitglied', 'Arbeitstage', 'Zeiten (PST)'], days: 'Mo bis Fr', range: '{a} bis {b}', and: ' und ', noHolidays: 'nicht an Feiertagen', unknown: 'Noch nicht bekannt', note: 'Alle Zeiten sind in PST (Pacific Standard Time). Im Winter ist es in Deutschland 9 Stunden später und in Korea 17 Stunden.' },
       { title: 'Das gehört in deine Nachricht', text: 'Aufgabe: [zwei oder drei Modelle]\nModell: [Task / GPT_ShoppingResearch / Gemini Agent / Dots / Muse]\nSeite der Aufgabe: [zum Beispiel Model Identity Verification]\nWas passiert ist: [ein, zwei Sätze]\nWas ich versucht habe: [oder „noch nichts“]' },
       { text: 'Schick nie Passwörter, und achte darauf, dass deine Screenshots nichts Privates zeigen.' }
     ]

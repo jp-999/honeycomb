@@ -20,7 +20,7 @@
     ORDER.forEach((id) => {
       const p = P(id), bl = flat(p.blocks), name = HC.plain(p.title);
       add(id, name, sec(id), [p.summary, p.nav, id === 'home' ? [p.hero.p, p.how.items] : bl.filter((b) => !(b.id && b.title)), id === 'glossary' ? p.items : '', id === 'examples' ? [p.good, p.bad] : '']);
-      bl.forEach((b) => { if (b.id && b.title) add(`${id}/${b.id}`, b.title, name, b.kind === 'finder' ? p.drivers : b); if (b.kind === 'qa') b.items.forEach((q) => add(`${id}/q-${q.id}`, q.q, name, [q.a, q.steps])); });
+      bl.forEach((b) => { if (b.id && b.title) add(`${id}/${b.id}`, b.title, name, b.kind === 'finder' ? p.drivers : b.kind === 'qms' ? [b.lead, b.note, HC.site.qms.team.map((q) => '@' + q.name)] : b); if (b.kind === 'qa') b.items.forEach((q) => add(`${id}/q-${q.id}`, q.q, name, [q.a, q.steps])); });
       if (p.helper) add(id, p.helper.title, name, [p.helper.intro]);
       if (id === 'task') [...new Set(T.two.concat(T.three))].forEach((k) => { const s = T.steps[k]; add('task/' + k, s.title, name, [s.name, s.do, s.note, s.more]); });
       if (id === 'videos') HC.site.clipOrder.forEach((k) => add('videos/' + k, HC.clip(k).title, name, ''));
@@ -137,6 +137,13 @@
   };
   /* A link to a step that only one of the two tracks has (Set up both models, the Agent) opens that track. */
   HC.trackFor = (step) => { const T = HC.D.task; if (T.steps[step] && track().indexOf(step) < 0) { S.pref.type = T.two.indexOf(step) >= 0 ? 'two' : 'three'; HC.save(); } };
+
+  /* ---------- The QM team's working hours: who and when stands once in site.json, the words come with the page ---------- */
+  HC.addBlock('qms', (b) => {
+    const clock = (t) => { if (HC.lang !== 'en') return t; const [h, m] = t.split(':'); return `${+h % 12 || 12}:${m}\u00a0${+h < 12 ? 'AM' : 'PM'}`; }, cell = (i, x) => `<td data-l="${esc(b.head[i])}">${x}</td>`;
+    const row = (q) => `<tr>${cell(0, HC.ext(HC.site.qms.profiles + q.name, '@' + esc(q.name)))}${cell(1, esc(b.days) + (q.holidays === false ? `, ${esc(b.noHolidays)}` : ''))}${cell(2, q.hours.length ? q.hours.map(([a, z]) => esc(HC.fmt(b.range, { a: clock(a), b: clock(z) }))).join(esc(b.and)) : `<span class="muted">${esc(b.unknown)}</span>`)}</tr>`;
+    return `<div class="tbl"><table><thead><tr>${b.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${HC.site.qms.team.map(row).join('')}</tbody></table></div><p class="muted qm-n">${rich(b.note)}</p>`;
+  });
 
   /* ---------- Drivers: type what went wrong, get the driver's name ---------- */
   HC.addBlock('finder', () => '<div class="finder"></div>');

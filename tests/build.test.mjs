@@ -79,6 +79,12 @@ test('Gemini Agent: how to open it, in six explicit steps and in the self-help',
     assert.match(answer(l, 'agent-where'), /gemini\.google\.com/, l); assert.match(answer(l, 'monothread'), /Gemini Agent/, l);
   }
 });
+test('QM team: the hours as posted, once for every language, with nothing made up', () => {
+  const H = Object.fromEntries(site.qms.team.map((q) => [q.name, q.hours.map((x) => x.join('-')).join(' ') + (q.holidays === false ? ' no holidays' : '')]));
+  assert.deepEqual(H, { 'Andy.D-QM': '07:00-15:00 no holidays', Davide_QMO_IT: '19:00-02:00', 'gabriel.fonseca': '12:00-18:00', Huan_QM: '05:00-13:00', 'jake.ruiz': '08:00-11:00 20:00-23:00', Jayanth_Peddi_QM: '', Jesus_O_QMO_AR_Coding: '09:00-17:00', Yash_Attri_QM: '01:00-09:00 no holidays' });
+  for (const q of site.qms.team) { assert.match(q.name, /^[\w.-]+$/); for (const t of q.hours.flat()) assert.match(t, /^([01]\d|2[0-3]):[0-5]\d$/); } assert.equal(site.qms.profiles, 'https://community.outlier.ai/u/');
+  for (const l of LANGS) { const b = lang[l].pages.help.blocks.find((x) => x.id === 'qms'); assert.match(b.note, /PST/, l); assert.match(b.lead, { en: /Not all QMs.*weekends/, de: /Wochenende sind nicht alle/, ko: /주말에는 모든 QM이/ }[l], l); assert.ok(/9/.test(b.note) && /17/.test(b.note), l); }
+});
 test('a reminder needs a message that is left, counts, and is sent once', () => {
   const LEFT = { en: /only if you have a message left/, de: /nur, wenn du noch eine Nachricht übrig hast/, ko: /보낼 메시지가 남아 있을 때만/ }, ONCE = { en: /only once|\*\*one\*\*|<strong>one<\/strong>|only <strong>once/, de: /nur einmal|\*\*eine\*\*|<strong>eine<\/strong>|nur <strong>einmal/, ko: /한 번/ };
   for (const l of LANGS) {
