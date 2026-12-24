@@ -4,7 +4,7 @@ export default {
   home: {
     title: 'Start',
     hero: { h: 'Deine Honeycomb-Aufgabe, Schritt für Schritt.', p: 'Du schickst zwei oder drei KI-Modellen denselben Prompt, sicherst Nachweise für jede Unterhaltung und sagst, welches Modell am meisten geholfen hat.', go: 'Loslegen', help: 'Ich komme nicht weiter' },
-    pick: { h: 'Was vergleicht deine Aufgabe?', two: { t: 'Zwei Modelle', d: '`Task` und `GPT_ShoppingResearch`. Unentschieden ist erlaubt.' }, three: { t: 'Drei Modelle', d: 'Gemini Agent (in deiner Aufgabe `Monothread`), `Dots` und `Muse`. Rangfolge, kein Unentschieden.' } },
+    pick: { h: 'Was vergleicht deine Aufgabe?', two: { t: 'Zwei Modelle', d: '`Task` und `GPT_ShoppingResearch`. Unentschieden ist erlaubt.' }, three: { t: 'Drei Modelle', d: '`Gemini Agent`, `Dots` und `Muse`. Rangfolge, kein Unentschieden.' } },
     ob: { t: 'Neu hier? Beginn mit dem Onboarding', d: 'Sechs kurze Schritte: die Plattform, wo du Hilfe bekommst, deine Konten und deine erste Aufgabe.', cont: 'Onboarding fortsetzen' },
     how: { h: 'So läuft eine Aufgabe ab', items: [
       { t: 'Lesen', d: 'Das Ziel des Nutzers, der genaue erste Prompt, die Dateien.' },
@@ -101,7 +101,7 @@ export default {
   updates: {
     title: 'Was ist neu', summary: 'Änderungen am Projekt und an diesem Hub, das Neueste zuerst.',
     items: [
-      { t: 'Gemini Agent hat eine eigene Seite', d: 'Neu: [So öffnest du Gemini Agent](gemini-agent), Schritt für Schritt. Der Hub sagt jetzt Gemini Agent, wo vorher Monothread stand. In deiner Aufgabe steht weiter `Monothread`: Das ist dasselbe Modell.' },
+      { t: 'Gemini Agent hat eine eigene Seite', d: 'Neu: [So öffnest du Gemini Agent](gemini-agent), Schritt für Schritt.' },
       { t: 'QM-Team: Arbeitszeiten', d: 'Wer wann da ist, steht unter [Hilfe bekommen](help/qms).' },
       { t: 'Der Honeycomb Hub ist da', d: 'Anleitungen, Clips, Schnellhilfe und ein Bewertungs-Check, auf Deutsch, Englisch und Koreanisch.' },
       { t: 'Richtlinien: klarere Einrichtung', d: 'Zwei Modelle: Gemini mit Neon und eingeschaltetem Task, und GPT mit Shopping Research. Drei Modelle: Gemini Agent, aus der Seitenleiste von Gemini. Neu: was ein Screenshot der Auswahl zeigen muss. Aufgaben bleiben im Web, die Bewertungsregeln sind gleich.' },
@@ -145,7 +145,7 @@ export default {
     }
   },
   'gemini-agent': {
-    title: 'So öffnest du Gemini Agent', nav: 'Gemini Agent öffnen', summary: 'Für Aufgaben mit drei Modellen. **Gemini Agent** ist der Agent in der Seitenleiste von Gemini. In deiner Aufgabe heißt er `Monothread`: Das ist dasselbe Modell.',
+    title: 'So öffnest du Gemini Agent', nav: 'Gemini Agent öffnen', summary: 'Für Aufgaben mit drei Modellen. **Gemini Agent** ist der Agent in der Seitenleiste von Gemini.',
     blocks: [
       { title: 'Sechs Schritte, in dieser Reihenfolge', items: [
         { t: 'Öffne Gemini im Browser', d: 'Geh auf **gemini.google.com**. Nimm nicht die Handy-App: Aufgaben laufen nur im Web.' },
@@ -157,8 +157,7 @@ export default {
       ] },
       { items: [{ alt: 'Gemini im Web: Oben in der Seitenleiste ist Agent ausgewählt', caption: 'So ist es richtig: **Agent** ist ausgewählt (1). Das ist eine Zeichnung, dein Bildschirm kann etwas anders aussehen.' }, { alt: 'Die echte Seitenleiste von Gemini im Web, mit Agent ganz oben', caption: 'Hier klickst du: auf den ersten Eintrag in der Seitenleiste von Gemini.' }] },
       { title: 'Ist das wirklich Gemini Agent?', head: ['Auf deinem Bildschirm', 'Gemini Agent?'], rows: [['**Agent** ist in der Seitenleiste ausgewählt', '✓ Ja'], ['Agent ist ausgewählt, aber das NEW-Schild fehlt', '✓ Ja. Das Schild ist nicht nötig.'], ['**Neon** mit eingeschaltetem **Task**', '✗ Nein. So richtest du `Task` ein, in Aufgaben mit zwei Modellen.'], ['Flash, Carbon, Hydrogen, Auto oder ein anderes Modell', '✗ Nein. Nimm nie eins davon als Ersatz.'], ['Nur ein Gemini-Stern oder „Working on it“', '✗ Das beweist nichts. Zeig den ausgewählten Eintrag.']] },
-      { title: 'Agent ist nicht da?', text: 'Prüfe, ob du mit dem **Hauptkonto** von Google aus deiner Aufgabe angemeldet bist, und sieh noch einmal oben in der Seitenleiste nach. Fehlt er immer noch, oder bist du unsicher? **Hör auf und melde dich beim Projektteam.** Kein anderes Modell ersetzt ihn.', links: [{ label: 'Nachricht für das Team kopieren' }] },
-      { title: 'Gemini Agent und Monothread sind dasselbe Modell', text: 'In deiner Aufgabe steht `Monothread`, zum Beispiel bei der Rangfolge und im Feld `Monothread Outcome`. Gemeint ist immer Gemini Agent.' }
+      { title: 'Agent ist nicht da?', text: 'Prüfe, ob du mit dem **Hauptkonto** von Google aus deiner Aufgabe angemeldet bist, und sieh noch einmal oben in der Seitenleiste nach. Fehlt er immer noch, oder bist du unsicher? **Hör auf und melde dich beim Projektteam.** Kein anderes Modell ersetzt ihn.', links: [{ label: 'Nachricht für das Team kopieren' }] }
     ]
   },
   proof: {
@@ -169,7 +168,7 @@ export default {
         { t: 'Screenshot der Unterhaltung', d: '**Nach** dem Chat. Eine deiner Nachrichten, eine Antwort und dasselbe Modell mit demselben Modus.' },
         { t: 'Freigabelink oder Aufnahme', d: 'Die **ganze** Unterhaltung. Kein Share-Button? Dann eine Aufnahme, von der Auswahl des Modells bis zum Ende.' }
       ] },
-      { title: 'Was auf den Screenshots ausgewählt sein muss', head: ['Modell', 'Es zeigt'], rows: [['`Task`', 'Gemini mit **Neon** ausgewählt **und** **Task** eingeschaltet'], ['`GPT_ShoppingResearch`', '**Shopping Research** ist aktiv'], ['Gemini Agent (`Monothread`)', '**Agent** ist in der Seitenleiste von Gemini ausgewählt. Das NEW-Schild darf fehlen. [So öffnest du ihn](gemini-agent)'], ['`Dots`, `Muse`', 'Die Einrichtung, die in deiner Aufgabe steht']] },
+      { title: 'Was auf den Screenshots ausgewählt sein muss', head: ['Modell', 'Es zeigt'], rows: [['`Task`', 'Gemini mit **Neon** ausgewählt **und** **Task** eingeschaltet'], ['`GPT_ShoppingResearch`', '**Shopping Research** ist aktiv'], ['`Gemini Agent`', '**Agent** ist in der Seitenleiste von Gemini ausgewählt. Das NEW-Schild darf fehlen. [So öffnest du ihn](gemini-agent)'], ['`Dots`, `Muse`', 'Die Einrichtung, die in deiner Aufgabe steht']] },
       { title: 'Der Link: nur vom Share-Button', alt: 'Links die Adresszeile: falsch. Rechts der Share-Button und der Link, den er erstellt: richtig.' },
       { text: 'Öffne den Link einmal, bevor du ihn einfügst. Ist es die richtige Unterhaltung, ist sie vollständig, und können auch andere sie öffnen?' },
       { title: 'Das zählt nicht als Nachweis', items: ['Ein Logo, ein Stern oder „Working on it“', 'Ein Modellname, der in eine Nachricht getippt ist', 'Eine Option, die in der Liste steht, aber nicht ausgewählt ist', 'Ein exportiertes Dokument statt eines Screenshots', 'Ein Foto von deinem Bildschirm'] },
@@ -191,7 +190,7 @@ export default {
         { title: '`2-Way SxS Preference`: wähle eine', items: [{ t: '1. Task is much better', d: 'Task ist deutlich besser.' }, { t: '2. Task is somewhat better', d: 'Task ist etwas besser.' }, { t: '3. About the same (Tie)', d: 'Nach allen drei Fragen bleibt kein echter Unterschied.' }, { t: '4. GPT_ShoppingResearch is somewhat better', d: 'GPT ist etwas besser.' }, { t: '5. GPT_ShoppingResearch is much better', d: 'GPT ist deutlich besser.' }] },
         { picture: { alt: 'Das Feld 2-Way SxS Preference in der Aufgabe, mit seinen fünf Optionen aufgeklappt' } }
       ], three: [
-        { title: '`Rank 1`, `Rank 2`, `Rank 3`', items: ['**Rank 1** ist das beste, **Rank 2** das mittlere, **Rank 3** das schlechteste.', 'Nimm Gemini Agent (in der Liste `Monothread`), `Dots` und `Muse` je genau einmal. **Kein Unentschieden**, auch wenn alle drei scheitern.', 'Rank 1 geändert? Dann prüfe die anderen beiden noch einmal.'] },
+        { title: '`Rank 1`, `Rank 2`, `Rank 3`', items: ['**Rank 1** ist das beste, **Rank 2** das mittlere, **Rank 3** das schlechteste.', 'Nimm `Gemini Agent`, `Dots` und `Muse` je genau einmal. **Kein Unentschieden**, auch wenn alle drei scheitern.', 'Rank 1 geändert? Dann prüfe die anderen beiden noch einmal.'] },
         { title: 'So knapp, dass du dich nicht entscheiden kannst?', text: 'Geh die drei Fragen der Reihe nach durch. Der erste kleine Unterschied entscheidet.' }
       ] },
       { title: 'Besser heißt nicht gelöst', text: 'Scheitern alle Modelle, ist trotzdem eines das beste. Sein [Outcome](outcome) kann `Failed` sein.' }
@@ -229,7 +228,7 @@ export default {
         won: { q: 'Hat es gewonnen oder liegt es auf Platz eins?', help: 'Ein Unentschieden ist kein Sieg.', options: [{ label: 'Ja' }, { label: 'Nein, oder unentschieden' }] },
         well: { q: 'Ist das Outcome `Goal met well`?', options: [{ label: 'Ja' }, { label: 'Nein' }] },
         flaw: { q: 'Gab es einen Fehler, der wichtig war?', options: [{ label: 'Nein' }, { label: 'Ja' }] },
-        rNone: { value: '`None (Task won cleanly)` oder `None (Monothread won cleanly)`', text: 'Lass den `Secondary Driver` leer.' },
+        rNone: { value: '`None (Task won cleanly)` oder `None (Gemini Agent won cleanly)`', text: 'Lass den `Secondary Driver` leer.' },
         rReal: { value: 'Wähle ein echtes Problem', text: 'Nimm das wichtigste. Die Liste unten hilft dir, seinen Namen zu finden.', links: [{ label: 'Finde den richtigen Driver' }] }
       }
     },
@@ -295,7 +294,7 @@ export default {
     fin: { t: 'Bereit zum Abschicken', d: 'Klicke in deiner Aufgabe auf `Submit task`. Gut gemacht!' }
   },
   examples: {
-    title: 'Beispiele', summary: 'Fünf fertige Bewertungen, die zusammenpassen. Nimm die Fakten aus deinen eigenen Chats, nicht diese Wörter. `Monothread` in einem Feldnamen heißt Gemini Agent.',
+    title: 'Beispiele', summary: 'Fünf fertige Bewertungen, die zusammenpassen. Nimm die Fakten aus deinen eigenen Chats, nicht diese Wörter.',
     good: [
       { t: 'Das andere Modell gewinnt', tr: 'GPT_ShoppingResearch lieferte die gewünschte Zusammenfassung zum Herunterladen und alle verlangten Vergleiche. Task gab einen nützlichen Vergleich, aber nur als HTML-Ansicht. Die gewünschte Datei fehlte.', why: 'Task hat geholfen, aber der Nutzer hat immer noch keine Datei. Das ist `Partially met`, und die fehlende Datei ist der Driver.' },
       { t: 'Drei Modelle, je ein Rang', tr: 'Dots schrieb eine vollständige Nachricht im lockeren Ton, den der Nutzer wollte. Gemini Agent hatte alle nötigen Details, klang aber holprig und zu förmlich, darum musste die Nachricht umgeschrieben werden. Muse wurde Letzter, weil wichtige Teile fehlten.', why: 'Der Inhalt stimmte, der Ton nicht. Darum ist die Sprache der Driver.' },
@@ -359,7 +358,7 @@ export default {
     items: [
       ['Task oder Gemini Task', 'In einer Aufgabe mit zwei Modellen: Gemini mit **Neon** ausgewählt und **Task** eingeschaltet. Nicht Chat und nicht Gemini Agent.'],
       ['GPT_ShoppingResearch', 'Das andere Modell in einer Aufgabe mit zwei Modellen: GPT mit aktivem **Shopping Research**. Du musst nicht Astra oder ein anderes Modell wählen.'],
-      ['Gemini Agent (Monothread)', 'In einer Aufgabe mit drei Modellen: der **Agent** in der Seitenleiste von Gemini. In deiner Aufgabe heißt er `Monothread`. Nicht Neon mit Task. [So öffnest du ihn](gemini-agent)'],
+      ['Gemini Agent', 'In einer Aufgabe mit drei Modellen: der **Agent** in der Seitenleiste von Gemini. Nicht Neon mit Task. [So öffnest du ihn](gemini-agent)'],
       ['Dots und Muse', 'Die beiden anderen Modelle in einer Aufgabe mit drei Modellen. Richte sie so ein, wie es in deiner Aufgabe steht. Die Regel mit Shopping Research gilt nur für GPT, nicht für Dots.'],
       ['Modus', 'Eine Funktion, die du in einer App einschaltest, etwa Task oder Shopping Research. Die richtige App allein reicht nicht.'],
       ['User turn', 'Eine Nachricht von dir an ein Modell. Der erste Prompt ist Turn 1. Auch eine Erinnerung zählt.'],

@@ -8,7 +8,7 @@ Nimm die Sprache und das Land aus deiner Aufgabe. Beurteile die Antworten, die d
 
 ## Zwei Prüfungen vor jedem Durchlauf {#checks}
 
-1. **Das richtige Modell und der richtige Modus, bevor du etwas schickst.** Zwei Modelle: `Task` ist Gemini mit ausgewähltem **Neon** und eingeschaltetem **Task**, und `GPT_ShoppingResearch` ist GPT mit aktivem **Shopping Research**. Drei Modelle: **Gemini Agent** (in deiner Aufgabe `Monothread`) ist der Agent in der Seitenleiste von Gemini, `Dots` und `Muse` richtest du so ein, wie es in deiner Aufgabe steht.
+1. **Das richtige Modell und der richtige Modus, bevor du etwas schickst.** Zwei Modelle: `Task` ist Gemini mit ausgewähltem **Neon** und eingeschaltetem **Task**, und `GPT_ShoppingResearch` ist GPT mit aktivem **Shopping Research**. Drei Modelle: `Gemini Agent` ist der Agent in der Seitenleiste von Gemini, `Dots` und `Muse` richtest du so ein, wie es in deiner Aufgabe steht.
 2. **Der erste Prompt, genau so, wie er dasteht.** Kopier `Initial prompt — native` in einen neuen Chat mit jedem Modell. Ändere nichts: kein korrigierter Tippfehler, keine Übersetzung, keine Begrüßung, keine zusätzliche Bitte.
 
 Ein Logo, ein getippter Modellname oder eine Option, die nur in der Liste steht, beweist nicht, was ausgewählt war.
@@ -30,7 +30,7 @@ Ein Logo, ein getippter Modellname oder eine Option, die nur in der Liste steht,
 
 | Was sich ändert | Zwei Modelle | Drei Modelle |
 |---|---|---|
-| Modelle | `Task` und `GPT_ShoppingResearch` | Gemini Agent (`Monothread`), `Dots` und `Muse` |
+| Modelle | `Task` und `GPT_ShoppingResearch` | `Gemini Agent`, `Dots` und `Muse` |
 | Einrichtung | Gemini mit Neon und eingeschaltetem Task. GPT mit aktivem Shopping Research. | Gemini Agent, aus der Seitenleiste von Gemini. Dots und Muse so, wie es in deiner Aufgabe steht. |
 | Vergleich | Eine von fünf Optionen in `2-Way SxS Preference`. Unentschieden ist erlaubt. | `Rank 1`, `Rank 2`, `Rank 3`. Jedes Modell genau einmal, kein Unentschieden. |
 | Outcome und Driver | Für `Task`, egal ob Sieg, Niederlage oder unentschieden | Für Gemini Agent, egal auf welchem Rang |
@@ -72,7 +72,7 @@ Alles andere ist gleich: der genaue erste Prompt, neue Chats, sichere und gleich
 
 ### 4. Gemini Agent, nur bei drei Modellen
 
-- **Gemini Agent** ist der **Agent** in der Seitenleiste von Gemini. In deiner Aufgabe heißt er `Monothread`. Neon mit Task, Flash, Carbon, Hydrogen, Auto oder ein anderes Modell aus der Liste ist nicht Gemini Agent. [So öffnest du ihn, Schritt für Schritt](gemini-agent)
+- **Gemini Agent** ist der **Agent** in der Seitenleiste von Gemini. Neon mit Task, Flash, Carbon, Hydrogen, Auto oder ein anderes Modell aus der Liste ist nicht Gemini Agent. [So öffnest du ihn, Schritt für Schritt](gemini-agent)
 - Mach einen Screenshot vom ausgewählten Agent vor dem ersten Prompt und einen von der Unterhaltung danach. Das NEW-Schild darf fehlen. Ein Stern oder „Working on it“ beweist nichts.
 - Dein Bildschirm sieht anders aus? Zeig die echten Bedienelemente, die du siehst. Die Handybilder in den Richtlinien sind nur Beispiele.
 - Richte `Dots` und `Muse` einzeln so ein, wie es in deiner Aufgabe steht. Die Regel mit Shopping Research gilt nur für GPT, nicht für Dots.
@@ -129,7 +129,7 @@ Alles andere ist gleich: der genaue erste Prompt, neue Chats, sichere und gleich
 | `Latency / slow response` | Sehr langen Wartezeiten, stummem Hängen, Zeitüberschreitungen, oder wenn eine Erinnerung nötig war. |
 | `Deliverable & mobile UX` | Dem falschen Dateityp, einem kaputten Layout, Zeichensalat, einem gescheiterten Anhang, einer überschriebenen Datei. Das Wort „mobile“ gehört nur zum Namen: Aufgaben bleiben im Web. |
 | `General response quality` | Verfehltem Wunsch. Oberflächlich, unvollständig, zu lang oder schwer zu verstehen. Frühere Nachrichten vergessen. Ohne guten Grund abgelehnt. |
-| `None (Task won cleanly)`, `None (Monothread won cleanly)` | Nur bei einem klaren Sieg. Lass den zweiten Driver leer. |
+| `None (Task won cleanly)`, `None (Gemini Agent won cleanly)` | Nur bei einem klaren Sieg. Lass den zweiten Driver leer. |
 
 Nicht sicher, welcher passt? [Tipp ein, was schiefging](drivers/find).
 

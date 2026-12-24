@@ -32,8 +32,8 @@ export default {
       links: [{ label: 'Accounts and subscriptions', route: 'accounts' }]
     },
     agent: {
-      name: 'Select Gemini Agent for Monothread', short: 'Gemini Agent', title: 'Open Gemini Agent',
-      do: ['Open **gemini.google.com** in your browser and sign in with the main Google account from your task.', 'Click **Agent**, the first entry in the sidebar (1). That’s Gemini Agent, called `Monothread` in your task.', 'Take the **selection screenshot**: it shows Agent, selected. Then start a new conversation with it.', 'Set up **Dots** and **Muse** separately, the way your task describes, with a selection screenshot each.'],
+      name: 'Select Gemini Agent', short: 'Gemini Agent', title: 'Open Gemini Agent',
+      do: ['Open **gemini.google.com** in your browser and sign in with the main Google account from your task.', 'Click **Agent**, the first entry in the sidebar (1). That’s Gemini Agent.', 'Take the **selection screenshot**: it shows Agent, selected. Then start a new conversation with it.', 'Set up **Dots** and **Muse** separately, the way your task describes, with a selection screenshot each.'],
       note: { tone: 'warn', text: 'Neon with Task, Flash, Carbon, Hydrogen or Auto is not Gemini Agent. If the NEW badge is missing, that’s fine.' },
       picture: [{ mock: 'gemini', mode: 'agent', alt: 'Gemini on the Web: Agent is selected at the top of the sidebar', caption: 'A drawing: your screen may look a little different.' }, { shot: 'sidebar', alt: 'The real sidebar of Gemini on the Web, with Agent at the top', caption: 'Where to find it: Agent is the first entry in the sidebar.' }],
       clip: 'setup',

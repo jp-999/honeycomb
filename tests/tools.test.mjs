@@ -14,21 +14,21 @@ const HC = globalThis.HC, { data } = await collect();
 
 /* ---------- the Rating check ---------- */
 const GOOD = 'GPT_ShoppingResearch gave a PDF I could open. Task gave the same prices, but only as a web page.';
-const GOOD3 = 'Dots answered in the right tone. Monothread was too formal, and Muse left out two of the requests.';
+const GOOD3 = 'Dots answered in the right tone. Gemini Agent was too formal, and Muse left out two of the requests.';
 const two = (o) => HC.checkRating(Object.assign({ type: 'two', pref: 4, outcome: 'Partially met', primary: 'Deliverable & mobile UX', secondary: '', comment: GOOD }, o));
-const three = (o) => HC.checkRating(Object.assign({ type: 'three', ranks: ['Dots', 'Monothread', 'Muse'], outcome: 'Partially met', primary: 'Language, register & locale fit', secondary: '', comment: GOOD3 }, o));
+const three = (o) => HC.checkRating(Object.assign({ type: 'three', ranks: ['Dots', 'Gemini Agent', 'Muse'], outcome: 'Partially met', primary: 'Language, register & locale fit', secondary: '', comment: GOOD3 }, o));
 const bad = (r) => r.filter((x) => x.s === 'err').map((x) => x.k), open = (r) => r.filter((x) => x.s === 'todo').map((x) => x.k), all = (r) => r.map((x) => x.k);
 
 test('a finished rating passes, with two models and with three', () => {
-  for (const r of [two(), three(), two({ pref: 1, outcome: 'Goal met well', primary: 'none' }), three({ ranks: ['Monothread', 'Dots', 'Muse'], outcome: 'Goal met well', primary: 'none' })]) { assert.deepEqual(bad(r), []); assert.deepEqual(open(r), []); }
+  for (const r of [two(), three(), two({ pref: 1, outcome: 'Goal met well', primary: 'none' }), three({ ranks: ['Gemini Agent', 'Dots', 'Muse'], outcome: 'Goal met well', primary: 'none' })]) { assert.deepEqual(bad(r), []); assert.deepEqual(open(r), []); }
 });
 test('the examples in the hub pass its own check', () => {
   for (const x of data.lang.en.pages.examples.good) {
     const f = x.f, t = x.type === 'two', none = /^None/.test(f.primary);
-    const r = HC.checkRating({ type: x.type, pref: t ? +f.pref[0] : 0, ranks: t ? [] : f.pref.split(' / ').map((m) => HC.rating.MODELS.find((x) => HC.rating.shown(x) === m)), outcome: f.outcome, primary: none ? 'none' : f.primary, secondary: f.secondary, comment: x.c });
+    const r = HC.checkRating({ type: x.type, pref: t ? +f.pref[0] : 0, ranks: t ? [] : f.pref.split(' / '), outcome: f.outcome, primary: none ? 'none' : f.primary, secondary: f.secondary, comment: x.c });
     assert.deepEqual(bad(r), [], x.t); assert.deepEqual(open(r), [], x.t);
     if (!none) assert.ok(HC.rating.DRIVERS.includes(f.primary), f.primary); if (f.secondary) assert.ok(HC.rating.DRIVERS.includes(f.secondary));
-    if (t) assert.ok(HC.rating.PREF.includes(f.pref)); assert.ok(HC.rating.OUTCOME.includes(f.outcome));
+    if (t) assert.ok(HC.rating.PREF.includes(f.pref)); else assert.deepEqual(f.pref.split(' / ').sort(), [...HC.rating.MODELS].sort()); assert.ok(HC.rating.OUTCOME.includes(f.outcome));
   }
 });
 test('None needs a win, the outcome "Goal met well" and no tie', () => {
@@ -58,10 +58,10 @@ test('the comment: 2 to 4 sentences, 50 to 1,500 characters, the model names, th
   assert.ok(!all(two({ ...slow, comment: 'GPT_ShoppingResearch answered at once. Task made no progress for 7 minutes and stayed stuck.' })).includes('comment.wait'));
   assert.ok(!all(two({ ...slow, comment: 'GPT_ShoppingResearch는 바로 답했습니다. Task는 7분 동안 진전이 없었고 계속 멈춰 있었습니다. 그래서 결과가 없었습니다.' })).includes('comment.wait'));
 });
-test('the comment may say Gemini Agent or Monothread; messages say Gemini Agent', () => {
-  for (const n of ['Gemini Agent', 'The Agent', 'Monothread']) assert.ok(!all(three({ comment: GOOD3.replace('Monothread', n) })).includes('comment.names'), n);
+test('the comment may use the old name of Gemini Agent; messages never do', () => {
+  assert.deepEqual(HC.rating.MODELS, ['Gemini Agent', 'Dots', 'Muse']); for (const n of ['Gemini Agent', 'The Agent', 'Monothread']) assert.ok(!all(three({ comment: GOOD3.replace('Gemini Agent', n) })).includes('comment.names'), n);
   const miss = three({ comment: 'Dots answered in the right tone and Muse left out two of the requests. The last one was too formal.' }).find((r) => r.k === 'comment.names'); assert.equal(miss.v.m, 'Gemini Agent');
-  assert.equal(three({ ranks: ['Monothread', 'Monothread', 'Muse'] }).find((r) => r.k === 'ranks.dup').v.m, 'Gemini Agent'); assert.equal(three({ outcome: '' }).find((r) => r.k === 'outcome.todo').v.m, 'Gemini Agent');
+  assert.equal(three({ ranks: ['Gemini Agent', 'Gemini Agent', 'Muse'] }).find((r) => r.k === 'ranks.dup').v.m, 'Gemini Agent'); assert.equal(three({ outcome: '' }).find((r) => r.k === 'outcome.todo').v.m, 'Gemini Agent');
 });
 test('sentences are counted as people read them', () => {
   for (const [s, n] of [['', 0], ['One', 1], ['One. Two.', 2], ['It cost 3.5 dollars. Fine.', 2], ['The file report.pdf opened. It was right.', 2], ['Task was better, e.g. in prices. GPT was slow!', 2], ['Zu langsam, z.B. 7 min. Dann nichts.', 2], ['첫 문장입니다. 두 번째 문장입니다.', 2], ['He said “stop.” Then it stopped.', 2]]) assert.equal(HC.sentences(s), n, s);

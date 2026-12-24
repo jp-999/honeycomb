@@ -8,7 +8,7 @@ Use the language and country of your task. Judge the answers you really got, not
 
 ## Two checks before every run {#checks}
 
-1. **The right model and mode, before you send anything.** Two models: `Task` is Gemini with **Neon** selected and **Task** on, and `GPT_ShoppingResearch` is GPT with **Shopping Research** active. Three models: **Gemini Agent** (`Monothread` in your task) is the Agent in Gemini’s sidebar, and `Dots` and `Muse` use the setup your task gives.
+1. **The right model and mode, before you send anything.** Two models: `Task` is Gemini with **Neon** selected and **Task** on, and `GPT_ShoppingResearch` is GPT with **Shopping Research** active. Three models: `Gemini Agent` is the Agent in Gemini’s sidebar, and `Dots` and `Muse` use the setup your task gives.
 2. **The first prompt, exactly as written.** Copy `Initial prompt — native` into a new chat with each model. Change nothing: no corrected typo, no translation, no greeting, no extra request.
 
 A logo, a typed model name or an option that is only listed doesn’t prove what was selected.
@@ -30,7 +30,7 @@ A logo, a typed model name or an option that is only listed doesn’t prove what
 
 | What changes | Two models | Three models |
 |---|---|---|
-| Models | `Task` and `GPT_ShoppingResearch` | Gemini Agent (`Monothread`), `Dots` and `Muse` |
+| Models | `Task` and `GPT_ShoppingResearch` | `Gemini Agent`, `Dots` and `Muse` |
 | Setup | Gemini with Neon and Task on. GPT with Shopping Research active. | Gemini Agent, from Gemini’s sidebar. Dots and Muse as your task says. |
 | Comparison | One of five options in `2-Way SxS Preference`. A tie is allowed. | `Rank 1`, `Rank 2`, `Rank 3`. Each model once, no ties. |
 | Outcome and drivers | For `Task`, whether it wins, loses or ties | For Gemini Agent, whatever its rank |
@@ -72,7 +72,7 @@ Everything else is the same: the exact first prompt, new chats, safe and matchin
 
 ### 4. Gemini Agent, three models only
 
-- **Gemini Agent** is the **Agent** in Gemini’s sidebar. Your task calls it `Monothread`. Neon with Task, Flash, Carbon, Hydrogen, Auto or another model from the list is not Gemini Agent. [How to open it, step by step](gemini-agent)
+- **Gemini Agent** is the **Agent** in Gemini’s sidebar. Neon with Task, Flash, Carbon, Hydrogen, Auto or another model from the list is not Gemini Agent. [How to open it, step by step](gemini-agent)
 - Take a screenshot of the selected Agent before the first prompt, and one of the conversation after it. The NEW badge may be missing. A star or “Working on it” proves nothing.
 - Your screen looks different? Show the real controls you see. The phone pictures in the guidelines are only examples.
 - Set up `Dots` and `Muse` separately, as your task says. GPT’s Shopping Research rule is not for Dots.
@@ -129,7 +129,7 @@ Everything else is the same: the exact first prompt, new chats, safe and matchin
 | `Latency / slow response` | Very long waits, silent stalls, timeouts, or it needed a reminder. |
 | `Deliverable & mobile UX` | The wrong file type, a broken layout, garbled characters, a failed attachment, an overwritten file. The word “mobile” is only part of the name: tasks stay on the Web. |
 | `General response quality` | Missed the request. Shallow, incomplete, too long or hard to follow. Forgot earlier messages. Refused without a good reason. |
-| `None (Task won cleanly)`, `None (Monothread won cleanly)` | Only a clean win. Leave the second driver blank. |
+| `None (Task won cleanly)`, `None (Gemini Agent won cleanly)` | Only a clean win. Leave the second driver blank. |
 
 Not sure which one? [Type what went wrong](drivers/find).
 
