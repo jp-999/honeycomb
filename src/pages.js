@@ -174,7 +174,7 @@
   R.examples = (p) => {
     const blank = HC.D.tools.check.blank;
     return `${head('examples')}<div class="exs">${p.good.map((x) => {
-      const m = x.type === 'two' ? 'Task' : 'Monothread', row = (l, v) => `<div><small>${esc(l)}</small><span>${esc(v)}</span></div>`;
+      const m = x.type === 'two' ? 'Task' : 'Gemini Agent', row = (l, v) => `<div><small>${esc(l)}</small><span>${esc(v)}</span></div>`;
       return `<article class="ex"><header><h2>${rich(x.t)}</h2><span class="chip">${HC.te('type.' + x.type)}</span></header><div class="ex-f">${row(x.type === 'two' ? '2-Way SxS Preference' : 'Rank 1 / 2 / 3', x.f.pref)}${row(m + ' Outcome', x.f.outcome)}${row(m + ' Primary Driver', x.f.primary)}${row(m + ' Secondary Driver', x.f.secondary || blank)}</div><blockquote lang="${x.tr ? 'en' : HC.lang}">${esc(x.c)}${x.tr ? `<small lang="${HC.lang}">${rich(x.tr)}</small>` : ''}</blockquote><p>${I('bulb', 17)} <span>${rich(x.why)}</span></p></article>`;
     }).join('')}</div>${HC.blocks([p.bad])}`;
   };

@@ -6,7 +6,7 @@ export default {
   home: {
     title: 'Home',
     hero: { h: 'Your Honeycomb task, one clear step at a time.', p: 'You send the same prompt to two or three AI models, save proof of each chat, and say which one helped the user most.', go: 'Start now', help: 'I’m stuck' },
-    pick: { h: 'What does your task compare?', two: { t: 'Two models', d: '`Task` and `GPT_ShoppingResearch`. A tie is allowed.' }, three: { t: 'Three models', d: 'Gemini Agent (`Monothread` in your task), `Dots` and `Muse`. Rank them, no ties.' } },
+    pick: { h: 'What does your task compare?', two: { t: 'Two models', d: '`Task` and `GPT_ShoppingResearch`. A tie is allowed.' }, three: { t: 'Three models', d: '`Gemini Agent`, `Dots` and `Muse`. Rank them, no ties.' } },
     ob: { t: 'New here? Start with Onboarding', d: 'Six short steps: the platform, where to get help, your accounts, and your first task.', cont: 'Continue Onboarding' },
     how: { h: 'How a task works', items: [
       { t: 'Read', d: 'The user’s goal, the exact first prompt, the files.', route: 'task' },
@@ -92,7 +92,7 @@ export default {
     items: [
       { id: 'watch', t: 'Watch a whole task', d: 'Ten short clips, five and a half minutes in all.', links: [{ label: 'Watch the clips', route: 'videos' }], clip: 'overview' },
       { id: 'accounts', t: 'Get your accounts ready', d: 'Open each model in your browser and sign in. Gemini: the Google account from your task. The others: check first which account your task wants.', links: [{ label: 'Which account for which model', route: 'accounts' }] },
-      { id: 'type', t: 'See which task you have', d: 'Look at the model names at the top of your task, and choose here. `Monothread` there means Gemini Agent. The hub then shows you the right steps everywhere.', type: true },
+      { id: 'type', t: 'See which task you have', d: 'Look at the model names at the top of your task, and choose here. The hub then shows you the right steps everywhere.', type: true },
       { id: 'first', t: 'Do your first task', d: 'Keep this hub open next to your task and follow it step by step.', links: [{ label: 'The task, step by step', route: 'task' }, { label: 'Rating check', route: 'rating-check' }, { label: 'Before you submit', route: 'checklist' }] }
     ]
   },
@@ -103,7 +103,7 @@ export default {
   updates: {
     title: 'What’s new', icon: 'news', summary: 'Changes to the project and to this hub, newest first.',
     items: [
-      { date: '2026-12-24', t: 'Gemini Agent has its own page', d: 'New: [How to open Gemini Agent](gemini-agent), step by step. The hub now says Gemini Agent wherever it said Monothread. Your task still says `Monothread`: it’s the same model.' },
+      { date: '2026-12-24', t: 'Gemini Agent has its own page', d: 'New: [How to open Gemini Agent](gemini-agent), step by step.' },
       { date: '2026-12-24', t: 'QM team: working hours', d: 'See who is there and when, in [Get help](help/qms).' },
       { date: '2026-12-24', t: 'The Honeycomb Hub is open', d: 'Guides, clips, self-help and a Rating check, in English, German and Korean.' },
       { date: '2026-12-23', t: 'Guidelines: clearer setup', d: 'Two models: Gemini with Neon and Task on, and GPT with Shopping Research. Three models: Gemini Agent, from Gemini’s sidebar. New: what a selection screenshot must show. Tasks stay on the Web, and the rating rules are the same.' },
@@ -147,7 +147,7 @@ export default {
     }
   },
   'gemini-agent': {
-    title: 'How to open Gemini Agent', nav: 'Open Gemini Agent', icon: 'window', summary: 'For tasks with three models. **Gemini Agent** is the Agent in Gemini’s sidebar. Your task calls it `Monothread`: it’s the same model.',
+    title: 'How to open Gemini Agent', nav: 'Open Gemini Agent', icon: 'window', summary: 'For tasks with three models. **Gemini Agent** is the Agent in Gemini’s sidebar.',
     blocks: [
       { kind: 'nums', id: 'steps', title: 'Six steps, in this order', items: [
         { t: 'Open Gemini in your browser', d: 'Go to **gemini.google.com**. Don’t use the phone app: tasks are on the Web only.' },
@@ -159,8 +159,7 @@ export default {
       ] },
       { kind: 'pictures', items: [{ mock: 'gemini', mode: 'agent', alt: 'Gemini on the Web: Agent is selected at the top of the sidebar', caption: 'This is right: **Agent** is selected (1). A drawing, so your screen may look a little different.' }, { shot: 'sidebar', alt: 'The real sidebar of Gemini on the Web, with Agent at the top', caption: 'Where to click: the first entry in Gemini’s sidebar.' }] },
       { kind: 'table', id: 'check', title: 'Is it really Gemini Agent?', head: ['On your screen', 'Gemini Agent?'], rows: [['**Agent** is selected in the sidebar', '✓ Yes'], ['Agent is selected, but the NEW badge is missing', '✓ Yes. The badge isn’t needed.'], ['**Neon** with **Task** on', '✗ No. That’s the setup for `Task`, in tasks with two models.'], ['Flash, Carbon, Hydrogen, Auto or another model', '✗ No. Never use one instead.'], ['Only a Gemini star or “Working on it”', '✗ That proves nothing. Show the selected entry.']] },
-      { kind: 'callout', id: 'missing', tone: 'warn', title: 'Agent isn’t there?', text: 'Check that you’re signed in with the **main** Google account from your task, then look at the top of the sidebar again. Still missing, or not sure? **Stop and contact the project team.** No other model replaces it.', links: [{ label: 'Copy a message for the team', route: 'not-available/message' }] },
-      { kind: 'callout', id: 'name', title: 'Gemini Agent and Monothread are the same model', text: 'Your task says `Monothread`, for example in the ranking and in the field `Monothread Outcome`. It always means Gemini Agent.' }
+      { kind: 'callout', id: 'missing', tone: 'warn', title: 'Agent isn’t there?', text: 'Check that you’re signed in with the **main** Google account from your task, then look at the top of the sidebar again. Still missing, or not sure? **Stop and contact the project team.** No other model replaces it.', links: [{ label: 'Copy a message for the team', route: 'not-available/message' }] }
     ]
   },
   proof: {
@@ -171,7 +170,7 @@ export default {
         { n: 2, t: 'Conversation screenshot', d: '**After** the chat. One of your messages, a reply, and the same model and mode.' },
         { n: 3, t: 'Share link or recording', d: 'The **whole** conversation. No Share button? Then a recording, from selecting the model to the end.' }
       ] },
-      { kind: 'table', id: 'show', title: 'What must be selected on the screenshots', head: ['Model', 'It shows'], rows: [['`Task`', 'Gemini with **Neon** selected **and** **Task** on'], ['`GPT_ShoppingResearch`', '**Shopping Research** active'], ['Gemini Agent (`Monothread`)', '**Agent** selected in Gemini’s sidebar. The NEW badge may be missing. [How to open it](gemini-agent)'], ['`Dots`, `Muse`', 'The setup your task gives for them']] },
+      { kind: 'table', id: 'show', title: 'What must be selected on the screenshots', head: ['Model', 'It shows'], rows: [['`Task`', 'Gemini with **Neon** selected **and** **Task** on'], ['`GPT_ShoppingResearch`', '**Shopping Research** active'], ['`Gemini Agent`', '**Agent** selected in Gemini’s sidebar. The NEW badge may be missing. [How to open it](gemini-agent)'], ['`Dots`, `Muse`', 'The setup your task gives for them']] },
       { kind: 'picture', id: 'share', title: 'The link: only from the Share button', mock: 'share', alt: 'On the left, the address bar: wrong. On the right, the Share button and the link it makes: right.' },
       { kind: 'callout', text: 'Open the link once before you paste it. Is it the right conversation, is it complete, and can someone else open it too?' },
       { kind: 'list', id: 'not-proof', title: 'This doesn’t count as proof', tone: 'no', items: ['A logo, a star or “Working on it”', 'A model name typed in a message', 'An option that’s in the list but not selected', 'An exported document instead of a screenshot', 'A photo of your screen'] },
@@ -193,7 +192,7 @@ export default {
         { kind: 'options', title: '`2-Way SxS Preference`: choose one', items: [{ tone: 'a', t: '1. Task is much better', d: 'Task has a large advantage.' }, { tone: 'a', t: '2. Task is somewhat better', d: 'Task is ahead, but not by much.' }, { t: '3. About the same (Tie)', d: 'No real difference is left after all three questions.' }, { tone: 'b', t: '4. GPT_ShoppingResearch is somewhat better', d: 'GPT is ahead, but not by much.' }, { tone: 'b', t: '5. GPT_ShoppingResearch is much better', d: 'GPT has a large advantage.' }] },
         { kind: 'media', clip: 'ratings', picture: { shot: 'preference', alt: 'The field 2-Way SxS Preference in the task, with its five options open' } }
       ], three: [
-        { kind: 'nums', title: '`Rank 1`, `Rank 2`, `Rank 3`', items: ['**Rank 1** is the best, **Rank 2** the middle, **Rank 3** the worst.', 'Use Gemini Agent (`Monothread` in the list), `Dots` and `Muse` exactly once each. **No ties**, even if all three fail.', 'Changed Rank 1? Check the other two again.'] },
+        { kind: 'nums', title: '`Rank 1`, `Rank 2`, `Rank 3`', items: ['**Rank 1** is the best, **Rank 2** the middle, **Rank 3** the worst.', 'Use `Gemini Agent`, `Dots` and `Muse` exactly once each. **No ties**, even if all three fail.', 'Changed Rank 1? Check the other two again.'] },
         { kind: 'callout', title: 'So close that you can’t decide?', text: 'Go through the three questions in order. The first small difference decides.' }
       ] },
       { kind: 'callout', title: 'Better doesn’t mean solved', text: 'If every model fails, one of them is still the best. Its [outcome](outcome) can be `Failed`.' }
@@ -231,7 +230,7 @@ export default {
         won: { q: 'Did it win or rank first?', help: 'A tie is not a win.', options: [{ label: 'Yes', to: 'well' }, { label: 'No, or a tie', to: 'rReal' }] },
         well: { q: 'Is the outcome `Goal met well`?', options: [{ label: 'Yes', to: 'flaw' }, { label: 'No', to: 'rReal' }] },
         flaw: { q: 'Was there any flaw that mattered?', options: [{ label: 'No', to: 'rNone' }, { label: 'Yes', to: 'rReal' }] },
-        rNone: { tone: 'ok', value: '`None (Task won cleanly)` or `None (Monothread won cleanly)`', text: 'Leave the `Secondary Driver` blank.' },
+        rNone: { tone: 'ok', value: '`None (Task won cleanly)` or `None (Gemini Agent won cleanly)`', text: 'Leave the `Secondary Driver` blank.' },
         rReal: { tone: 'go', value: 'Choose a real problem', text: 'Pick the one that mattered most. The list below helps you find its name.', links: [{ label: 'Find the right driver', route: 'drivers/find' }] }
       }
     },
@@ -298,7 +297,7 @@ export default {
     fin: { t: 'Ready to submit', d: 'Click `Submit task` in your task. Well done!' }
   },
   examples: {
-    title: 'Examples', icon: 'book', summary: 'Five finished ratings that fit together. Use the facts of your own chats, not these words. `Monothread` in a field name means Gemini Agent.',
+    title: 'Examples', icon: 'book', summary: 'Five finished ratings that fit together. Use the facts of your own chats, not these words.',
     good: [
       { type: 'two', t: 'The other model wins', f: { pref: '4. GPT_ShoppingResearch is somewhat better', outcome: 'Partially met', primary: 'Deliverable & mobile UX', secondary: '' }, c: 'GPT_ShoppingResearch produced the requested downloadable summary and covered the required comparisons. Task supplied a useful comparison but only an HTML view, leaving the requested downloadable file unfinished.', why: 'Task helped, but the user still has no file. That’s `Partially met`, and the missing file is the driver.' },
       { type: 'three', t: 'Three models, one rank each', f: { pref: 'Dots / Gemini Agent / Muse', outcome: 'Partially met', primary: 'Language, register & locale fit', secondary: '' }, c: 'Dots gave a complete message in the casual tone the user requested. Gemini Agent included the needed details but sounded awkward and overly formal, so its message needed rewriting. Muse ranked last because it left out important parts of the request.', why: 'The content was right, the tone was not. So the driver is the language.' },
@@ -362,7 +361,7 @@ export default {
     items: [
       ['Task, or Gemini Task', 'In a task with two models: Gemini with **Neon** selected and **Task** on. Not Chat, and not Gemini Agent.'],
       ['GPT_ShoppingResearch', 'The other model in a two-model task: GPT with **Shopping Research** active. You don’t need to choose Astra or another model.'],
-      ['Gemini Agent (Monothread)', 'In a task with three models: the **Agent** in Gemini’s sidebar. Your task calls it `Monothread`. Not Neon with Task. [How to open it](gemini-agent)'],
+      ['Gemini Agent', 'In a task with three models: the **Agent** in Gemini’s sidebar. Not Neon with Task. [How to open it](gemini-agent)'],
       ['Dots and Muse', 'The other two models in a three-model task. Use the setup your task gives for each. GPT’s Shopping Research rule is not for Dots.'],
       ['Mode', 'A feature you switch on inside an app, such as Task or Shopping Research. The right app alone isn’t enough.'],
       ['User turn', 'One message you send to a model. The first prompt is turn 1. A reminder is a turn too.'],

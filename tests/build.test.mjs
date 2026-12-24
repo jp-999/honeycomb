@@ -60,15 +60,13 @@ test('accounts: where the course and the PDF disagree, both are named, and the t
     assert.deepEqual(loose, [], l);
   }
 });
-test('Gemini Agent: Monothread appears only as the task’s own label, or next to the name Gemini Agent', () => {
-  const LABEL = /`None \(Monothread won cleanly\)`|`Monothread Outcome`|Select Gemini Agent for Monothread/g, html = (s) => s.replace(/<[^>]+>/g, ' ');
+test('Gemini Agent: the old name is nowhere to be seen, in no language', () => {
+  const OLD = /mono\s?-?thread|모노\s?스레드/i;
   for (const l of LANGS) {
-    const terms = lang[l].pages.glossary.items; /* a glossary entry is its term and its text together */
-    const seen = [...WORDS.flatMap((n) => texts(lang[l][n], `${l} ${n}`)).map(([p, s]) => { const m = /pages\.glossary\.items\.(\d+)\.1$/.exec(p); return [p, m ? `${terms[m[1]][0]}: ${s}` : s]; }), ...lang[l].faq.entries.flatMap((e) => [[`${l} faq ${e.id} answer`, e.html]]), ...lang[l].guidelines.html.split(/(?<=<\/(?:li|tr|p|h3)>)/).map((x, i) => [`${l} guidelines ${i}`, x])];
-    const loose = seen.filter(([p, s]) => { const t = s.replace(LABEL, '').replace(/None \(Monothread won cleanly\)/g, ''); return /Monothread/.test(t) && !/Gemini Agent/.test(html(t)); });
-    assert.deepEqual(loose, [], l); assert.ok(seen.filter(([, s]) => /Gemini Agent/.test(s)).length > 30, l);
-    for (const [a, b, s] of Object.values(lang[l].captions).flat()) if (/Monothread/.test(s)) assert.match(s, /Gemini Agent/, `${l} subtitles at ${a}`);
+    const seen = [...WORDS.flatMap((n) => texts(lang[l][n], `${l} ${n}`)), ...lang[l].faq.entries.flatMap((e) => [[`${l} faq ${e.id}`, e.q], [`${l} faq ${e.id} answer`, e.html]]), [`${l} guidelines`, lang[l].guidelines.html], ...Object.entries(lang[l].captions).flatMap(([id, c]) => c.map(([a, , t]) => [`${l} subtitles ${id} ${a}`, t]))];
+    assert.deepEqual(seen.filter(([, t]) => OLD.test(t)).map(([p]) => p), [], l); assert.ok(seen.filter(([, t]) => /Gemini Agent/.test(t)).length > 30, l);
   }
+  assert.doesNotMatch(JSON.stringify(site), OLD);
 });
 test('Gemini Agent: how to open it, in six explicit steps and in the self-help', () => {
   const page = (l) => lang[l].pages['gemini-agent'], STEP = { en: [/gemini\.google\.com/, /main.*Demo Account Login.*never your own/, /first entry.*New chat/, /highlighted.*Neon, Flash/, /before.*Initial prompt — native/, /not cut off/], de: [/gemini\.google\.com/, /Hauptkonto.*Demo Account Login.*nie dein eigenes/, /erste Eintrag.*New chat/, /hervorgehoben.*Neon, Flash/, /bevor.*Initial prompt — native/, /nicht abgeschnitten/], ko: [/gemini\.google\.com/, /본인 계정이 아니라.*Demo Account Login.*기본\(main\)/, /New chat 위에 있는 첫 번째 항목/, /강조.*Neon, Flash/, /전에.*Initial prompt — native/, /잘리지 않고/] };
@@ -76,7 +74,7 @@ test('Gemini Agent: how to open it, in six explicit steps and in the self-help',
   for (const l of LANGS) {
     const steps = page(l).blocks[0].items; assert.equal(steps.length, 6); STEP[l].forEach((r, i) => assert.match(steps[i].d, r, `${l} step ${i + 1}`));
     const missing = page(l).blocks.find((b) => b.id === 'missing'); assert.match(missing.text, TEAM[l], l); assert.equal(missing.links[0].route, 'not-available/message');
-    assert.match(answer(l, 'agent-where'), /gemini\.google\.com/, l); assert.match(answer(l, 'monothread'), /Gemini Agent/, l);
+    assert.match(answer(l, 'agent-where'), /gemini\.google\.com/, l); assert.match(answer(l, 'agent-what'), /Agent.*Gemini|Gemini.*Agent/, l);
   }
 });
 test('QM team: the hours as posted, once for every language, with nothing made up', () => {

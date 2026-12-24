@@ -8,7 +8,7 @@
 
 ## 실행하기 전 두 가지 확인 {#checks}
 
-1. **메시지를 보내기 전에, 맞는 모델과 모드.** 두 모델: `Task`는 **Neon**을 선택하고 **Task**를 켠 Gemini이고, `GPT_ShoppingResearch`는 **Shopping Research**를 활성화한 GPT입니다. 세 모델: **Gemini Agent**(작업에서는 `Monothread`)는 Gemini 사이드바의 Agent이고, `Dots`와 `Muse`는 작업에 적힌 대로 설정합니다.
+1. **메시지를 보내기 전에, 맞는 모델과 모드.** 두 모델: `Task`는 **Neon**을 선택하고 **Task**를 켠 Gemini이고, `GPT_ShoppingResearch`는 **Shopping Research**를 활성화한 GPT입니다. 세 모델: `Gemini Agent`는 Gemini 사이드바의 Agent이고, `Dots`와 `Muse`는 작업에 적힌 대로 설정합니다.
 2. **적힌 그대로의 첫 프롬프트.** 모든 모델의 새 대화에 `Initial prompt — native`를 복사해 넣으세요. 아무것도 바꾸지 마세요. 오타 수정, 번역, 인사말, 추가 요청은 모두 안 됩니다.
 
 로고, 입력한 모델 이름, 목록에만 있는 옵션으로는 무엇이 선택되었는지 증명할 수 없습니다.
@@ -30,7 +30,7 @@
 
 | 다른 점 | 두 모델 | 세 모델 |
 |---|---|---|
-| 모델 | `Task`와 `GPT_ShoppingResearch` | Gemini Agent(`Monothread`), `Dots`, `Muse` |
+| 모델 | `Task`와 `GPT_ShoppingResearch` | `Gemini Agent`, `Dots`, `Muse` |
 | 설정 | Neon을 선택하고 Task를 켠 Gemini. Shopping Research를 활성화한 GPT. | Gemini 사이드바에 있는 Gemini Agent. Dots와 Muse는 작업에 적힌 대로. |
 | 비교 | `2-Way SxS Preference`의 다섯 가지 중 하나. 무승부도 됩니다. | `Rank 1`, `Rank 2`, `Rank 3`. 모델마다 한 번씩, 무승부 없음. |
 | Outcome과 Driver | 이기든 지든 비기든 `Task`에 대해 | 순위와 상관없이 Gemini Agent에 대해 |
@@ -72,7 +72,7 @@
 
 ### 4. Gemini Agent, 세 모델 작업만
 
-- **Gemini Agent**는 Gemini 사이드바의 **Agent**입니다. 작업에서는 `Monothread`라고 합니다. Task를 켠 Neon, Flash, Carbon, Hydrogen, Auto, 목록의 다른 모델은 Gemini Agent가 아닙니다. [여는 방법, 단계별로](gemini-agent)
+- **Gemini Agent**는 Gemini 사이드바의 **Agent**입니다. Task를 켠 Neon, Flash, Carbon, Hydrogen, Auto, 목록의 다른 모델은 Gemini Agent가 아닙니다. [여는 방법, 단계별로](gemini-agent)
 - 첫 프롬프트 전에 선택된 Agent를, 대화 뒤에 대화 화면을 스크린샷으로 찍으세요. NEW 표시는 없어도 됩니다. 별 모양이나 “Working on it”은 증거가 되지 않습니다.
 - 화면이 다르게 보이나요? 실제로 보이는 버튼을 보여 주세요. 가이드라인의 휴대폰 그림은 예시일 뿐입니다.
 - `Dots`와 `Muse`는 작업에 적힌 대로 따로 설정하세요. Shopping Research 규칙은 GPT에만 해당하고 Dots에는 해당하지 않습니다.
@@ -129,7 +129,7 @@
 | `Latency / slow response` | 아주 긴 기다림, 말없이 멈춤, 시간 초과, 재촉이 필요했음. |
 | `Deliverable & mobile UX` | 잘못된 파일 형식, 깨진 레이아웃, 깨진 글자, 첨부 실패, 덮어쓴 파일. “mobile”은 이름의 일부일 뿐이고, 작업은 웹에서 합니다. |
 | `General response quality` | 요청을 놓침. 깊이가 없거나, 불완전하거나, 너무 길거나, 이해하기 어려움. 앞의 메시지를 잊음. 이유 없이 거절함. |
-| `None (Task won cleanly)`, `None (Monothread won cleanly)` | 깔끔한 승리일 때만. 두 번째 Driver는 비워 두세요. |
+| `None (Task won cleanly)`, `None (Gemini Agent won cleanly)` | 깔끔한 승리일 때만. 두 번째 Driver는 비워 두세요. |
 
 어느 것인지 모르겠나요? [무엇이 잘못되었는지 입력해 보세요](drivers/find).
 

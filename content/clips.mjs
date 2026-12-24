@@ -48,7 +48,7 @@ export const CLIPS = [
     [[41.62, 46.78], 'scene:types', 'On the first page, we have an overview of our assigned task, including the target market,', 'Auf der ersten Seite steht ein Überblick über unsere Aufgabe: der Zielmarkt,', '첫 페이지에는 배정된 작업의 개요가 있습니다. 대상 시장,'],
     [[47.78, 50.34], 'scene:types', 'the models we are comparing and the project requirements.', 'die Modelle, die wir vergleichen, und die Anforderungen des Projekts.', '비교할 모델, 프로젝트 요건이 나와 있습니다.'],
     [[50.94, 56.05], 'scene:types-two', 'A two-way task compares Gemini Neon with Task active against GPT Shopping Research.', 'Zwei Modelle heißt: Gemini Neon mit aktivem Task gegen GPT Shopping Research.', '두 모델 작업은 Task를 켠 Gemini Neon과 GPT Shopping Research를 비교합니다.'],
-    [[56.54, 59.88], 'scene:types-three', 'A three-way task compares Monothread (Gemini Agent), Dots and Muse.', 'Drei Modelle heißt: Monothread (Gemini Agent), Dots und Muse.', '세 모델 작업은 Monothread(Gemini Agent), Dots, Muse를 비교합니다.'],
+    [[56.54, 59.88], 'scene:types-three', 'A three-way task compares Gemini Agent, Dots and Muse.', 'Drei Modelle heißt: Gemini Agent, Dots und Muse.', '세 모델 작업은 Gemini Agent, Dots, Muse를 비교합니다.'],
     [[59.9, 64.3], 'scene:same-prompt', 'Each model must receive the exact same native initial prompt, in a fresh conversation.', 'Jedes Modell bekommt genau denselben nativen ersten Prompt, in einer neuen Unterhaltung.', '모든 모델에 똑같은 원어 첫 프롬프트를, 새 대화에서 보내야 합니다.'],
     [[64.8, 71.25], 'scene:turns', 'We have a maximum of five user turns per model, and we can stop earlier if the user’s goal is achieved.', 'Pro Modell sind höchstens fünf Nachrichten erlaubt. Ist das Ziel früher erreicht, hören wir früher auf.', '모델마다 메시지는 최대 다섯 개입니다. 사용자의 목표가 이루어지면 더 일찍 멈춰도 됩니다.'],
     [[71.68, 77.05], ['rules2', 'play', 71.7], 'You’ll also find the evidence requirements and the evaluation criteria here. More on those later.', 'Hier stehen auch die Anforderungen an die Nachweise und die Bewertungskriterien. Dazu später mehr.', '증빙 자료 요건과 평가 기준도 여기 있습니다. 자세한 내용은 뒤에서 다룹니다.']
@@ -96,7 +96,7 @@ export const CLIPS = [
     [[229.42, 231.15], ['picker', 'play', 229.9], 'And then you must select Neon as well.', 'Danach musst du auch Neon auswählen.', '그다음 Neon도 반드시 선택해야 합니다.'],
     [[231.92, 236.55], ['picker', 'play', 232], 'It’s not available for this account at the moment, so I’ll show this with a different one.', 'Für dieses Konto ist es gerade nicht verfügbar, darum zeige ich es mit einem anderen.', '지금 이 계정에서는 쓸 수 없어서 다른 것으로 보여 드리겠습니다.'],
     [[[237.12, 238.52], [239.94, 240.66], [241.1, 241.85]], 'scene:neon', 'Always remember: Neon is the correct model to choose.', 'Denk immer daran: Neon ist das richtige Modell.', '꼭 기억하세요. 골라야 할 모델은 Neon입니다.'],
-    [[243.04, 248.1], ['sidebar', 245], 'In a three-way task, Monothread (Gemini Agent) uses the Agent in Gemini’s sidebar instead.', 'Bei drei Modellen nutzt Monothread (Gemini Agent) stattdessen den Agent in der Seitenleiste von Gemini.', '세 모델 작업의 Monothread(Gemini Agent)는 Gemini 사이드바에 있는 Agent를 씁니다.'],
+    [[[243.04, 245.6], [246.2, 248.1]], ['sidebar', 245], 'In a three-way task, use Gemini Agent instead: the Agent in Gemini’s sidebar.', 'Bei drei Modellen nimmst du stattdessen Gemini Agent: den Agent in der Seitenleiste von Gemini.', '세 모델 작업에서는 그 대신 Gemini 사이드바에 있는 Agent, 즉 Gemini Agent를 씁니다.'],
     [[251.96, 256.95], 'scene:neon', 'In real tasks, don’t substitute another model, and don’t pretend that you completed the run.', 'Nimm in echten Aufgaben kein anderes Modell, und tu nicht so, als hättest du den Durchlauf gemacht.', '실제 작업에서는 다른 모델로 대신하거나, 하지 않은 실행을 한 것처럼 꾸미지 마세요.']
   ] },
   { id: 'selection', poster: 16, parts: [
@@ -173,3 +173,7 @@ export const STILLS = {
   rating: { at: 440, box: [1125, 196, 1700, 1200] },
   done: { at: 516.5, box: [1412, 760, 1134, 560] }
 };
+
+/* Said in the recording, but silent in the clips (in the recording's own seconds): an old name for Gemini Agent. The subtitles
+   say which model it is. */
+export const QUIET = [[57.665, 58.6], [245.35, 246.2]];

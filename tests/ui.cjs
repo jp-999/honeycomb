@@ -170,19 +170,40 @@ check('rating check: a warning is a state of its own, in every language', async 
     const color = () => p.evaluate(() => getComputedStyle(document.querySelector('.rc-o')).backgroundColor), review = await color(); await p.fill('#rc-comment', fine); assert.equal((await box())[0], 'rc-o good', l); assert.notEqual(await color(), review, 'it looks different, too'); await p.done();
   }
 });
-check('Gemini Agent: a page of its own, one click from where it matters, and Monothread only as the task’s own label', async () => {
+check('Gemini Agent: a page of its own, one click from where it matters', async () => {
   for (const [l, title, open] of [['en', 'How to open Gemini Agent', /gemini\.google\.com.*main.*Demo Account Login.*first entry.*Agent.*selected.*selection screenshot/s], ['de', 'So öffnest du Gemini Agent', /gemini\.google\.com.*Hauptkonto.*Demo Account Login.*erste Eintrag.*Agent.*ausgewählt.*Screenshot der Auswahl/s], ['ko', 'Gemini Agent 여는 방법', /gemini\.google\.com.*Demo Account Login.*기본\(main\).*첫 번째 항목.*선택되었는지.*선택 화면 스크린샷/s]]) {
     const p = await visit('task/agent', { lang: l }), links = () => p.evaluate(() => [...document.querySelectorAll('#view a[href^="#gemini-agent"]')].length); assert.match(await p.textContent('.st-h h2'), /Gemini Agent/); assert.ok(await links() >= 1, l);
-    await p.evaluate(() => document.querySelector('.st-card a[href="#gemini-agent"], .stepper a[href="#gemini-agent"]').click()); await on(p, 'gemini-agent'); assert.equal(await p.textContent('#view h1'), title); assert.equal(await p.locator('#steps .nums > li').count(), 6); assert.match(await p.textContent('#steps'), open, l); assert.equal(await p.locator('.gem.is-agent').count(), 1); assert.match(await p.textContent('#name'), /Monothread/);
+    await p.evaluate(() => document.querySelector('.st-card a[href="#gemini-agent"], .stepper a[href="#gemini-agent"]').click()); await on(p, 'gemini-agent'); assert.equal(await p.textContent('#view h1'), title); assert.equal(await p.locator('#steps .nums > li').count(), 6); assert.match(await p.textContent('#steps'), open, l); assert.equal(await p.locator('.gem.is-agent').count(), 1);
     for (const id of ['proof', 'glossary', 'not-available', 'wrong-setup', 'updates']) { await p.evaluate((x) => HC.go2(x), id); await on(p, id); assert.ok(await links() >= 1, `${l} ${id}`); }
     await p.evaluate(() => HC.go2('home')); await on(p, 'home'); assert.match(await p.textContent('[data-pick="three"]'), /Gemini Agent/); assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('.hero-art .hv-name.n3')].map((x) => [...x.querySelectorAll('tspan')].map((t) => t.textContent).join(' ') || x.textContent)), ['Gemini Agent', 'Dots', 'Muse']); await p.done();
   }
 });
-check('rating check: Gemini Agent in the list, the form’s own field names, and either name in the comment', async () => {
-  const p = await visit('rating-check'); await p.click('#view [data-type="three"]'); assert.match(await p.textContent('.rc-n'), /Your task calls Gemini Agent Monothread/); assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('#rc-r0 option')].map((o) => [o.value, o.textContent]).slice(1)), [['Monothread', 'Gemini Agent (Monothread)'], ['Dots', 'Dots'], ['Muse', 'Muse']]); assert.match(await p.textContent('.rc-f'), /Monothread Outcome.*Monothread Primary Driver/s);
-  await p.selectOption('#rc-r0', 'Dots'); await p.selectOption('#rc-r1', 'Monothread'); await p.selectOption('#rc-r2', 'Muse'); await p.selectOption('#rc-outcome', 'Partially met'); await p.selectOption('#rc-primary', 'Local factuality & sources');
+/* Everything the page holds, seen or not: closed parts, lists to choose from, names for screen readers. Not the packed data, where
+   the old name may stay as a search word. */
+const OLD = /mono\s?-?thread|모노\s?스레드/i, held = () => { const b = document.body.cloneNode(true); b.querySelectorAll('script, style').forEach((x) => x.remove()); return document.title + b.outerHTML; };
+for (const l of LANGS) check(`pages: the old name of Gemini Agent is on none of them, in ${l}`, async () => {
+  const p = await visit('home', { lang: l, phone: false, still: true }), found = [];
+  for (const type of ['two', 'three']) {
+    let seen = 0;
+    for (const r of [...PAGES, ...STEPS, ...PARTS, ...site.clips.map((c) => 'videos/' + c)]) {
+      await p.evaluate(([x, t]) => { HC.state.pref.type = t; HC.go2('home'); HC.go2(x); }, [r, type]); await on(p, r.split('/')[0]); await p.waitForTimeout(15); /* a step that only one kind of task has switches the kind */
+      const t = await p.evaluate(held), m = OLD.exec(t); if (m) found.push(`${type} ${r}: ${t.slice(Math.max(0, m.index - 40), m.index + 30)}`); if (await p.evaluate(() => HC.type()) === type) seen++;
+    }
+    assert.ok(seen > 40, `${type}: ${seen}`);
+  }
+  assert.deepEqual(found, []); await p.done();
+}, 'once');
+check('search: the old name still leads to Gemini Agent, without showing up', async () => {
+  for (const [l, q, a] of [['en', 'monothread', /What is Gemini Agent\?/], ['de', 'monothread', /Was ist Gemini Agent\?/], ['ko', '모노스레드', /Gemini Agent가 무엇인가요\?/]]) {
+    const p = await visit('home', { lang: l }); await p.fill('#q', q); await p.waitForSelector('.find-r a'); const t = await p.textContent('.find-r'); assert.match(t, a, l); assert.doesNotMatch(t, OLD, l); await p.done();
+  }
+});
+check('rating check: Gemini Agent in the list and in the field names; earlier ratings and comments with the old name count', async () => {
+  const p = await visit('rating-check'); await p.click('#view [data-type="three"]'); assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('#rc-r0 option')].map((o) => o.textContent).slice(1)), ['Gemini Agent', 'Dots', 'Muse']); assert.match(await p.textContent('.rc-f'), /Gemini Agent Outcome.*Gemini Agent Primary Driver.*None \(Gemini Agent won cleanly\).*Gemini Agent Secondary Driver/s);
+  await p.selectOption('#rc-r0', 'Dots'); await p.selectOption('#rc-r1', 'Gemini Agent'); await p.selectOption('#rc-r2', 'Muse'); await p.selectOption('#rc-outcome', 'Partially met'); await p.selectOption('#rc-primary', 'Local factuality & sources');
   for (const n of ['Gemini Agent', 'Monothread']) { await p.fill('#rc-comment', `Dots had the right price and a file that opened. ${n} named an old price, and Muse left out one of the requests.`); assert.equal(await p.getAttribute('.rc-o', 'class'), 'rc-o good', n); }
-  await p.fill('#rc-comment', 'Dots had the right price and a file that opened. The other one named an old price, and Muse left out a request.'); assert.equal(await p.getAttribute('.rc-o', 'class'), 'rc-o review'); assert.match(await p.textContent('.rc-l .warn'), /Gemini Agent/); await p.selectOption('#rc-r0', 'Monothread'); assert.match(await p.textContent('.rc-o'), /Gemini Agent has two ranks/); await p.done();
+  await p.fill('#rc-comment', 'Dots had the right price and a file that opened. The other one named an old price, and Muse left out a request.'); assert.equal(await p.getAttribute('.rc-o', 'class'), 'rc-o review'); assert.match(await p.textContent('.rc-l .warn'), /Gemini Agent/); await p.selectOption('#rc-r0', 'Gemini Agent'); assert.match(await p.textContent('.rc-o'), /Gemini Agent has two ranks/);
+  await p.evaluate(() => { HC.state.rating.three = { ranks: ['Muse', 'Monothread', 'Dots'], outcome: 'Failed' }; HC.save(true); }); await p.reload(); await p.waitForSelector('#rc-r1'); assert.deepEqual(await p.evaluate(() => [0, 1, 2].map((i) => document.querySelector('#rc-r' + i).value)), ['Muse', 'Gemini Agent', 'Dots']); assert.match(await p.textContent('.rc-l'), /Each model has its own rank/); await p.done();
 });
 check('QM team: who is there when, with a link to each one', async () => {
   for (const [l, andy, jake, open, noHol] of [['en', '7:00 AM to 3:00 PM', '8:00 AM to 11:00 AM and 8:00 PM to 11:00 PM', 'Not posted yet', 'Mon to Fri, not on holidays'], ['de', '07:00 bis 15:00', '08:00 bis 11:00 und 20:00 bis 23:00', 'Noch nicht bekannt', 'Mo bis Fr, nicht an Feiertagen'], ['ko', '07:00~15:00', '08:00~11:00, 20:00~23:00', '아직 공지되지 않음', '월~금, 공휴일 제외']]) {
