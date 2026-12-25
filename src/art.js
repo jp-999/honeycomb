@@ -61,7 +61,7 @@
       <ol>${items.map((x, i) => { const cls = [i === at ? 'cur' : '', x.seen && i !== at ? 'seen' : ''].join(' ').trim(), inner = A.hex(x.seen && i !== at ? HC.icon('tick', 15) : i + 1) + `<small>${esc(x.label)}</small>`, label = esc(HC.t('stepOf', { a: i + 1, n }) + ': ' + x.label);
         return `<li>${x.href ? `<a href="${esc(x.href)}" class="${cls}"${i === at ? ' aria-current="step"' : ''} aria-label="${label}">${inner}</a>` : `<button type="button" data-go="${i}" class="${cls}"${i === at ? ' aria-current="step"' : ''} aria-label="${label}">${inner}</button>`}</li>`; }).join('')}</ol></div>`;
   };
-  A.playTrail = (el) => { if (el) root.setTimeout(() => root.requestAnimationFrame(() => root.requestAnimationFrame(() => el.classList.add('go'))), HC.hold()); };
+  A.playTrail = (el) => { if (el) root.requestAnimationFrame(() => root.requestAnimationFrame(() => el.classList.add('go'))); };
 
   /* ---------- what should catch the eye (with the class `glow`): a light that passes, sparkles that twinkle ---------- */
   A.sheen = () => '<span class="sheen" aria-hidden="true"></span>';
@@ -84,20 +84,5 @@
     const box = HC.h(`<div class="flyby" aria-hidden="true">${[[26, 0, 1], [44, 240, 0.75], [60, 480, 1.1]].map(([top, d, s]) => `<span style="top:${top}vh;--d:${d}ms;--s:${s}">${A.bee()}</span>`).join('')}</div>`);
     doc.body.appendChild(box);
     root.setTimeout(() => box.remove(), 3600);
-  };
-
-  /* ---------- from one page to the next, as in the other hubs ----------
-     The screen goes dark for a second and a half, a bee fills the comb, and honey runs along the top. HC.hop() says whether
-     it plays. HC.hold(): how long until the screen clears, in ms (0: it is clear); what the new page points out waits for it. */
-  const HOP = 1500; let clears = 0;
-  HC.hold = () => Math.max(0, clears - root.performance.now());
-  HC.hop = () => {
-    if (HC.reduced()) return false;
-    HC.$$('.hop').forEach((x) => x.remove());
-    const cell = (x, y, d) => `<g transform="translate(${x} ${y})"><g clip-path="url(#hop-c)"><path class="hop-h" style="--d:${d}ms" d="M-30 5q5-6 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0V60H-30z"/></g><path class="hop-r" d="${CELL}"/></g>`;
-    const box = HC.h(`<div class="hop" aria-hidden="true"><i class="hop-bar">${A.bee()}</i><div class="hop-s"><svg viewBox="0 0 80 79" focusable="false"><defs><clipPath id="hop-c"><path d="${CELL}"/></clipPath><linearGradient id="hop-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD257"/><stop offset="1" stop-color="#F5A800"/></linearGradient></defs>${cell(0, 34, 180)}${cell(20, 0, 430)}${cell(40, 34, 680)}</svg><span class="hop-b">${A.bee()}</span></div></div>`);
-    doc.body.appendChild(box); clears = root.performance.now() + HOP - 230;
-    root.setTimeout(() => box.classList.add('off'), HOP - 250); root.setTimeout(() => box.remove(), HOP);
-    return true;
   };
 })(window);
