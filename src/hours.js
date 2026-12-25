@@ -13,17 +13,18 @@
   const mins = (s) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
 
   /* Every shift from yesterday to a week ahead, in order. People work Monday to Friday, counted by the day a shift starts:
-     Friday's late shift may end on Saturday. hours: [['19:00', '02:00'], …]; i: which of these blocks it is. */
-  const shifts = (hours, zone, now) => {
+     Friday's late shift may end on Saturday. hours: [['19:00', '02:00'], …]; i: which of these blocks it is. off: days without
+     a shift, as month and day: ['12-25', …] */
+  const shifts = (hours, zone, now, off) => {
     const w = wall(zone, now), out = [];
     for (let k = -1; k <= 8; k++) {
-      const day = new Date(Date.UTC(w.y, w.mo - 1, w.d + k)), wd = day.getUTCDay(); if (wd < 1 || wd > 5) continue;
+      const day = new Date(Date.UTC(w.y, w.mo - 1, w.d + k)), wd = day.getUTCDay(); if (wd < 1 || wd > 5 || (off || []).indexOf(day.toISOString().slice(5, 10)) >= 0) continue;
       hours.forEach(([from, to], i) => { const a = at(zone, day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate(), mins(from)); out.push({ i, a, b: a + (((mins(to) - mins(from) + 1440) % 1440) || 1440) * 60000 }); });
     }
     return out.sort((x, y) => x.a - y.a);
   };
   /* Who is there now, and when the next shift starts. */
-  const status = (hours, zone, now) => { const l = shifts(hours, zone, now); return { on: l.filter((s) => now >= s.a && now < s.b)[0] || null, next: l.filter((s) => s.a > now)[0] || null }; };
+  const status = (hours, zone, now, off) => { const l = shifts(hours, zone, now, off); return { on: l.filter((s) => now >= s.a && now < s.b)[0] || null, next: l.filter((s) => s.a > now)[0] || null }; };
   /* The same hours on another zone's clock. A shift may start on another day there: Monday evening in Los Angeles is Tuesday
      in Seoul. over: it ends on the day after it starts. */
   const there = (hours, zone, to, now) => hours.map((h) => {

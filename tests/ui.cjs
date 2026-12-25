@@ -16,6 +16,12 @@ const srv = http.createServer((q, r) => {
 const mock = { form: 'https://docs.google.com/forms/d/e/honeycomb_test_placeholder/formResponse', field: 'entry.123456789', usage: false };
 let browser, base; const fails = []; let passed = 0; const DEVICE = new AsyncLocalStorage();
 
+/* The page as it is served, with the test form instead of the real one, and with the notice on only in the checks about it: it
+   would lie over everything else. */
+const PAGE = new Map(), served = (file, form, notice) => {
+  const k = [file, form, notice].join(); if (!PAGE.has(k)) PAGE.set(k, fs.readFileSync(path.join(DIST, file), 'utf8').replace(/(<script type="application\/json" id="hub-data">)(.*?)(<\/script>)/s, (_m, a, raw, b) => { const data = JSON.parse(raw); if (form) data.site.feedback = mock; data.site.notice.on = notice; return a + JSON.stringify(data).replace(/</g, '\\u003c') + b; }));
+  return PAGE.get(k);
+};
 /* A fresh visitor. o: { lang (?lang=), locale (the browser's), phone, dark, still, url, form (what the feedback form answers) }
    Without o.phone, it's the device this check is running on. */
 async function visit(hash, o = {}) {
@@ -27,22 +33,14 @@ async function visit(hash, o = {}) {
   p.on('request', (r) => { const u = r.url(); if (!u.startsWith(base) && !/^(data|blob|file):/.test(u)) p.out.push(u); });
   await ctx.route('**/*', (r) => {
     const u = r.request().url();
-    if (o.form && u.startsWith(base) && r.request().resourceType() === 'document') {
-      // Supply test-only form settings inside the local fixture. No HTTP request leaves the test.
-      const source = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
-      const body = source.replace(/(<script type="application\/json" id="hub-data">)(.*?)(<\/script>)/s, (_m, a, raw, b) => {
-        const data = JSON.parse(raw); data.site.feedback = mock;
-        return a + JSON.stringify(data).replace(/</g, '\\u003c') + b;
-      });
-      return r.fulfill({ contentType: 'text/html', body });
-    }
+    if (u.startsWith(base) && r.request().resourceType() === 'document') return r.fulfill({ contentType: 'text/html', body: served(u.includes('/claude/') ? 'claude/index.html' : 'index.html', !!o.form, !!o.notice) });
     if (u.startsWith(base) || /^(data|blob|file):/.test(u)) return r.continue();
     if (o.form && u === mock.form) { p.sent.push(r.request().postData()); return o.form === 'fail' ? r.abort() : r.fulfill({ status: 200, body: 'ok' }); }
     log.push('went to ' + u.slice(0, 90)); return r.abort();
   });
   p.on('pageerror', (e) => log.push('error: ' + e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) log.push('console: ' + m.text().slice(0, 160)); });
   if (o.time) await p.clock.setFixedTime(new Date(o.time));
-  await p.goto(o.url || `${base}${o.lang ? '?lang=' + o.lang : ''}${hash ? '#' + hash : ''}`); await p.waitForSelector('#view h1');
+  await p.goto(o.url || `${base}${o.lang ? '?lang=' + o.lang : ''}${hash ? '#' + hash : ''}`); await p.waitForSelector('#view h1', { state: 'attached' });
   p.done = async () => { assert.deepEqual(log, []); await ctx.close(); };
   return p;
 }
@@ -218,10 +216,10 @@ check('QM team: everyone’s hours on the visitor’s own clock, in three langua
   assert.deepEqual(de['@Andy.D-QM'], ['Gerade da, bis 0:00', ['16:00 bis 0:00 Mo bis Fr', 'Nicht an Feiertagen']]); assert.deepEqual(de['@jake.ruiz'], ['Gerade da, bis 20:00', ['17:00 bis 20:00 Mo bis Fr', '5:00 bis 8:00 Di bis Sa']]); assert.deepEqual(de['@Davide_QMO_IT'], ['Wieder da: morgen um 4:00', ['4:00 bis 11:00 Di bis Sa']]); assert.deepEqual(de['@Jesus_O_QMO_AR_Coding'], ['Gerade da, bis 2:00', ['18:00 bis 2:00 (am nächsten Tag) Mo bis Fr']]); assert.deepEqual(de['@Jayanth_Peddi_QM'], ['Zeiten noch nicht bekannt', []]);
   assert.equal(await p.locator('.qm-b i.now').count(), 5); /* the running shifts; the one over midnight has two pieces, jake.ruiz's other block stays pale */ await p.done();
   const u = await visit('qm-team', { locale: 'en-US', zone: 'America/New_York', time: EVENING }), en = await rows(u); assert.deepEqual(en['@Andy.D-QM'], ['Available now, until 6:00 PM', ['10:00 AM to 6:00 PM Mon to Fri', 'Not on holidays']]); assert.deepEqual(en['@gabriel.fonseca'], ['Back today at 3:00 PM', ['3:00 PM to 9:00 PM Mon to Fri']]); assert.deepEqual(en['@Davide_QMO_IT'][1], ['10:00 PM to 5:00 AM (next day) Mon to Fri']); assert.equal(await said(u, '.qm-ax div'), '12 AM6 AM12 PM6 PM12 AM'); await u.done();
-  const k = await visit('qm-team', { lang: 'ko', locale: 'ko-KR', zone: 'Asia/Seoul', time: EVENING }), ko = await rows(k); assert.equal(await said(k, '.qm-k'), '지금: 금요일, 오전 3:20'); assert.deepEqual(ko['@Andy.D-QM'], ['지금 있음, 오전 8:00까지', ['오전 12:00~오전 8:00 화~토', '공휴일 제외']]); assert.deepEqual(ko['@Yash_Attri_QM'], ['오늘 오후 6:00부터', ['오후 6:00~오전 2:00(다음 날) 월~금', '공휴일 제외']]); await k.done();
+  const k = await visit('qm-team', { lang: 'ko', locale: 'ko-KR', zone: 'Asia/Seoul', time: EVENING }), ko = await rows(k); assert.equal(await said(k, '.qm-k'), '지금: 금요일, 오전 3:20'); assert.deepEqual(ko['@Andy.D-QM'], ['지금 있음, 오전 8:00까지', ['오전 12:00~오전 8:00 화~토', '공휴일 제외']]); assert.equal(ko['@gabriel.fonseca'][0], '오늘 오전 5:00부터'); /* the 25th in Los Angeles is a holiday */ assert.deepEqual(ko['@Yash_Attri_QM'], ['월요일 오후 6:00부터', ['오후 6:00~오전 2:00(다음 날) 월~금', '공휴일 제외']]); await k.done();
 });
 check('QM team: another time zone can be chosen and stays; as posted it is Pacific time', async () => {
-  const p = await visit('qm-team', { locale: 'en-US', zone: 'Europe/Berlin', time: EVENING }); await p.selectOption('.qm-z select', 'America/Los_Angeles'); let r = await rows(p); assert.deepEqual(r['@jake.ruiz'][1], ['8:00 AM to 11:00 AM Mon to Fri', '8:00 PM to 11:00 PM Mon to Fri']); assert.deepEqual(r['@Yash_Attri_QM'], ['Back tomorrow at 1:00 AM', ['1:00 AM to 9:00 AM Mon to Fri', 'Not on holidays']]); assert.equal(await said(p, '.qm-k'), 'Now: Thursday, 10:20 AM');
+  const p = await visit('qm-team', { locale: 'en-US', zone: 'Europe/Berlin', time: EVENING }); await p.selectOption('.qm-z select', 'America/Los_Angeles'); let r = await rows(p); assert.deepEqual(r['@jake.ruiz'][1], ['8:00 AM to 11:00 AM Mon to Fri', '8:00 PM to 11:00 PM Mon to Fri']); assert.deepEqual(r['@Yash_Attri_QM'], ['Back Monday at 1:00 AM', ['1:00 AM to 9:00 AM Mon to Fri', 'Not on holidays']]); assert.equal(await said(p, '.qm-k'), 'Now: Thursday, 10:20 AM');
   await p.reload(); await p.waitForSelector('.qm'); assert.equal(await p.inputValue('.qm-z select'), 'America/Los_Angeles'); await p.selectOption('.qm-z select', { label: 'Kolkata' }); r = await rows(p); assert.deepEqual(r['@Huan_QM'], ['Available now, until 2:30 AM', ['6:30 PM to 2:30 AM (next day) Mon to Fri']]);
   await p.selectOption('.qm-z select', ''); assert.match(await said(p, '.qm-k'), /7:20 PM/); assert.equal(await p.evaluate(() => 'zone' in HC.state.pref), false); assert.ok(await p.locator('.qm-z option').count() > 300); await p.done();
 });
@@ -234,6 +232,41 @@ check('QM team and War Room: one click from where help is needed', async () => {
   const p = await visit('war-room', { lang: 'de', time: EVENING, zone: 'Europe/Berlin' }), a = await p.$eval('.ph-b a', (x) => [x.href, x.target, x.rel, x.className, x.firstChild.textContent.trim()]); assert.deepEqual(a, ['https://meet.google.com/nmj-vgss-ohb', '_blank', 'noopener noreferrer', 'btn pri big', 'Zum War Room']); assert.match(await said(p, '.qm-now'), /4 QMs sind gerade da.*@Jesus_O_QMO_AR_Coding.*bis 2:00.*@jake\.ruiz.*bis 20:00/);
   await p.click('.qm-host .lk'); await on(p, 'qm-team'); assert.equal(await p.getAttribute('.qm a', 'href'), 'https://community.outlier.ai/u/Jesus_O_QMO_AR_Coding'); for (const id of ['help', 'community']) { await p.evaluate((x) => HC.go2(x), id); await on(p, id); assert.ok(await p.locator('#view a[href="#qm-team"]').count(), id); } assert.equal(await p.locator('.soon').count(), 1); /* only the Honeycomb channel is still missing here */
   await p.fill('#q', 'jake.ruiz'); await p.waitForSelector('.find-r a'); assert.match(await p.textContent('.find-r'), /QM-Team/); await p.fill('#q', 'war room link'); assert.match(await p.textContent('.find-r a'), /Wie komme ich in den War Room\?/); await p.done();
+});
+
+/* ---------- the notice ---------- */
+const up = (p) => p.waitForSelector('.nt[open]'), gone = (p) => p.waitForFunction(() => !document.querySelector('.nt') || !document.querySelector('.nt').open), THREAD = 'https://community.outlier.ai/t/gemini-neon-shopping-research/2993681';
+check('notice: comes up every time the hub is opened, on any page, and leads to the thread', async () => {
+  const SAY = { en: [/Neon or Shopping Research/, 'Read the thread', 'Got it'], de: [/Neon oder Shopping Research/, 'Zum Beitrag', 'Verstanden'], ko: [/Neon이나 Shopping Research/, '커뮤니티 글 읽기', '확인했습니다'] };
+  for (const [l, hash] of [['en', ''], ['de', 'proof/show'], ['ko', 'troubleshooting/neon-missing']]) {
+    const p = await visit(hash, { lang: l, notice: true }); await up(p); assert.match(await p.textContent('.nt h2'), SAY[l][0]); assert.equal(await p.locator('.nt-c').count(), 2); const a = await p.$eval('.nt footer a', (x) => [x.href, x.target, x.rel, x.firstChild.textContent.trim()]); assert.deepEqual(a, [THREAD, '_blank', 'noopener noreferrer', SAY[l][1]]); assert.equal((await p.textContent('.nt footer [data-x]')).trim(), SAY[l][2]);
+    await p.click('.nt footer [data-x]'); await gone(p); await p.evaluate(() => HC.go2('proof')); await on(p, 'proof'); await p.evaluate(() => HC.go2('home')); await on(p, 'home'); await p.waitForTimeout(500); assert.equal(await p.locator('.nt[open]').count(), 0, 'not while moving around');
+    await p.reload(); await up(p); await p.keyboard.press('Escape'); await gone(p); await p.goto(base + '#run'); await p.reload(); await up(p); await p.done();
+  }
+});
+check('notice: the way out is always in view, and its pictures open large', async () => {
+  for (const [lang, width, height] of [['en', 0, 0], ['de', 360, 640], ['ko', 320, 568], ['de', 740, 360]]) {
+    const p = await visit('', { lang, notice: true, still: true }); if (width) await p.setViewportSize({ width, height }); await up(p); const r = await p.evaluate(() => { const B = (s) => { const b = document.querySelector(s).getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight + 1 && b.left >= 0 && b.right <= innerWidth + 1; }; return [B('.nt h2'), B('.nt footer a'), B('.nt footer [data-x]'), B('.nt header [data-x]'), document.querySelector('.nt').scrollWidth <= document.querySelector('.nt').clientWidth + 1]; }); assert.deepEqual(r, [true, true, true, true, true], `${lang} ${width}x${height}`);
+    if (!width) { const n = await p.locator('.nt .shot').count(); assert.equal(n, site.notice.on ? 3 : 0); for (let i = 0; i < n; i++) { await p.click(`.nt .shot >> nth=${i}`); await p.waitForFunction(() => { const g = document.querySelector('#zoom[open] img'); return g && g.complete && g.naturalWidth > 700; }); await p.keyboard.press('Escape'); assert.equal(await p.locator('.nt[open]').count(), 1, 'the notice is still there'); } } await p.done();
+  }
+});
+check('notice: a reminder stays where people look for Neon and Shopping Research', async () => {
+  const p = await visit('not-available', { lang: 'de', notice: true }); await up(p); await p.click('.nt header [data-x]'); await gone(p); assert.match(await p.textContent('.nt-r'), /Im Moment.*überspring die Aufgabe/s); await p.click('.nt-r [data-notice]'); await up(p); await p.keyboard.press('Escape'); await gone(p); assert.equal(await p.evaluate(() => document.activeElement.hasAttribute('data-notice')), true);
+  await p.evaluate(() => HC.go2('task')); await on(p, 'task'); assert.equal(await p.locator('.nt-r').count(), 1); await p.click('#view [data-type="three"]'); assert.equal(await p.locator('.nt-r').count(), 0, 'three models: neither Neon nor Shopping Research'); for (const id of ['neon-missing', 'shopping-on', 'shopping-fails']) { await p.evaluate((x) => HC.go2('troubleshooting/' + x), id); await p.waitForSelector('.faq-a .nt-r'); } await p.evaluate(() => HC.go2('troubleshooting/share-link')).catch(() => {}); await p.evaluate(() => HC.go2('proof')); await on(p, 'proof'); assert.equal(await p.locator('.nt-r').count(), 0); await p.done();
+});
+check('notice: newcomers see it first, then the tour', async () => {
+  const p = await visit('home', { notice: true, tour: true }); await up(p); await p.waitForTimeout(1300); assert.equal(await p.locator('.tour[open]').count(), 0, 'one thing at a time'); await p.click('.nt footer [data-x]'); await p.waitForSelector('.tour[open].mid'); await p.done();
+});
+check('notice: switched off, nothing is left of it; and it is never in the one-file version', async () => {
+  const p = await visit('not-available'); await p.waitForTimeout(500); assert.equal(await p.locator('.nt, .nt-r').count(), 0); await p.evaluate(() => HC.go2('troubleshooting/neon-missing')); await p.waitForSelector('.faq-a:not([hidden])'); assert.equal(await p.locator('.nt-r').count(), 0); await p.done();
+  const q = await visit('', { url: 'file://' + path.join(DIST, 'honeycomb-hub.html') + '#not-available' }); await q.waitForTimeout(500); assert.equal(await q.locator('.nt, .nt-r').count(), 0); await q.done();
+});
+
+/* ---------- the holiday season ---------- */
+check('holidays: a small red note until the last day, and nobody who is off is shown as available', async () => {
+  const SAY = { en: /Holiday season:.*especially on weekends/, de: /Über die Feiertage:.*besonders am Wochenende/, ko: /연말연시 안내:.*주말에는/ };
+  for (const l of LANGS) { const p = await visit('qm-team', { lang: l, zone: 'Europe/Berlin', time: '2026-12-25T11:20:00Z', still: true }); assert.match(await p.textContent('.xmas'), SAY[l]); assert.equal(await p.locator('.xmas .bee').count(), 1); if (l === 'en') { const r = await rows(p); assert.match(r['@Yash_Attri_QM'][0], /^Back Monday at 10:00/); assert.match(r['@Andy.D-QM'][0], /^Back Monday/); assert.equal(await said(p, '.qm-c'), 'No QM is available right now'); assert.match(await said(p, '.qm-x'), /Huan_QM.*today at 14:00|Huan_QM.*today at 2:00 PM/); } for (const id of ['war-room', 'help', 'home']) { await p.evaluate((x) => HC.go2(x), id); await on(p, id); assert.equal(await p.locator('.xmas').count(), 1, id); } await p.evaluate(() => HC.go2('proof')); await on(p, 'proof'); assert.equal(await p.locator('.xmas').count(), 0); await p.done(); }
+  for (const [time, n] of [['2027-01-03T12:00:00Z', 1], ['2027-01-04T12:00:00Z', 0], ['2026-12-19T12:00:00Z', 0]]) { const p = await visit('qm-team', { zone: 'Europe/Berlin', time }); assert.equal(await p.locator('.xmas').count(), n, time); await p.done(); }
 });
 
 /* ---------- feedback from every page ---------- */
@@ -384,7 +417,7 @@ check('Claude preview: feedback makes no request, online or offline, and the vot
   await p.waitForTimeout(150); assert.deepEqual(await p.evaluate(() => window.tried), []); assert.deepEqual(p.out, []); assert.deepEqual(p.log, []); await p.done();
 });
 check('without saved data allowed, the hub still works', async () => {
-  const ctx = await browser.newContext(); await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }); }); const p = await ctx.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message)); await p.goto(base + '#checklist'); await p.click('.cks label'); await p.evaluate(() => HC.go2('task')); await p.click('.st-nav .pri'); assert.equal(await p.textContent('.st-n'), 'Step 2 of 10'); assert.deepEqual(errs, []); await ctx.close();
+  const ctx = await browser.newContext(); await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }); }); const p = await ctx.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message)); await p.goto(base + '#checklist'); if (await p.evaluate(() => HC.notice.on)) await p.click('.nt footer [data-x]'); await p.click('.cks label'); await p.evaluate(() => HC.go2('task')); await p.click('.st-nav .pri'); assert.equal(await p.textContent('.st-n'), 'Step 2 of 10'); assert.deepEqual(errs, []); await ctx.close();
 }, 'once');
 
 (async () => {

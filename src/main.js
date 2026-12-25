@@ -171,5 +171,5 @@
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 'f' || e.key === 'F' || e.code === 'KeyF') && !other) { if (HC.spot.isOpen()) { HC.spot.close(); return; } e.preventDefault(); HC.spot.open(); }
   });
 
-  frame(); show();
+  frame(); show(); HC.notice.start();
 })(window);

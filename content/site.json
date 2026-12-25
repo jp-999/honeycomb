@@ -1,6 +1,6 @@
 {
   "name": "Honeycomb Hub",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "url": "https://jp-999.github.io/honeycomb/",
   "links": {
     "guidelines": { "label": "Official Honeycomb guidelines", "url": null },
@@ -23,8 +23,9 @@
   "clips": ["overview", "accounts", "evidence", "scenario", "files", "setup", "selection", "conversation", "link", "ratings"],
   "shots": {},
   "qms": {
-    "about": "The QM team's working hours, Monday to Friday, as the team posts them: on a 24-hour clock, in the time zone below. The page QM team shows them on each visitor's own clock. hours: [] means not posted yet. holidays: false means not on holidays.",
+    "about": "The QM team's working hours, Monday to Friday, as the team posts them: on a 24-hour clock, in the time zone below. The page QM team shows them on each visitor's own clock. hours: [] means not posted yet. holidays: false on a person means not on holidays; days are the holidays that count for them, month and day.",
     "zone": "America/Los_Angeles",
+    "days": ["12-25", "01-01"],
     "profiles": "https://community.outlier.ai/u/",
     "team": [
       { "name": "Andy.D-QM", "hours": [["07:00", "15:00"]], "holidays": false },
@@ -36,6 +37,18 @@
       { "name": "Jesus_O_QMO_AR_Coding", "hours": [["09:00", "17:00"]] },
       { "name": "Yash_Attri_QM", "hours": [["01:00", "09:00"]], "holidays": false }
     ]
+  },
+  "season": {
+    "about": "The small red holiday note on Home and on the pages QM team, War Room and Get help. It shows from the first day to the last on the visitor's calendar, then it goes by itself. Its words: content/<lang>/pages.mjs, qm-team, w, season.",
+    "from": "2026-12-20", "to": "2027-01-03"
+  },
+  "notice": {
+    "about": "One message for everyone that pops up every time the hub is opened. Problem fixed? Set on to false: the message goes, and so does every reminder on the pages and in the answers below. Its words: content/<lang>/notice.mjs. It is never in the one-file version, because copies that were sent around could not take it back.",
+    "on": true,
+    "thread": "https://community.outlier.ai/t/gemini-neon-shopping-research/2993681",
+    "pictures": ["gpt-text-1", "gpt-text-2", "gpt-text-3"],
+    "pages": ["not-available", "task"],
+    "answers": ["neon-missing", "shopping-on", "shopping-fails"]
   },
   "feedback": {
     "about": "Honeycomb feedback only. Use this project’s dedicated Google Form submission URL and the entry key for its single paragraph question. Keep the form editor and response sheet private. See support/README.md.",

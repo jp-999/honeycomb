@@ -44,6 +44,8 @@ English holds the whole structure. German and Korean hold the same shape with on
 | Full guidelines | `content/<lang>/guidelines.md` |
 | Links, the order of pages, the feedback form | `content/site.json` |
 | The QM team's working hours | `qms` in `content/site.json`, once for all languages, in the time zone the team posts them in. The page shows them on each visitor's own clock (`src/hours.js`, `src/qm.js`). |
+| The message that pops up when the hub is opened | `notice` in `content/site.json`, words in `content/<lang>/notice.mjs`. **Problem fixed? Set `on` to `false`**: the message and every reminder go. |
+| The red holiday note | `season` in `content/site.json`: first and last day. It goes by itself. |
 | The War Room's address | `links.warRoom` in `content/site.json` |
 | The tour | its stops in `src/tour.js`, its words in `content/<lang>/ui.mjs` → `tour`, in the same order |
 | Words of buttons and menus | `content/<lang>/ui.mjs` |

@@ -17,6 +17,9 @@
   A.beeG = () => '<g class="bee-b"><g class="bee-w"><ellipse cx="26" cy="16" rx="11" ry="7" transform="rotate(-25 26 16)"/></g><g class="bee-w w2"><ellipse cx="38" cy="14" rx="10" ry="6.5" transform="rotate(20 38 14)"/></g><ellipse cx="32" cy="34" rx="17" ry="13" fill="#F5B62E"/><path d="M24 22.5c-2 3.6-2.6 7.6-1.6 11.5.9 3.6 2.8 6.6 5.3 8.6M33 21.2c-2.1 4-2.6 8.6-1.4 13 .9 3.3 2.7 6 5.1 7.8" stroke="#2A2010" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="45" cy="30" r="3" fill="#2A2010"/><circle cx="46" cy="29" r="1" fill="#FFF8E6"/><path d="M15.5 36.5 10 39" stroke="#2A2010" stroke-width="2.4" stroke-linecap="round"/></g>';
   A.bee = (cls) => `<svg class="bee${cls ? ' ' + cls : ''}" viewBox="0 0 64 56" aria-hidden="true" focusable="false">${A.beeG()}</svg>`;
 
+  /* The bee in the holiday season. */
+  A.santa = () => `<svg class="bee" viewBox="0 -6 66 62" aria-hidden="true" focusable="false"><g class="bee-b">${A.beeG().replace('<g class="bee-b">', '').replace(/<\/g>$/, '')}<g transform="rotate(17 43 22)"><path d="M35 20.5C36.500 9.500 45 3.500 56 8c-3.800.6-5.200 3.200-4.800 6.600.3 2.300.5 4 .3 6z" fill="#E5382F"/><rect x="32.500" y="18.600" width="21.500" height="6" rx="3" fill="#fff"/><circle cx="56.500" cy="8.600" r="3.500" fill="#fff"/></g></g></svg>`;
+
   /* ---------- the hero: one prompt, two or three models, how much honey each one makes ----------
      It plays two rounds: two models (one is better), then three (ranked 1, 2, 3). HC.art.play() moves it on. */
   A.hero = () => {
