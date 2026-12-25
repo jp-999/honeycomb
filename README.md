@@ -51,7 +51,6 @@ English holds the whole structure. German and Korean hold the same shape with on
 | What's new | `updates.items` in `content/<lang>/pages.mjs`, and `updated` in `content/site.json` |
 | Colours and layout | `src/styles.css`, first lines |
 | Drawings | `src/art.js` (honeycomb, bee), `src/mocks.js` (drawn screens of Gemini, GPT and the task) |
-| The dark screen between two pages | `HC.hop` in `src/art.js`; `HOP` is how long it lasts, in milliseconds |
 
 In texts, `**bold**` is bold, `` `Label` `` is a label exactly as the task shows it (it stays English in every language), and `[text](page/part)` is a link inside the hub.
 

@@ -77,7 +77,7 @@
     const el = a && host.querySelector('#' + root.CSS.escape(a)); if (!el) return false;
     if (el.tagName === 'DETAILS') el.open = true;
     el.scrollIntoView({ block: 'start', behavior: still ? 'auto' : smooth() });
-    root.setTimeout(() => { el.classList.add('flash'); root.setTimeout(() => el.classList.remove('flash'), 1700); }, HC.hold()); return true;
+    el.classList.add('flash'); root.setTimeout(() => el.classList.remove('flash'), 1700); return true;
   };
 
   /* Where each page was left, so Back returns to the same spot. A click on a link starts at the top. */
@@ -88,11 +88,8 @@
   const show = (o) => {
     const r = parse(), first = !at.id, same = at.id === r.id, still = o && o.still, y = o && o.y !== undefined ? o.y : root.scrollY;
     if (r.id === 'task' && r.anchor) HC.trackFor(r.anchor);
-    /* Someone opens another page: the screen goes dark in between. Not for Back, and not under the tour. */
-    const hop = byLink && !first && !same && !still && !HC.tour.isOpen() && HC.hop();
     const view = $('#view'), host = doc.createElement('div'), sec = HC.sectionOf(r.id);
-    host.className = `page p-${r.id}${HC.site.wide.indexOf(r.id) >= 0 ? ' wide' : ''}${still ? ' still' : ''}${hop ? ' held' : ''}`;
-    if (hop) root.setTimeout(() => host.classList.remove('held'), HC.hold());
+    host.className = `page p-${r.id}${HC.site.wide.indexOf(r.id) >= 0 ? ' wide' : ''}${still ? ' still' : ''}`;
     HC.$$('video', view).forEach((v) => v.pause());
     view.replaceChildren(host);
     HC.renderPage(host, r.id, r.anchor);
