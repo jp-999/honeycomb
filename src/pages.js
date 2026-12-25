@@ -58,7 +58,7 @@
   HC.isNew = () => { const r = readCount(); return r.n < r.list.length; };
   R.home = (p) => {
     const r = readCount();
-    return `<div class="hero"><div class="hero-c"><h1 tabindex="-1">${rich(p.hero.h)}</h1><p>${rich(p.hero.p)}</p><div class="row"><a class="btn pri big" href="#start">${esc(p.hero.go)} ${arrow(18)}</a><span class="starry"><button type="button" class="btn big glow stuck" data-spot>${A.sheen()}${I('sparkle', 18)} <span>${esc(p.hero.help)}</span></button>${A.sparks()}</span></div></div>${A.hero()}</div>
+    return `${HC.season()}<div class="hero"><div class="hero-c"><h1 tabindex="-1">${rich(p.hero.h)}</h1><p>${rich(p.hero.p)}</p><div class="row"><a class="btn pri big" href="#start">${esc(p.hero.go)} ${arrow(18)}</a><span class="starry"><button type="button" class="btn big glow stuck" data-spot>${A.sheen()}${I('sparkle', 18)} <span>${esc(p.hero.help)}</span></button>${A.sparks()}</span></div></div>${A.hero()}</div>
       ${HC.isNew() ? `<section class="obh glow" aria-labelledby="obh-t">${A.sheen()}${A.bee()}<div><h2 id="obh-t">${rich(r.n ? p.ob.cont : p.ob.t)}</h2><p>${rich(r.n ? HC.fmt(P('onboarding').read, { a: r.n, n: r.list.length }) : p.ob.d)}</p></div><div class="row"><a class="btn pri" href="#${r.n ? r.list.filter((id) => !S.pos['read:' + id])[0] : 'onboarding'}">${esc(r.n ? P('onboarding').cont : p.ob.go)} ${arrow()}</a>${tourButton()}</div></section>` : ''}
       <section class="blk"><h2>${rich(p.pick.h)}</h2><div class="pick">${['two', 'three'].map((k) => `<a href="#task" data-pick="${k}">${cluster(k === 'two' ? 2 : 3)}<span><b>${rich(p.pick[k].t)}</b><span class="d">${rich(p.pick[k].d)}</span></span>${arrow(20)}</a>`).join('')}</div></section>
       <section class="blk"><h2>${rich(p.how.h)}</h2><ol class="flow5">${p.how.items.map((x, i) => `<li><a href="#${x.route}">${A.hex(i + 1)}<b>${rich(x.t)}</b><small>${rich(x.d)}</small></a></li>`).join('')}</ol></section>
@@ -255,6 +255,7 @@
     if (ob >= 0 && !HC.tour.isOpen()) { S.pos['read:' + id] = 1; HC.save(); } /* passing through on the tour isn't reading */
     host.innerHTML = (R[id] ? R[id](p) : ob >= 0 ? obStep(id, p) : `${head(id)}${HC.blocks(p.blocks)}${p.fin ? fin(p.fin, ' wait') : ''}`)
       + (id === 'home' || id === 'onboarding' || id === 'task' || ob >= 0 ? '' : nextCard(id)) + helpful(id);
+    HC.notice.page(host, id);
     HC.$$('.helper-host', host).forEach((h) => HC.helper(h, p.helper)); HC.$$('.qm-host', host).forEach(HC.qmHours);
     if (M[id]) M[id](host, p, anchor);
     HC.count();

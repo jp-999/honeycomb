@@ -59,7 +59,8 @@ export default {
       now: 'Gerade da', one: '1 QM ist gerade da', many: '{n} QMs sind gerade da', none: 'Gerade ist kein QM da', next: 'Als Nächstes: {q}, {t}',
       until: 'bis {t}', today: 'heute um {t}', tomorrow: 'morgen um {t}', day: '{d} um {t}', starts: 'Wieder da: {t}',
       days: '{a} bis {b}', range: '{a} bis {b}', rangeOver: '{a} bis {b} (am nächsten Tag)', holidays: 'Nicht an Feiertagen', open: 'Zeiten noch nicht bekannt',
-      note: 'Das QM-Team gibt seine Zeiten in pazifischer Zeit (PST) an. Am Wochenende sind nicht alle QMs da.', more: 'Alle QMs und ihre Zeiten'
+      note: 'Das QM-Team gibt seine Zeiten in pazifischer Zeit (PST) an. Am Wochenende sind nicht alle QMs da.', more: 'Alle QMs und ihre Zeiten',
+      seasonT: 'Über die Feiertage:', season: 'Viele haben frei oder antworten langsamer, besonders am Wochenende.'
     }
   },
   accounts: {
@@ -116,6 +117,7 @@ export default {
   updates: {
     title: 'Was ist neu', summary: 'Änderungen am Projekt und an diesem Hub, das Neueste zuerst.',
     items: [
+      { t: 'Neon und Shopping Research: ein bekanntes Problem', d: 'Manche Konten können eines davon noch nicht nutzen. Bei jedem Öffnen des Hubs sagt dir eine Nachricht, was du tun kannst, bis das Problem behoben ist.' },
       { t: 'Ein Rundgang, der War Room und ein Feedback-Knopf', d: 'Mach den Rundgang von einer Minute: Er startet beim [Onboarding](onboarding). In den [War Room](war-room) kommst du mit einem Klick. Und Feedback geht jetzt von jeder Seite aus.' },
       { t: 'Gemini Agent hat eine eigene Seite', d: 'Neu: [So öffnest du Gemini Agent](gemini-agent), Schritt für Schritt.' },
       { t: 'QM-Team: Zeiten auf deiner Uhr', d: 'Wer gerade da ist und wann die anderen wieder da sind, steht auf der Seite [QM-Team](qm-team).' },

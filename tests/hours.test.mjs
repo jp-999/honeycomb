@@ -43,6 +43,17 @@ test('the next shift: later today, tomorrow, or after the weekend', () => {
   assert.equal(next('gabriel.fonseca', '2026-12-24T18:00:00Z'), '2026-12-24T20:00:00.000Z'); assert.equal(next('Huan_QM', '2026-12-24T22:00:00Z'), '2026-12-25T13:00:00.000Z');
   assert.equal(next('Huan_QM', '2026-12-26T00:00:00Z'), '2026-12-28T13:00:00.000Z'); assert.equal(next('jake.ruiz', '2026-12-24T17:00:00Z'), '2026-12-25T04:00:00.000Z'); /* the second block of the day */
 });
+test('days off: on a holiday nobody who takes it is on shift, and the next shift is after it', () => {
+  const T = Date.parse('2026-12-25T11:00:00Z'); /* Friday, 25 December, 3 AM in Los Angeles */ assert.ok(H.status(of('Yash_Attri_QM'), PT, T).on); const s = H.status(of('Yash_Attri_QM'), PT, T, qms.days); assert.equal(s.on, null); assert.equal(new Date(s.next.a).toISOString(), '2026-12-28T09:00:00.000Z');
+  assert.ok(H.status(of('Yash_Attri_QM'), PT, Date.parse('2026-12-24T11:00:00Z'), qms.days).on, 'the day before is a day like any other'); assert.equal(H.status(of('Andy.D-QM'), PT, Date.parse('2027-01-01T18:00:00Z'), qms.days).on, null);
+  /* the holiday is counted where the team works: in Seoul it is already the 26th */ assert.equal(H.wall('Asia/Seoul', Date.parse('2026-12-25T20:00:00Z')).d, 26); assert.equal(H.status(of('Andy.D-QM'), PT, Date.parse('2026-12-25T20:00:00Z'), qms.days).on, null);
+  /* 31 December and 1 January are a Thursday and a Friday: after Wednesday's shift the next one is on Monday */
+  const NEXT = { 'Andy.D-QM': '2027-01-04T15:00:00.000Z', Yash_Attri_QM: '2027-01-04T09:00:00.000Z' };
+  for (const name of Object.keys(NEXT)) for (const [day, there] of [['30', true], ['31', false]]) {
+    const [from] = of(name)[0], start = H.at(PT, 2026, 12, +day, +from.slice(0, 2) * 60 + 60), s = H.status(of(name), PT, start, qms.days); /* an hour into the usual shift */
+    assert.equal(!!s.on, there, `${name}, ${day} December`); assert.equal(new Date(s.next.a).toISOString(), NEXT[name], `${name} after ${day} December`);
+  }
+});
 test('someone without hours is never on shift, and an unknown zone is noticed', () => {
   assert.deepEqual(H.status([], PT, Date.now()), { on: null, next: null }); assert.deepEqual(H.there([], PT, 'Europe/Berlin', Date.now()), []);
   for (const z of ['', undefined, 'Nowhere/Here']) assert.equal(H.valid(z), false); for (const z of ['Europe/Berlin', 'UTC', PT]) assert.equal(H.valid(z), true);

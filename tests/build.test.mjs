@@ -10,7 +10,7 @@ import * as CUTS from '../content/clips.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), all = await collect(), { site, lang } = all.data;
 const texts = (x, path = '') => (typeof x === 'string' ? [[path, x]] : Array.isArray(x) ? x.flatMap((y, i) => texts(y, `${path}.${i}`)) : x && typeof x === 'object' ? Object.entries(x).flatMap(([k, v]) => texts(v, `${path}.${k}`)) : []);
 const plain = (s) => s.replace(/`[^`]*`/g, '').replace(/<span class="ui">.*?<\/span>/g, '');
-const WORDS = ['ui', 'pages', 'task', 'scenario', 'tools', 'clips'];
+const WORDS = ['ui', 'pages', 'task', 'scenario', 'tools', 'clips', 'notice'];
 
 test('nothing is missing: every translation, link, picture and clip', () => assert.deepEqual(warnings, []));
 test('the sections and their order', () => assert.deepEqual(site.sections.map((s) => s.id), ['home', 'onboarding', 'start', 'task', 'rate', 'quality', 'troubleshooting', 'help']));
@@ -82,6 +82,20 @@ test('QM team: the hours as posted, once for every language, with nothing made u
   assert.deepEqual(H, { 'Andy.D-QM': '07:00-15:00 no holidays', Davide_QMO_IT: '19:00-02:00', 'gabriel.fonseca': '12:00-18:00', Huan_QM: '05:00-13:00', 'jake.ruiz': '08:00-11:00 20:00-23:00', Jayanth_Peddi_QM: '', Jesus_O_QMO_AR_Coding: '09:00-17:00', Yash_Attri_QM: '01:00-09:00 no holidays' });
   for (const q of site.qms.team) { assert.match(q.name, /^[\w.-]+$/); for (const t of q.hours.flat()) assert.match(t, /^([01]\d|2[0-3]):[0-5]\d$/); } assert.equal(site.qms.profiles, 'https://community.outlier.ai/u/'); assert.equal(site.qms.zone, 'America/Los_Angeles');
   for (const l of LANGS) { const w = lang[l].pages['qm-team'].w; assert.match(w.note, /PST/, l); assert.match(w.note, { en: /Not all QMs.*weekends/, de: /Wochenende sind nicht alle/, ko: /주말에는 모든 QM이/ }[l], l); for (const [k, need] of [['next', ['{q}', '{t}']], ['many', ['{n}']], ['range', ['{a}', '{b}']], ['rangeOver', ['{a}', '{b}']], ['days', ['{a}', '{b}']], ['day', ['{d}', '{t}']], ['mine', ['{z}']]]) for (const x of need) assert.ok(w[k].includes(x), `${l} ${k} ${x}`); }
+});
+test('the notice: what the QM team announced, in every language, with one switch for all of it', () => {
+  const N = site.notice; assert.equal(typeof N.on, 'boolean'); assert.equal(N.thread, 'https://community.outlier.ai/t/gemini-neon-shopping-research/2993681');
+  const SAYS = { en: [/skip the task/i, /missing or locked.*both Google accounts/, /Don’t buy it/, /reason for skipping/, /works in Germany and Canada.*doesn’t work in the US and Korea/, /6 messages instead of 5/, /every time you open the hub/], de: [/überspring die Aufgabe/i, /fehlt oder ist gesperrt.*beiden Google-Konten/, /Kauf es nicht/, /Grund für das Überspringen/, /geht in Deutschland und Kanada.*USA und in Korea geht es nicht/, /6 statt 5 Nachrichten/, /bei jedem Öffnen des Hubs/], ko: [/작업을 건너뛰/, /없거나 잠겨 있음.*두 Google 계정/, /구매하지 마세요/, /건너뛰는 이유/, /독일과 캐나다에서 됩니다.*미국과 한국에서는 안 됩니다/, /5개가 아니라 6개/, /허브를 열 때마다/] };
+  for (const l of LANGS) { const t = texts(lang[l].notice).map((x) => x[1]).join(' '); for (const r of SAYS[l]) assert.match(t, r, l); }
+  for (const id of N.pages) assert.ok(site.sections.some((s) => s.pages.includes(id)), id); for (const id of N.answers) assert.ok(lang.en.faq.entries.some((e) => e.id === id), id);
+  if (N.on) { assert.equal(N.pictures.length, 3); for (const p of N.pictures) { assert.ok(all.media.includes(p.src), p.src); assert.ok(p.w > 700, p.src); } } else assert.deepEqual(N.pictures, []);
+  /* a copy that was sent around could never be told that the problem is fixed */
+  const file = page('file', all); assert.match(file, /"notice":\{"on":false\}/); assert.ok(!file.includes('media/notice/')); assert.match(page('web', all), new RegExp(`"notice":\\{"on":${N.on}`));
+});
+test('the holiday note has a first and a last day, and words in every language', () => {
+  const S = site.season; for (const d of [S.from, S.to]) assert.match(d, /^20\d\d-\d\d-\d\d$/); assert.ok(S.from < S.to); assert.ok((Date.parse(S.to) - Date.parse(S.from)) / 864e5 < 60, 'a season, not forever');
+  const W = { en: /off or reply more slowly, especially on weekends/, de: /frei oder antworten langsamer, besonders am Wochenende/, ko: /쉬는 사람이 많아.*주말에는/ }; for (const l of LANGS) { const w = lang[l].pages['qm-team'].w; assert.ok(w.seasonT); assert.match(w.season, W[l], l); }
+  for (const d of site.qms.days) assert.match(d, /^(0[1-9]|1[0-2])-([0-2]\d|3[01])$/);
 });
 test('the War Room has its address, and every page that names it leads there', () => {
   assert.equal(site.links.warRoom.url, 'https://meet.google.com/nmj-vgss-ohb'); assert.equal(lang.en.pages['war-room'].open.link, 'warRoom'); assert.ok(lang.en.faq.entries.find((e) => e.id === 'war-room-join').links.includes('war-room'));

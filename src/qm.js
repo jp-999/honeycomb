@@ -22,7 +22,7 @@
   const when = (t, z, now) => { const n = (x) => Date.UTC(x.y, x.mo - 1, x.d) / 864e5, a = H.wall(z, t), k = n(a) - n(H.wall(z, now)); return w(k === 0 ? 'today' : k === 1 ? 'tomorrow' : 'day', { t: time(a.min), d: weekday(a.wd, true) }); };
 
   /* Available first (who stays longest on top), then by the next shift; hours that aren't posted yet come last. */
-  const team = (z, now) => Q.team.map((q) => Object.assign({ there: H.there(q.hours, Q.zone, z, now) }, q, H.status(q.hours, Q.zone, now)))
+  const team = (z, now) => Q.team.map((q) => Object.assign({ there: H.there(q.hours, Q.zone, z, now) }, q, H.status(q.hours, Q.zone, now, q.holidays === false ? Q.days : [])))
     .sort((a, b) => !!b.on - !!a.on || (a.on && b.on ? b.on.b - a.on.b : (a.next ? a.next.a : Infinity) - (b.next ? b.next.a : Infinity)) || 0);
   const name = (q) => HC.ext(Q.profiles + q.name, `@${esc(q.name)}`);
   const until = (q, z) => w('until', { t: time(H.wall(z, q.on.b).min) });
@@ -43,13 +43,16 @@
     return `<label class="qm-z"><span>${I('globe', 18)} ${we('label')}</span><select>${opt('', w('mine', { z: city(device()) }))}${opt(Q.zone, w('posted'))}${Object.keys(groups).map((g) => `<optgroup label="${esc(g)}">${groups[g].filter(([z]) => z !== Q.zone).sort((a, b) => a[1].localeCompare(b[1])).map(([z, t]) => opt(z, t)).join('')}</optgroup>`).join('')}</select></label>`;
   };
 
+  /* The holiday season: a small red note, for as long as content/site.json → season says. */
+  HC.season = () => { const n = new Date(), day = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`, Y = HC.site.season; return day >= Y.from && day <= Y.to ? `<aside class="xmas" role="note"><i class="xm-l" aria-hidden="true"></i>${HC.art.santa()}<p><b>${we('seasonT')}</b> ${we('season')}</p></aside>` : ''; };
+
   HC.addBlock('qms', () => '<div class="qm-host" data-qm="all"></div>');
   HC.addBlock('qmnow', () => '<div class="qm-host" data-qm="now"></div>');
   /* Puts it on screen and keeps it right while the page is open: the clock moves on, people come and go. */
   HC.qmHours = (host) => {
     const all = host.getAttribute('data-qm') === 'all', was = {};
-    host.innerHTML = all ? `<div class="qm-top"><div class="qm-now"><div data-p="count" role="status"></div><p class="qm-k" data-p="clock"></p></div>${choice()}</div><div class="qm-ax" aria-hidden="true"><span></span><div data-p="axis"></div><span></span></div><ul class="qm-l" data-p="list"></ul><p class="muted qm-n">${we('note')}</p>`
-      : `<div class="qm-now"><div data-p="count" role="status"></div><p class="qm-who" data-p="who"></p></div><p class="links"><a class="lk" href="#qm-team">${we('more')} ${I('arrow', 14)}</a></p>`;
+    host.innerHTML = HC.season() + (all ? `<div class="qm-top"><div class="qm-now"><div data-p="count" role="status"></div><p class="qm-k" data-p="clock"></p></div>${choice()}</div><div class="qm-ax" aria-hidden="true"><span></span><div data-p="axis"></div><span></span></div><ul class="qm-l" data-p="list"></ul><p class="muted qm-n">${we('note')}</p>`
+      : `<div class="qm-now"><div data-p="count" role="status"></div><p class="qm-who" data-p="who"></p></div><p class="links"><a class="lk" href="#qm-team">${we('more')} ${I('arrow', 14)}</a></p>`);
     /* Only what changed is drawn again, and a link that has the focus keeps it. */
     const put = (k, html) => {
       const el = HC.$(`[data-p="${k}"]`, host); if (!el || was[k] === html) return; was[k] = html;

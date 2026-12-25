@@ -59,7 +59,8 @@ export default {
       now: '지금 있음', one: '지금 QM 1명이 있습니다', many: '지금 QM {n}명이 있습니다', none: '지금은 QM이 없습니다', next: '다음: {q}, {t}부터',
       until: '{t}까지', today: '오늘 {t}', tomorrow: '내일 {t}', day: '{d} {t}', starts: '{t}부터',
       days: '{a}~{b}', range: '{a}~{b}', rangeOver: '{a}~{b}(다음 날)', holidays: '공휴일 제외', open: '시간이 아직 공지되지 않음',
-      note: 'QM 팀은 시간을 태평양 시간(PST)으로 공지합니다. 주말에는 모든 QM이 있는 것은 아닙니다.', more: '모든 QM과 시간 보기'
+      note: 'QM 팀은 시간을 태평양 시간(PST)으로 공지합니다. 주말에는 모든 QM이 있는 것은 아닙니다.', more: '모든 QM과 시간 보기',
+      seasonT: '연말연시 안내:', season: '쉬는 사람이 많아 답변이 늦어질 수 있습니다. 주말에는 특히 그렇습니다.'
     }
   },
   accounts: {
@@ -116,6 +117,7 @@ export default {
   updates: {
     title: '새 소식', summary: '프로젝트와 이 허브의 변경 사항입니다. 최신 소식이 맨 위에 있습니다.',
     items: [
+      { t: 'Neon과 Shopping Research: 알려진 문제', d: '아직 둘 중 하나를 쓸 수 없는 계정이 있습니다. 문제가 해결될 때까지, 허브를 열 때마다 어떻게 하면 되는지 알림으로 알려 드립니다.' },
       { t: '둘러보기, War Room, 의견 버튼', d: '1분 둘러보기는 [온보딩](onboarding)에서 시작할 수 있습니다. [War Room](war-room)은 클릭 한 번이면 들어갑니다. 이제 모든 페이지에서 의견을 보낼 수 있습니다.' },
       { t: 'Gemini Agent 페이지가 생겼습니다', d: '새 페이지: [Gemini Agent 여는 방법](gemini-agent)을 단계별로 안내합니다.' },
       { t: 'QM 팀: 내 시계로 보는 시간', d: '지금 누가 있는지, 다른 QM은 언제 오는지 [QM 팀](qm-team) 페이지에서 볼 수 있습니다.' },

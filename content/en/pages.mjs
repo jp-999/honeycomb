@@ -61,7 +61,8 @@ export default {
       now: 'Available now', one: '1 QM is available now', many: '{n} QMs are available now', none: 'No QM is available right now', next: 'Next: {q}, {t}',
       until: 'until {t}', today: 'today at {t}', tomorrow: 'tomorrow at {t}', day: '{d} at {t}', starts: 'Back {t}',
       days: '{a} to {b}', range: '{a} to {b}', rangeOver: '{a} to {b} (next day)', holidays: 'Not on holidays', open: 'Hours not posted yet',
-      note: 'The QM team posts its hours in Pacific time (PST). Not all QMs are available on weekends.', more: 'All QMs and their hours'
+      note: 'The QM team posts its hours in Pacific time (PST). Not all QMs are available on weekends.', more: 'All QMs and their hours',
+      seasonT: 'Holiday season:', season: 'many people are off or reply more slowly, especially on weekends.'
     }
   },
   accounts: {
@@ -118,6 +119,7 @@ export default {
   updates: {
     title: 'What’s new', icon: 'news', summary: 'Changes to the project and to this hub, newest first.',
     items: [
+      { date: '2026-12-25', t: 'Neon and Shopping Research: a known problem', d: 'Some accounts can’t use one of them yet. A message tells you what to do each time you open the hub, until the problem is fixed.' },
       { date: '2026-12-24', t: 'A tour, the War Room and a Feedback button', d: 'Take the one-minute tour: it starts from [Onboarding](onboarding). The [War Room](war-room) is one click away. And you can send feedback from every page.' },
       { date: '2026-12-24', t: 'Gemini Agent has its own page', d: 'New: [How to open Gemini Agent](gemini-agent), step by step.' },
       { date: '2026-12-24', t: 'QM team: hours on your own clock', d: 'See who is available now, and when the others are back, on the page [QM team](qm-team).' },
