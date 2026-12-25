@@ -25,7 +25,7 @@
   "qms": {
     "about": "The QM team's working hours, Monday to Friday, as the team posts them: on a 24-hour clock, in the time zone below. The page QM team shows them on each visitor's own clock. hours: [] means not posted yet. holidays: false on a person means not on holidays; days are the holidays that count for them, month and day.",
     "zone": "America/Los_Angeles",
-    "days": ["12-25", "01-01"],
+    "days": ["12-25", "12-31", "01-01"],
     "profiles": "https://community.outlier.ai/u/",
     "team": [
       { "name": "Andy.D-QM", "hours": [["07:00", "15:00"]], "holidays": false },
